@@ -1,4 +1,4 @@
-package controllers;
+package uicontrollers;
 
 import com.google.common.collect.ImmutableList;
 import javafx.fxml.FXML;

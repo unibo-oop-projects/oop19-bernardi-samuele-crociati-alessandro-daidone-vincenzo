@@ -1,29 +1,6 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
-
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+Progetto OOP: Battle Tactics
+## Link Utili
+*[Consegna](https://docs.google.com/document/d/1c6N_0ej9reEd6GSz4nVN7jCXg4YZsgrNnna4J6DLsCk/edit?usp=sharing)
+*[UML](https://app.diagrams.net/#G1VSy7lQV5eEMtT_ourtMW2OcTTwXcrJn9)

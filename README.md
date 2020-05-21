@@ -6,8 +6,8 @@ Progetto OOP: Battle Tactics
 
 -   [Consegna](https://docs.google.com/document/d/1c6N_0ej9reEd6GSz4nVN7jCXg4YZsgrNnna4J6DLsCk/edit?usp=sharing)
 -   [UML](https://app.diagrams.net/#G1VSy7lQV5eEMtT_ourtMW2OcTTwXcrJn9)
-    ## How to use Git branches
-    ### Create a new feature branch from develop and share it
+## How to use Git branches
+### Create a new feature branch from develop and share it
 -   git checkout develop
 -   git checkout -b feature - mynewfeaturename
 -   git push origin feature - mynewfeaturename
@@ -20,18 +20,18 @@ Progetto OOP: Battle Tactics
 -   git add mymodifiedfiles
 -   git add mydeletedfiles
 -   git commit -m "my commit message "
-    ### Merge develop in to prevent big merge conflicts !
+### Merge develop in to prevent big merge conflicts !
 -   git pull origin / develop
-    ### You may need to solve a merge conflict here !
-    ### Share and save your work
+### You may need to solve a merge conflict here !
+### Share and save your work
 -   git push
-    ### END - WHILE
+### END - WHILE
 
 ### Merge feature onto develop
 
 -   git checkout develop
 -   git merge feature - mynewfeaturename
-    ### Push develop
+### Push develop
 -   git push
 
 ### Delete feature branch

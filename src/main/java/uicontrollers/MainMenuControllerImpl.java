@@ -5,7 +5,7 @@ public class MainMenuControllerImpl implements MainMenuController{
     
     @Override
     public void start1PGame() {
-        System.out.println("start1p");
+        
         
     }
 

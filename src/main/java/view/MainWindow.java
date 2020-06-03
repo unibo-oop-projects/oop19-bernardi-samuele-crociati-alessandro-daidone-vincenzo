@@ -11,8 +11,7 @@ import javafx.stage.Stage;
 
 public class MainWindow extends Application {
 
-    //private static final int SCENE_WIDTH = 900;
-    //private static final int SCENE_HEIGHT = 900;
+    
     private static final int PROPORTION = 2;
 
     @Override

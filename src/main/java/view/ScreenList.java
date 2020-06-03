@@ -9,6 +9,8 @@ public enum ScreenList {
     * The main menu scene
     */
     MAIN("layouts/main.fxml");
+    
+    
 
     
     private final String scene;

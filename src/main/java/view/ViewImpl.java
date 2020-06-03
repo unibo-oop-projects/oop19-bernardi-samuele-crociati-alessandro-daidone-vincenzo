@@ -13,6 +13,7 @@ import utilities.Input;
 public class ViewImpl implements View {
         
     
+    
     @Override
     public void startView() {
         Application.launch(MainWindow.class);
@@ -21,7 +22,7 @@ public class ViewImpl implements View {
     @Override
     public void draw(final List<Pair<String, Point>> listEntities) {
         // TODO Auto-generated method stub
-
+        
     }
 
     @Override

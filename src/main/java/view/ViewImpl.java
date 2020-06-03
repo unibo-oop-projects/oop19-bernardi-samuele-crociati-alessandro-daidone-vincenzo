@@ -3,7 +3,7 @@ package view;
 import java.awt.Point;
 import java.util.List;
 
-import application.Main;
+import application.Launcher;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.util.Pair;
@@ -11,9 +11,7 @@ import utilities.EntityStatus;
 import utilities.Input;
 
 public class ViewImpl implements View {
-        
-    
-    
+ 
     @Override
     public void startView() {
         Application.launch(MainWindow.class);

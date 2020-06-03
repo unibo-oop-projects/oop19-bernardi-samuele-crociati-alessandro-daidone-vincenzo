@@ -23,7 +23,7 @@ public class MainWindow extends Application {
         final Scene scene = new Scene(root, sw/PROPORTION, sh/PROPORTION);
 
         // Stage configuration
-        stage.setTitle("Battle Tatics");
+        stage.setTitle("Battle Tactics");
         stage.setScene(scene);
         scene.getStylesheets().add("style/style.css");
         stage.show();

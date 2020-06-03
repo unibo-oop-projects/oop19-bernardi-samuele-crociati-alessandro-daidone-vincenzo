@@ -2,12 +2,16 @@ package application;
 
 import javafx.application.Application;
 import view.MainWindow;
+import view.View;
+import view.ViewImpl;
 
 /**
  * This class represents the Launcher of the system, to bypass JAVA 11 modules constraints.
  */
 public final class Launcher {
 
+    
+    
     private Launcher() { }
 
     /**
@@ -15,7 +19,9 @@ public final class Launcher {
      */
     public static void main(final String[] args) {
         //Main.main(args);
-        Application.launch(MainWindow.class);
+        final View v = new ViewImpl();
+        v.startView();
+        
         
     }
 }

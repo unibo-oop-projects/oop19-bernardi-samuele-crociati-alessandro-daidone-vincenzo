@@ -4,9 +4,11 @@ import java.awt.Point;
 import java.util.List;
 import model.entities.Entity;
 import model.entities.Hero;
+import model.utilities.exceptions.MismatchedPlayerTurnException;
+import model.utilities.exceptions.TeamAlreadyFullException;
 
 /**
- * Interface for a generic model<br>
+ * Interface for a generic model.<br>
  * Defines the main methods of the class model, that's effectively the game
  * itself with all active entities.
  */
@@ -14,12 +16,18 @@ public interface Model {
     /**
      * Returns heroes in team one.
      * 
-     * @param number
-     *          the number representing the team
      * @return 
-     *          List of heroes in the team specified by number
+     *          List of heroes in team one
      */
-    List<Hero> getTeam(int number);
+    List<Hero> getTeamOne();
+
+    /**
+     * Returns heroes in team two.
+     * 
+     * @return 
+     *          List of heroes in team two
+     */
+    List<Hero> getTeamTwo();
 
     /**
      * Getter for player turn.
@@ -43,14 +51,23 @@ public interface Model {
     List<Entity> getAliveEntities();
 
     /**
-     * Adds an hero to the Team One.
+     * Adds an hero to team one.
      * 
      * @param hero
-     *            the hero to add to Team One
-     * @param number
-     *          the number representing the team the hero needs to be added to
+     *          the hero to add to the team
+     * @throws TeamAlreadyFullException 
+     * @throws MismatchedPlayerTurnException 
      */
-    void addToTeamOne(Hero hero, int number);
+    void addToTeamOne(Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException;
+    /**
+     * Adds an hero to team two.
+     * 
+     * @param hero
+     *          the hero to add to the team
+     * @throws MismatchedPlayerTurnException 
+     * @throws TeamAlreadyFullException 
+     */
+    void addToTeamTwo(Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException;
 
     /**
      * Getter of the hero pool.
@@ -58,16 +75,13 @@ public interface Model {
      * @return The list of heroes in the hero pool as a defensive list
      */
     List<Hero> getHeroPool();
+
     /**
-     * Sets the hero pool.
+     * Adds an hero to the hero pool.
+     * @param hero
+     *          the hero to add
      */
-    void setHeroPool();
-    /**
-     * Sets the team size.
-     * @param dimension
-     *          dimension of the teams
-     */
-    void setTeamSize(int dimension);
+    void addHeroToPool(Hero hero);
 
     /**
      * Changes turn and energizes the correct team.
@@ -96,14 +110,25 @@ public interface Model {
     Point getCurrentPosition();
 
     /**
-     * Moves the selection in the provided direction.
-     * @param direction
-     *          the direction in which to move the selection
+     * Moves to the next selection in picker (if available, no action otherwise.
      */
-    void movePosition(Direction direction);
+    void nextSelectionPicker();
 
     /**
-     * Gives the select action input.
+     * Moves to the previous selection in picker (if available, no action otherwise).
      */
-    void select();
+    void previousSelectionPicker();
+
+    /**
+     * Gives the select action input in hero picker.
+     * @throws TeamAlreadyFullException 
+     * @throws MismatchedPlayerTurnException 
+     */
+    void selectPicker() throws TeamAlreadyFullException, MismatchedPlayerTurnException;
+    /**
+     * Gets the info of the selection in hero picker.
+     * @return
+     *          the info of the selection
+     */
+    List<String> getPickerSelectionInfo();
 }

@@ -19,9 +19,9 @@ Progetto OOP: Battle Tactics
 -   git add mymodifiedfiles
 -   git add mydeletedfiles
 -   git commit -m "my commit message "
-### Merge develop in to prevent big merge conflicts !
--   git pull origin/develop
-### You may need to solve a merge conflict here !
+### Merge develop in to prevent big merge conflicts!
+-   git pull origin develop
+### You may need to solve a merge conflict here!
 ### Share and save your work
 -   git push
 

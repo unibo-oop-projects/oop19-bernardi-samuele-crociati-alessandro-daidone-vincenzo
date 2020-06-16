@@ -16,7 +16,9 @@ public class MainWindow extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        
+        
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"));
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();

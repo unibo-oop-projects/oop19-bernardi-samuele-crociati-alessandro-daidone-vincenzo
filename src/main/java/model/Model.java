@@ -20,7 +20,7 @@ public interface Model {
      *          List of heroes in the team specified by number
      */
     List<Hero> getTeam(int number);
-
+    
     /**
      * Getter for player turn.
      * 

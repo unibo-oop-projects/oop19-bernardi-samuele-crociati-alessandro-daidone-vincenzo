@@ -89,5 +89,6 @@ public interface View {
      *          the pool of heroes to add
      */
     void populatePicker(List<String> heroPool);
+    
 
 }

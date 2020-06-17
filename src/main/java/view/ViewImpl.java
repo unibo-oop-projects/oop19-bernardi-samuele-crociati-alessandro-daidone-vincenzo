@@ -2,15 +2,15 @@ package view;
 
 import java.awt.Point;
 import java.util.List;
-
-import application.Launcher;
+import javax.swing.JButton;
 import javafx.application.Application;
-import javafx.scene.Scene;
 import javafx.util.Pair;
 import utilities.EntityStatus;
 import utilities.Input;
-
-public class ViewImpl implements View {
+/**
+ * 
+ */
+public final class ViewImpl implements View {
  
     @Override
     public void startView() {
@@ -20,7 +20,6 @@ public class ViewImpl implements View {
     @Override
     public void draw(final List<Pair<String, Point>> listEntities) {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
@@ -67,8 +66,6 @@ public class ViewImpl implements View {
 
     @Override
     public void populatePicker(final List<String> heroPool) {
-        // TODO Auto-generated method stub
-
     }
 
 }

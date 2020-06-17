@@ -1,7 +1,6 @@
 package application;
 
-import javafx.application.Application;
-import view.MainWindow;
+
 import view.View;
 import view.ViewImpl;
 

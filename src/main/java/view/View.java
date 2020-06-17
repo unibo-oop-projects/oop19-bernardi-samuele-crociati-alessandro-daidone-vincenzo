@@ -86,9 +86,7 @@ public interface View {
     /**
      * Populate the hero picker.
      * @param heroPool
-     *          the pool of heroes to add
+     *          the list of file images of the heroes
      */
-    void populatePicker(List<String> heroPool);
-    
-
+    void populatePicker(List<String> heroPool); 
 }

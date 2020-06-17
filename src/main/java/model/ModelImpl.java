@@ -145,9 +145,15 @@ public final class ModelImpl implements Model {
         final var p = this.heroPool.get(this.selectionPosition);
         if (p.getValue()) {
             if (this.curPlayerTurn == PlayerTurn.PLAYER_ONE) {
-                this.addToTeamOne(p.getKey());
+                if (this.team1.size() < this.teamSize) {
+                    this.addToTeamOne(p.getKey());
+                    this.changeTurn();
+                }
             } else {
-                this.addToTeamTwo(p.getKey());
+                if (this.team2.size() < this.teamSize) {
+                    this.addToTeamTwo(p.getKey());
+                    this.changeTurn();
+                }
             }
         }
     }

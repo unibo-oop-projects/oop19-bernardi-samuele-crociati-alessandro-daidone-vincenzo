@@ -125,10 +125,18 @@ public interface Model {
      * @throws MismatchedPlayerTurnException 
      */
     void selectPicker() throws TeamAlreadyFullException, MismatchedPlayerTurnException;
+
     /**
      * Gets the info of the selection in hero picker.
      * @return
      *          the info of the selection
      */
     List<String> getPickerSelectionInfo();
+
+    /**
+     * Gets the current position in hero picker.
+     * @return
+     *          the integer representing the current position
+     */
+    int getCurrentSelectionPosition();
 }

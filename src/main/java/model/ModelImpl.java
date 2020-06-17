@@ -162,4 +162,9 @@ public final class ModelImpl implements Model {
     public List<String> getPickerSelectionInfo() {
         return this.heroPool.get(this.selectionPosition).getKey().getInfo();
     }
+
+    @Override
+    public int getCurrentSelectionPosition() {
+        return this.selectionPosition;
+    }
 }

@@ -8,6 +8,10 @@ package model;
  */
 public enum GameStatus {
     /**
+     * Game hasn't begun.
+     */
+    UNINITIALIZED,
+    /**
      * A Team has lost every member.
      */
     OVER,

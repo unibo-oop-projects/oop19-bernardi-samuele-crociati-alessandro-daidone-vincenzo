@@ -26,6 +26,7 @@ public enum AttackStatus {
      * 
      * @return the string representing the enumerator status.
      */
+    @Override
     public String toString() {
         return this.text;
     }

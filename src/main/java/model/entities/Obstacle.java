@@ -5,7 +5,7 @@ import java.util.List;
 
 import utilities.EntityStatus;
 
-public class Obstacle implements Entity {
+public final class Obstacle implements Entity {
 
     @Override
     public void move(final Point newPosition) {

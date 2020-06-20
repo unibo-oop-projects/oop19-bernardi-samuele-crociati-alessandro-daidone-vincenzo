@@ -16,7 +16,17 @@ public interface View {
      * It starts the application and shows the main menu.
      */
     void startView();
-
+    /**
+     * launches the heropickerscene for a single player game
+     * 
+     */
+    void startSP();
+    
+    void startMP();
+    
+    void openSettings();
+    
+    void openEditor();
     /**
      * It prints on screen all the entities in their correct positions.
      * 

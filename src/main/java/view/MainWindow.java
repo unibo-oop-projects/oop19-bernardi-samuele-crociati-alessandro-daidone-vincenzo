@@ -1,34 +1,59 @@
 package view;
-
 import java.awt.Dimension;
 import java.awt.Toolkit;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
+/**
+ *
+ *
+ */
 public class MainWindow extends Application {
-
-    
-    private static final int PROPORTION = 2;
-
+    private static final int PROPORTION = 3;
+    private static Stage pStage;
+    private static Scene pScene;
     @Override
+    /**
+     * 
+     */
     public void start(final Stage stage) throws Exception {
-        
-        
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"));
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();
-        final Scene scene = new Scene(root, sw/PROPORTION, sh/PROPORTION);
-
+        final Scene scene = new Scene(root, sw / PROPORTION, sh / PROPORTION);
         // Stage configuration
+        setPrimaryStage(stage);
         stage.setTitle("Battle Tactics");
         stage.setScene(scene);
         scene.getStylesheets().add("style/style.css");
         stage.show();
+        pStage = stage;
+        pScene = scene;     
     }
-    
+    /**
+     * 
+     * @return the primaryStage
+     */
+    public static Stage getStage() {
+        return pStage;
+    }
+    /**
+     *  Sets the primary stage for the application
+     * @param pStage
+     *          the primary stage used in the application
+     */
+    private void setPrimaryStage(final Stage pStage) {
+        this.pStage = pStage;
+    }
+    /**
+     * 
+     * @return Scene
+     *          
+     */
+    public static Scene getScene() {
+       return pScene;
+    }
 }

@@ -71,10 +71,6 @@ public interface Entity {
     /**
      * @return the movement
      */
-    MovementType getMovement();
-    /**
-     * @return the resource
-     */
-    String getResource();
+    MovementType getMovementType();
 
 }

@@ -19,6 +19,7 @@ public interface Model {
      * @return 
      *          List of heroes in team one
      */
+
     List<Hero> getTeamOne();
 
     /**
@@ -59,6 +60,7 @@ public interface Model {
      * @throws MismatchedPlayerTurnException 
      */
     void addToTeamOne(Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException;
+
     /**
      * Adds an hero to team two.
      * 

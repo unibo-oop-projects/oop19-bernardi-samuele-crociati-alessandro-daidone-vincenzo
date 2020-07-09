@@ -5,46 +5,82 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableList;
 
 import javafx.util.Pair;
 import model.entities.Entity;
 import model.entities.Hero;
+import model.utilities.ActionPerformed;
+import model.utilities.ModelStatus;
+import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
 
 public final class ModelImpl implements Model {
     private static final int DEFAULT_TEAM_SIZE = 4;
-    private static final int DEFAULT_STARTING_SELECTION_POSITION = 0;
-    private static final PlayerTurn DEFAULT_STARTING_PLAYER = PlayerTurn.PLAYER_ONE;
-    private static final GameStatus DEFAULT_STARTING_GAME_STATUS = GameStatus.UNINITIALIZED;
+    private static final int DEFAULT_STARTING_PICKER_SELECTION_POSITION = 0;
+    private static final PlayerTurn DEFAULT_STARTING_PICKER_PLAYER = PlayerTurn.PLAYER_ONE;
+    private static final PlayerTurn DEFAULT_STARTING_GAME_PLAYER_TURN = PlayerTurn.PLAYER_ONE;
+    private static final GameStatus DEFAULT_STARTING_GAME_STATUS_TURN = GameStatus.UNINITIALIZED;
 
     private final List<Pair<Hero, Boolean>> heroPool;
     private final List<Hero> team1;
     private final List<Hero> team2;
-    private PlayerTurn curPlayerTurn;
-    private final GameStatus curGameStatus;
-    private final int teamSize;
-    private int selectionPosition;
+    private PlayerTurn pickerPlayerTurn;
+    private PlayerTurn gamePlayerTurn;
+    private final GameStatus gameStatus;
+    private int teamSize;
+    private int pickerSelectionPosition;
+    private Point gameSelectionPosition;
+    private Point gameCursorPosition;
+    private ModelStatus modelStatus;
 
     public ModelImpl() {
-        this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PLAYER, DEFAULT_STARTING_GAME_STATUS,
-                DEFAULT_STARTING_SELECTION_POSITION);
+        this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PICKER_PLAYER,
+                DEFAULT_STARTING_GAME_PLAYER_TURN, DEFAULT_STARTING_GAME_STATUS_TURN,
+                DEFAULT_STARTING_PICKER_SELECTION_POSITION);
     }
 
-    public ModelImpl(final Collection<Hero> heroPool, final int teamSize, final PlayerTurn startingPlayer,
-            final GameStatus startingGameStatus, final int startingPosition) {
+    public ModelImpl(final Collection<Hero> heroPool, final int teamSize, final PlayerTurn startingPickerPlayerTurn,
+            final PlayerTurn startingGamePlayerTurn, final GameStatus startingGameStatus, final int startingPosition) {
         this.team1 = new ArrayList<>();
         this.team2 = new ArrayList<>();
         this.heroPool = new ArrayList<>();
         heroPool.stream().forEach(h -> this.addHeroToPool(h));
         this.teamSize = teamSize > 0 ? teamSize : DEFAULT_TEAM_SIZE;
-        this.curPlayerTurn = startingPlayer;
-        this.curGameStatus = startingGameStatus;
-        this.selectionPosition = startingPosition > 0 ? startingPosition : DEFAULT_STARTING_SELECTION_POSITION;
+        this.pickerPlayerTurn = startingPickerPlayerTurn;
+        this.gamePlayerTurn = startingGamePlayerTurn;
+        this.gameStatus = startingGameStatus;
+        this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
+                : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
+        this.gameCursorPosition = new Point();
+        this.gameSelectionPosition = new Point();
+        this.modelStatus = ModelStatus.ACTIVE;
+    }
+
+    /**
+     * Adds an hero to the pool.
+     * @param hero the hero to add
+     */
+    private void addHeroToPool(final Hero hero) {
+        this.heroPool.add(new Pair<>(Objects.requireNonNull(hero), true));
+    }
+
+    @Override
+    public void startPicker() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void startGame() {
+        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -58,23 +94,18 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public PlayerTurn getPlayerTurn() {
-        return this.curPlayerTurn;
+    public boolean isTeamOneFull() {
+        return this.team1.size() == this.teamSize;
     }
 
     @Override
-    public GameStatus getGameStatus() {
-        return this.curGameStatus;
-    }
-
-    @Override
-    public List<Entity> getAliveEntities() {
-        return Collections.emptyList();
+    public boolean isTeamTwoFull() {
+        return this.team2.size() == this.teamSize;
     }
 
     @Override
     public void addToTeamOne(final Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException {
-        if (this.curPlayerTurn != PlayerTurn.PLAYER_ONE) {
+        if (this.pickerPlayerTurn != PlayerTurn.PLAYER_ONE) {
             throw new MismatchedPlayerTurnException();
         }
         if (team1.size() < teamSize) {
@@ -86,7 +117,7 @@ public final class ModelImpl implements Model {
 
     @Override
     public void addToTeamTwo(final Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException {
-        if (this.curPlayerTurn != PlayerTurn.PLAYER_TWO) {
+        if (this.pickerPlayerTurn != PlayerTurn.PLAYER_TWO) {
             throw new MismatchedPlayerTurnException();
         }
         if (team2.size() < teamSize) {
@@ -97,74 +128,165 @@ public final class ModelImpl implements Model {
     }
 
     @Override
+    public void removeFromTeamOne(final Hero hero) {
+    }
+
+    @Override
+    public void removeFromTeamTwo(final Hero hero) {
+    }
+
+    @Override
     public List<Hero> getHeroPool() {
         return ImmutableList.copyOf(this.heroPool.stream().map(Pair::getKey).collect(Collectors.toList()));
     }
 
-    public void addHeroToPool(final Hero hero) {
-        this.heroPool.add(new Pair<>(Objects.requireNonNull(hero), true));
+    @Override
+    public void setHeroPool(final Collection<Hero> heroPool) {
+        this.heroPool.clear();
+        heroPool.stream().forEach(h -> addHeroToPool(h));
     }
 
     @Override
-    public void changeTurn() {
-        this.curPlayerTurn = this.curPlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
+    public void changePickerTurn() {
+        this.pickerPlayerTurn = this.pickerPlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
                 : PlayerTurn.PLAYER_ONE;
     }
 
     @Override
+    public PlayerTurn getPickerPlayerTurn() {
+        return this.pickerPlayerTurn;
+    }
+
+    @Override
+    public void changeGameTurn() {
+        this.gamePlayerTurn = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
+                : PlayerTurn.PLAYER_ONE;
+
+    }
+
+    @Override
+    public PlayerTurn getGamePlayerTurn() {
+        return this.gamePlayerTurn;
+    }
+
+    @Override
+    public ModelStatus getModelSTatus() {
+        return this.modelStatus;
+    }
+
+    @Override
+    public Map<Point, TerrainType> getArenaMap() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void setTeamSize(final int teamSize) {
+        this.teamSize = teamSize;
+    }
+
+    @Override
+    public void generateArenaMap(final Stream<TerrainType> arenaMap) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void movePickerSelection(final int steps) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public ActionPerformed selectPickerSelection() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public int getPickerSelectionPosition() {
+        return this.pickerSelectionPosition;
+    }
+
+    @Override
+    public List<String> getPickerSelectionInfo() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public Point getGameSelectionPosition() {
+        return new Point(this.gameSelectionPosition);
+    }
+
+    @Override
+    public Point getGameCursorSelectionPosition() {
+        return new Point(this.gameCursorPosition);
+    }
+
+    @Override
+    public void selectGameCursorSelection() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public List<String> getGameSelectionInfo() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<Point> getGameSelectionAttackCandidates() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<Point> getGameSelectionMovementCandidates() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<String> getGameCursorSelectionInfo() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<Point> getGameCursorSelectionAttackCandidates() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<Point> getGameCursorSelectionMovementCandidates() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public List<Entity> getAliveEntities() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public GameStatus getGameStatus() {
+        return this.gameStatus;
+    }
+
+    @Override
     public List<String> getSelectionInfo() {
+        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<String> getCurrentHeroInfo() {
+        // TODO Auto-generated method stub
         return null;
     }
 
-    @Override
-    public Point getCurrentPosition() {
-        return null;
-    }
-
-    @Override
-    public void nextSelectionPicker() {
-        if (this.selectionPosition < this.heroPool.size()) {
-            this.selectionPosition++;
-        }
-    }
-
-    @Override
-    public void previousSelectionPicker() {
-        if (this.selectionPosition > 0) {
-            this.selectionPosition--;
-        }
-    }
-
-    @Override
-    public void selectPicker() throws TeamAlreadyFullException, MismatchedPlayerTurnException {
-        final var p = this.heroPool.get(this.selectionPosition);
-        if (p.getValue()) {
-            if (this.curPlayerTurn == PlayerTurn.PLAYER_ONE) {
-                if (this.team1.size() < this.teamSize) {
-                    this.addToTeamOne(p.getKey());
-                    this.changeTurn();
-                }
-            } else {
-                if (this.team2.size() < this.teamSize) {
-                    this.addToTeamTwo(p.getKey());
-                    this.changeTurn();
-                }
-            }
-        }
-    }
-
-    @Override
-    public List<String> getPickerSelectionInfo() {
-        return this.heroPool.get(this.selectionPosition).getKey().getInfo();
-    }
-
-    @Override
-    public int getCurrentSelectionPosition() {
-        return this.selectionPosition;
-    }
 }

@@ -62,13 +62,7 @@ public final class Obstacle implements Entity {
     }
 
     @Override
-    public MovementType getMovement() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public String getResource() {
+    public MovementType getMovementType() {
         // TODO Auto-generated method stub
         return null;
     }

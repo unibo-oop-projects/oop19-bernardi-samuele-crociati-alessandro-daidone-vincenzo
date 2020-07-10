@@ -31,7 +31,7 @@ public class MainWindow extends Application {
         scene.getStylesheets().add("style/style.css");
         stage.show();
         pStage = stage;
-        pScene = scene;     
+        pScene = scene;
     }
     /**
      * 
@@ -41,17 +41,18 @@ public class MainWindow extends Application {
         return pStage;
     }
     /**
-     *  Sets the primary stage for the application
+     * Sets the primary stage for the application.
+     *
      * @param pStage
      *          the primary stage used in the application
      */
     private void setPrimaryStage(final Stage pStage) {
-        this.pStage = pStage;
+        MainWindow.pStage = pStage;
     }
     /**
      * 
      * @return Scene
-     *          
+     *
      */
     public static Scene getScene() {
        return pScene;

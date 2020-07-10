@@ -14,8 +14,7 @@ public enum ScreenList {
      */
     HEROPICKER("layouts/heropicker.fxml"); 
     private final String scene;
-    private ScreenList(final String scene) {
+    ScreenList(final String scene) {
         this.scene = scene;
     }
- 
 }

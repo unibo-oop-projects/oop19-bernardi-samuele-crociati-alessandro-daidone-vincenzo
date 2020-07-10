@@ -1,102 +1,131 @@
 package view;
-
-import java.awt.Point;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.util.Pair;
-import utilities.EntityStatus;
-import utilities.Input;
 /**
- * 
+ * Implementation of an generic View.
  */
 public final class ViewImpl implements View {
-
-    
     @Override
     public void startView() {
-       Application.launch(MainWindow.class);
-    }
-
-    @Override
-    public void draw(final List<Pair<String, Point>> listEntities) {
-        // TODO Auto-generated method stub
-    }
- 
-    @Override
-    public void showInfoSource(final List<String> info) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void showInfoTarget(final List<String> info) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void updateStatus(final Pair<String, EntityStatus> p) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void updatePosition(final Pair<String, Point> p) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void updateSelection(final Input direction) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void updateTurn(final String string) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void populateGrid(final String[][] resGrid) {
-        // TODO Auto-generated method stub
-
+       Application.launch(MainWindow.class); 
     }
 
     @Override
     public void populatePicker(final List<String> heroPool) {
-        
-        
+        //HeroPickerScene.populatePicker(heroPool);
     }
 
     @Override
-    public void startSP() {
+    public void showMainMenu() {
         try {
             MainWindow.getStage().setScene(new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
+            HeroPickerScene.populate();
         } catch (IOException e) {
             e.printStackTrace();
         }
-        
     }
 
     @Override
-    public void startMP() {
+    public void showPrePickerScreen() {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
-    public void openSettings() {
+    public void showPickerScreen() {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
-    public void openEditor() {
+    public void showGameScreen() {
         // TODO Auto-generated method stub
-        
+    }
+
+    @Override
+    public void showEditorScreen() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showEndgameScreen() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updatePickerTeamOne(final List<String> heroImagesNames) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updatePickerTeamTwo(final List<String> heroImagesNames) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updatePickerHeroPool(final List<String> heroImagesNames) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updatePickerTurn(final String playerTurn) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updatePickerSelectionPosition() {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showSelectionInfo(final List<String> infos) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showCursorSelectionInfo(final List<String> infos) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updateSelectionPosition(final Pair<Integer, Integer> position) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void updateCursorSelectedPosition(final Pair<Integer, Integer> position) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        // TODO Auto-generated method stub
     }
 }

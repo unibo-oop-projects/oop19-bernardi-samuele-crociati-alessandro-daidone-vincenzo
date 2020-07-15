@@ -1,13 +1,10 @@
 package controller;
 
-import model.Model;
-import model.ModelImpl;
 import view.View;
 
 public final class ControllerDummy implements Controller {
 
     private static Controller controllerInstance;
-    private Model m;
     private View v;
 
     private ControllerDummy() {
@@ -20,7 +17,6 @@ public final class ControllerDummy implements Controller {
 
     @Override
     public void loadModel() {
-        this.m = new ModelImpl();
     }
 
     @Override
@@ -28,7 +24,7 @@ public final class ControllerDummy implements Controller {
         v.startView();
     }
 
-    public synchronized Controller getInstance() {
+    public static synchronized Controller getInstance() {
         if (ControllerDummy.controllerInstance == null) {
             ControllerDummy.controllerInstance = new ControllerDummy();
         }

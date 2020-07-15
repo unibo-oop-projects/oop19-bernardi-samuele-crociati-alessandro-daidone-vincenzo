@@ -18,12 +18,5 @@ public final class ControllerImpl implements Controller {
     public void startGameLoop() {
         // TODO Auto-generated method stub
     }
-
-    @Override
-    public Controller getInstance() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
  
 }

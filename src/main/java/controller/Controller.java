@@ -26,10 +26,4 @@ public interface Controller {
      */
     void startGameLoop();
 
-    /**
-     * Getter for the Singleton instance of the controller.
-     * 
-     * @return the singleton instance of the controller
-     */
-    Controller getInstance();
 }

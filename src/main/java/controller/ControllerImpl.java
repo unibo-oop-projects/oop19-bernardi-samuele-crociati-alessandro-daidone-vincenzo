@@ -18,5 +18,23 @@ public final class ControllerImpl implements Controller {
     public void startGameLoop() {
         // TODO Auto-generated method stub
     }
- 
+
+    @Override
+    public void setTeamSize(final int teamSize) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void chooseArenaMap(final String name) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public View getView() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
 }

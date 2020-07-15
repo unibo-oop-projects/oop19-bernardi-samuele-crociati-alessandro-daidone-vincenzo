@@ -8,6 +8,33 @@ import view.View;
 public interface Controller {
 
     /**
+     * Creates the model by reading the arena and hero pool settings.
+     */
+    void loadModel();
+
+    /**
+     * Sets the team size in model.
+     * 
+     * @param teamSize
+     *            the size provided
+     */
+    void setTeamSize(int teamSize);
+
+    /**
+     * Finalizes the arena map selection and generates it in model.
+     * 
+     * @param name
+     *            the name of the arena map chosen
+     */
+    void chooseArenaMap(String name);
+
+    /**
+     * Starts the game loop.
+     * 
+     */
+    void startGameLoop();
+
+    /**
      * Sets the Controller "view".
      *
      * @param v
@@ -16,14 +43,10 @@ public interface Controller {
     void setView(View v);
 
     /**
-     * Creates the model by reading the arena and hero pool settings.
-     */
-    void loadModel();
-
-    /**
-     * Starts the game loop.
+     * Getter for the Controller "view".
      * 
+     * @return the view
      */
-    void startGameLoop();
+    View getView();
 
 }

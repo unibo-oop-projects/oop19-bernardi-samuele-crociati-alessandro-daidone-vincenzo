@@ -1,10 +1,16 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import model.Model;
 import model.ModelImpl;
+import model.utilities.TerrainType;
 import view.View;
 
 public final class ControllerDummy implements Controller {
+    private static final int DUMMY_MAP_HEIGHT = 8;
+    private static final int DUMMY_MAP_WIDTH = 6;
 
     private static Controller controllerInstance;
     private View v;
@@ -37,7 +43,14 @@ public final class ControllerDummy implements Controller {
 
     @Override
     public void chooseArenaMap(final String name) {
-        this.m.generateArenaMap(null);
+        final List<TerrainType> arenaMap = new ArrayList<>();
+        final int height = DUMMY_MAP_HEIGHT;
+        final int width = DUMMY_MAP_WIDTH;
+        final int cells = height * width;
+        for (int i = 0; i < cells; i++) {
+            arenaMap.add(TerrainType.EARTH);
+        }
+        this.m.generateArenaMap(arenaMap, height, width);
     }
 
     @Override

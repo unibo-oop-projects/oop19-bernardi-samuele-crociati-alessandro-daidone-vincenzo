@@ -54,6 +54,14 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
+    public void loadMapNames() {
+        final List<String> mapNames = new ArrayList<>();
+        mapNames.add("DUMMY");
+        mapNames.add("DUMMY2");
+        this.v.populateArenaBox(mapNames);
+    }
+
+    @Override
     public void setView(final View v) {
         this.v = v;
     }

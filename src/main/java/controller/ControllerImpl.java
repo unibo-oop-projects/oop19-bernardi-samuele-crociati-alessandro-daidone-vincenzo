@@ -37,4 +37,10 @@ public final class ControllerImpl implements Controller {
         return null;
     }
 
+    @Override
+    public void loadMapNames() {
+        // TODO Auto-generated method stub
+
+    }
+
 }

@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -37,6 +38,7 @@ public final class ModelImpl implements Model {
     private Pair<Integer, Integer> gameSelectionPosition;
     private Pair<Integer, Integer> gameCursorPosition;
     private ModelStatus modelStatus;
+    private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
 
     public ModelImpl() {
         this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PICKER_PLAYER,
@@ -59,6 +61,7 @@ public final class ModelImpl implements Model {
         this.gameCursorPosition = new Pair<>(0, 0);
         this.gameSelectionPosition = new Pair<>(0, 0);
         this.modelStatus = ModelStatus.ACTIVE;
+        this.arenaMap = new HashMap<>();
     }
 
     /**
@@ -176,8 +179,7 @@ public final class ModelImpl implements Model {
 
     @Override
     public Map<Pair<Integer, Integer>, TerrainType> getArenaMap() {
-        // TODO Auto-generated method stub
-        return null;
+        return new HashMap<>(this.arenaMap);
     }
 
     @Override
@@ -187,8 +189,16 @@ public final class ModelImpl implements Model {
 
     @Override
     public void generateArenaMap(final List<TerrainType> arenaMap, final int height, final int width) {
-        // TODO Auto-generated method stub
-
+        int i = 0;
+        int j = 0;
+        for (final var tt : arenaMap) {
+            this.arenaMap.put(new Pair<>(i, j), tt);
+            j++;
+            if (j == width) {
+                i++;
+                j = 0;
+            }
+        }
     }
 
     @Override

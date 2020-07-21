@@ -21,6 +21,26 @@ public enum TerrainType {
     }
 
     /**
+     * Returns the enumerator corresponding to the integer passed.
+     * 
+     * @param x
+     *            the integer passed
+     * @return the enumerator value associated to the integer value
+     */
+    public static TerrainType fromInteger(final int x) {
+        switch (x) {
+        case 0:
+            return TerrainType.EARTH;
+        case 1:
+            return TerrainType.MOUNTAIN;
+        case 2:
+            return TerrainType.WATER;
+        default:
+            return TerrainType.EARTH;
+        }
+    }
+
+    /**
      * @return the terrainCode
      */
     public int getTerrainCode() {

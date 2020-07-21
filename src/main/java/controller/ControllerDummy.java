@@ -43,7 +43,7 @@ public final class ControllerDummy implements Controller {
 
     @Override
     public void chooseArenaMap(final String name) {
-        List<TerrainType> arenaMap = new ArrayList<>();
+        final List<TerrainType> arenaMap = new ArrayList<>();
         final int height = DUMMY_MAP_HEIGHT;
         final int width = DUMMY_MAP_WIDTH;
         final int cells = height * width;

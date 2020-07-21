@@ -1,42 +1,49 @@
 package view;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.util.Pair;
+import uicontrollers.HeroPickerScene;
+import uicontrollers.PrePickerScene;
+
 /**
  * Implementation of an generic View.
  */
 public final class ViewImpl implements View {
     @Override
     public void startView() {
-       Application.launch(MainWindow.class); 
+        Application.launch(MainWindow.class);
     }
 
     @Override
     public void populatePicker(final List<String> heroPool) {
-        //HeroPickerScene.populatePicker(heroPool);
+        // HeroPickerScene.populatePicker(heroPool);
     }
 
     @Override
     public void showMainMenu() {
-        /*try {
-              MainWindow.getStage().setScene(new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
-              HeroPickerScene.populate();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }*/
+       
     }
- 
+
     @Override
     public void showPrePickerScreen() {
-        // TODO Auto-generated method stub
+        try {
+            MainWindow.getStage().setScene(new PrePickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/prepicker.fxml"))));
+       } catch (IOException e) {
+           e.printStackTrace();
+       }
     }
 
     @Override
     public void showPickerScreen() {
-        // TODO Auto-generated method stub
+        try {
+             MainWindow.getStage().setScene(new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

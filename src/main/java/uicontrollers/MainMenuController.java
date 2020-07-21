@@ -1,35 +1,29 @@
 package uicontrollers;
-
-import javafx.stage.Stage;
+import controller.ControllerDummy;
+import javafx.fxml.FXML;
 /**
+ * the main menu of the application.
  * 
- * Represents the controller for the Main Menu Scene.
- *
  */
-public interface MainMenuController {
-    /**
-     * opens the pre picker page.
-     */
-    void start1PGame();
-    /**
-     * opens the pre-picker page but for the two player mode.
-     */
-    void start2PGame();
-    /**
-     * opens the settings page.
-     * 
-     */
-    void openSettings();
-    /**
-     * closes the window and stops the application.
-     * 
-     */
-    void exitGame();
-    /**
-     * @param stage
-     *          the stage used for the application
-     * 
-     */
-    void setStage(Stage stage);
+public class MainMenuController {
+    @FXML
+    private void start1PGame() {
+        //ControllerDummy.getInstance().getView().showPickerScreen();
+    }
 
+    @FXML
+    private void start2PGame() {
+       ControllerDummy.getInstance().getView().showPrePickerScreen();
+       System.out.println("test");
+    }
+
+    @FXML
+    void openSettings() {
+
+    }
+
+    @FXML
+   private void exitGame() {
+        Runtime.getRuntime().exit(0);
+    }
 }

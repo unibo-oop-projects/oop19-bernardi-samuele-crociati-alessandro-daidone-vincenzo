@@ -1,4 +1,5 @@
 package view;
+
 import java.util.List;
 import java.util.Map;
 import javafx.util.Pair;
@@ -12,135 +13,165 @@ public interface View {
      * Start the View of the application.
      */
     void startView();
+
     /**
      * Show the Main Menu of the application.
      */
     void showMainMenu();
+
     /**
      * Show the pre picker screen.
      */
     void showPrePickerScreen();
+
     /**
      * Show the Hero Picker screen.
      */
     void showPickerScreen();
+
     /**
      * Show the game screen.
      */
     void showGameScreen();
+
     /**
      * Show the editor screen.
      */
     void showEditorScreen();
+
     /**
      * Show the screen of the endgame.
      */
     void showEndgameScreen();
+
     /**
      * Populate the hero picker.
      * 
      * @param heroPool
-     *          the list of images of the heroes
+     *            the list of images of the heroes
      */
-    void populatePicker(List<String> heroPool); 
+    void populatePicker(List<String> heroPool);
+
     /**
      * Updates the team one hero list.
      * 
      * @param heroImagesNames
-     *          the list of the images of the team one
+     *            the list of the images of the team one
      */
     void updatePickerTeamOne(List<String> heroImagesNames);
+
     /**
      * Updates the team two hero list.
      * 
      * @param heroImagesNames
-     *          the list of the images of the team two
+     *            the list of the images of the team two
      */
     void updatePickerTeamTwo(List<String> heroImagesNames);
+
     /**
      * Updates the hero pool picker.
      * 
      * @param heroImagesNames
-     *          the list of the images of the updated hero pool 
+     *            the list of the images of the updated hero pool
      */
     void updatePickerHeroPool(List<String> heroImagesNames);
+
     /**
      * Udates the turn of the player who has to pick an hero.
      * 
      * @param playerTurn
-     *          the name of the player who has to pick.
+     *            the name of the player who has to pick.
      */
     void updatePickerTurn(String playerTurn);
+
     /**
      * Updates the position of the cursor in the hero pool.
      */
     void updatePickerSelectionPosition();
+
     /**
      * Draw the terrain blocks of the arena.
      * 
      * @param arenaMap
-     *          the Map wich each element has a pair of x and y coordinates and the name of the image of the terrain 
+     *            the Map wich each element has a pair of x and y coordinates and
+     *            the name of the image of the terrain
      */
     void drawArenaTerrain(Map<Pair<Integer, Integer>, String> arenaMap);
+
     /**
      * Draw the alive heroes in the arena.
      * 
      * @param aliveEntities
-     *          the Map wich each element has a pair of x and y coordinates and the name of the image of the hero 
+     *            the Map wich each element has a pair of x and y coordinates and
+     *            the name of the image of the hero
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities);
+
     /**
      * Show all the stats of the element selected.
      * 
      * @param infos
-     *          list containing all the infos of the selected element
+     *            list containing all the infos of the selected element
      */
     void showSelectionInfo(List<String> infos);
+
     /**
      * Show all the stats of the element hovered by the cursor of the arena.
      * 
      * @param infos
-     *          list containing all the infos of the element hovered by the cursor 
+     *            list containing all the infos of the element hovered by the cursor
      */
     void showCursorSelectionInfo(List<String> infos);
+
     /**
      * Update the element selected in the arena.
      * 
      * @param position
-     *          the new position wich the cursor must be located
+     *            the new position wich the cursor must be located
      */
     void updateSelectionPosition(Pair<Integer, Integer> position);
+
     /**
      * Update the position of the cursor in the arena.
      * 
      * @param position
-     *          the new position wich the cursor must be located
+     *            the new position wich the cursor must be located
      */
     void updateCursorSelectedPosition(Pair<Integer, Integer> position);
+
     /**
-     * Shows in the arena grid the cells candidates where the selected hero can attack.
-     * @param positions
-     *          list of position of the cells where the hero can attack
-     */
-    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
-    /**
-     * Shows in the arena grid the cells candidates where the selected hero can move.
-     * @param positions
-     *          list of position of the cells where the hero can move
-     */
-    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
-    /**
-     * Shows in the arena grid the cells candidates where the hero hovered by the arena cursor can attack.
-     *
-     * @param positions
-     *          list of position of the cells where the hovered hero can attack
-     */
-    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
-    /**
-     *Shows in the arena grid the cells candidates where the hero hovered by the arena cursor can move.
+     * Shows in the arena grid the cells candidates where the selected hero can
+     * attack.
      * 
      * @param positions
-     *           list of position of the cells where the hovered hero can move
+     *            list of position of the cells where the hero can attack
+     */
+    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+
+    /**
+     * Shows in the arena grid the cells candidates where the selected hero can
+     * move.
+     * 
+     * @param positions
+     *            list of position of the cells where the hero can move
+     */
+    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+
+    /**
+     * Shows in the arena grid the cells candidates where the hero hovered by the
+     * arena cursor can attack.
+     *
+     * @param positions
+     *            list of position of the cells where the hovered hero can attack
+     */
+    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+
+    /**
+     * Shows in the arena grid the cells candidates where the hero hovered by the
+     * arena cursor can move.
+     * 
+     * @param positions
+     *            list of position of the cells where the hovered hero can move
      */
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
 }

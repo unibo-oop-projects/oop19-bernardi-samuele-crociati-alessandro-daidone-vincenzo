@@ -7,9 +7,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane minHeight="500.0" minWidth="500.0" prefHeight="543.0" prefWidth="592.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.MainMenuControllerImpl">
+<BorderPane minHeight="500.0" minWidth="500.0" prefHeight="543.0" prefWidth="592.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.MainMenuController">
    <top>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="BATTLE TATICS" textAlignment="CENTER" BorderPane.alignment="CENTER">
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="title" text="BATTLE TACTICS" textAlignment="CENTER" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets top="50.0" />
          </BorderPane.margin>
@@ -25,15 +25,15 @@
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btn2P" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Start 2P Game">
+            <Button fx:id="btn2P" mnemonicParsing="false" onMouseClicked="#start2PGame" prefHeight="57.0" prefWidth="230.0" text="Start 2P Game">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btnSettings" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Settings">
+            <Button fx:id="btnSettings" mnemonicParsing="false" onMouseClicked="#openSettings" prefHeight="57.0" prefWidth="230.0" text="Settings">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btnQuit" mnemonicParsing="false" onAction="#exitGame" prefHeight="57.0" prefWidth="230.0" text="Quit">
+            <Button fx:id="btnQuit" mnemonicParsing="false" onMouseClicked="#exitGame" prefHeight="57.0" prefWidth="230.0" text="Quit">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>

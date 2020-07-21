@@ -160,8 +160,12 @@ public interface Model {
      * 
      * @param arenaMap
      *            the arena map to be created
+     * @param height
+     *            the height of the map
+     * @param width
+     *            the width of the map
      */
-    void generateArenaMap(List<TerrainType> arenaMap);
+    void generateArenaMap(List<TerrainType> arenaMap, int height, int width);
 
     /// PICKER
 

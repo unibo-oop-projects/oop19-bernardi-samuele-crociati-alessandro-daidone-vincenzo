@@ -1,333 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.text.*?>
-<?import java.lang.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.layout.AnchorPane?>
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="486.0" prefWidth="1063.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Choose your characters" BorderPane.alignment="CENTER">
          <font>
             <Font size="32.0" />
          </font></Text>
    </top>
-   <center>
-      <GridPane BorderPane.alignment="CENTER">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <BorderPane prefHeight="200.0" prefWidth="200.0">
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MAGE" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-            <BorderPane layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="WARRIOR" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-            <BorderPane layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ALCHEMIST" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-            <BorderPane layoutX="10.0" layoutY="110.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="WARLOCK" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-            <BorderPane layoutX="210.0" layoutY="110.0" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SHAMAN" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-            <BorderPane layoutX="10.0" layoutY="210.0" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-               <center>
-                  <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="57.0" text="Button" BorderPane.alignment="CENTER" />
-               </center>
-               <left>
-                  <VBox prefHeight="78.0" prefWidth="118.0" BorderPane.alignment="CENTER">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="100" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK          " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="10" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="MP            " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="50" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="RANGE       " />
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </left>
-               <top>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HEALER" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Text>
-               </top>
-               <GridPane.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </GridPane.margin>
-            </BorderPane>
-         </children>
-      </GridPane>
-   </center>
    <left>
-      <VBox prefHeight="276.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox id="player1pool" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P1" wrappingWidth="52.349609375">
                <VBox.margin>
                   <Insets left="30.0" top="10.0" />
                </VBox.margin>
             </Text>
-            <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button">
-               <VBox.margin>
-                  <Insets left="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button">
-               <VBox.margin>
-                  <Insets left="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button">
-               <VBox.margin>
-                  <Insets left="25.0" />
-               </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button">
-               <VBox.margin>
-                  <Insets left="25.0" />
-               </VBox.margin>
-            </Button>
          </children>
          <BorderPane.margin>
             <Insets />
@@ -335,25 +22,92 @@
       </VBox>
    </left>
    <right>
-      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+      <VBox id="player2pool" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox prefHeight="315.0" prefWidth="100.0">
-               <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P2" wrappingWidth="52.349609375" />
-                  <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button" />
-                  <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button" />
-                  <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button" />
-                  <Button mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="Button" />
-               </children>
-            </VBox>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P2">
+               <VBox.margin>
+                  <Insets right="30.0" top="10.0" />
+               </VBox.margin>
+            </Text>
          </children>
       </VBox>
    </right>
-   <bottom>
-      <HBox prefHeight="48.0" prefWidth="573.0" BorderPane.alignment="CENTER">
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" text="Button" />
+            <FlowPane id="heropool" fx:id="heropool" prefHeight="320.0" prefWidth="648.0" />
+            <HBox alignment="CENTER" prefHeight="127.0" prefWidth="839.0" />
          </children>
-      </HBox>
+      </VBox>
+   </center>
+   <bottom>
+      <GridPane alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="643.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Hero Name : " textAlignment="CENTER" wrappingWidth="118.13671875" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points : " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Range : " textAlignment="RIGHT" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mana Points : " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points : " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text fx:id="hplbl" layoutX="14.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text fx:id="rangelbl" layoutX="191.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text fx:id="mplbl" layoutX="191.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text layoutX="439.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Text id="heroName" fx:id="heronamelbl" layoutX="16.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hero Name" textAlignment="CENTER" wrappingWidth="118.13671875" GridPane.columnIndex="2" GridPane.halignment="LEFT">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Text>
+         </children>
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <BorderPane.margin>
+            <Insets bottom="20.0" />
+         </BorderPane.margin>
+      </GridPane>
    </bottom>
-</BorderPane>
+</BorderPane

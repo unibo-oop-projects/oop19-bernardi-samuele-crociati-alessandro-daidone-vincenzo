@@ -1,63 +1,40 @@
 package controller;
 
-import model.Direction;
 import view.View;
 
-public class ControllerImpl implements Controller {
+public final class ControllerImpl implements Controller {
 
     @Override
     public void setView(final View v) {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
     public void loadModel() {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
-    public void changeTurn() {
+    public void startGameLoop() {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
-    public void startPicker() {
+    public void setTeamSize(final int teamSize) {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
-    public void movePickerPosition(final Direction direction) {
+    public void chooseArenaMap(final String name) {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
-    public void moveGamePosition(final Direction direction) {
+    public View getView() {
         // TODO Auto-generated method stub
-        
+        return null;
     }
-
-    @Override
-    public void choosePickerSelection() {
-        // TODO Auto-generated method stub
-        
-    }
-
-    @Override
-    public void chooseGameSelection() {
-        // TODO Auto-generated method stub
-        
-    }
-
-    @Override
-    public void startGame() {
-        // TODO Auto-generated method stub
-        
-    }
-
 
 }

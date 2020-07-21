@@ -11,7 +11,7 @@ public interface Controller {
      * Creates the model by reading the arena and hero pool settings.
      */
     void loadModel();
-    
+
     /**
      * Loads map names into view.
      */
@@ -38,7 +38,7 @@ public interface Controller {
      * 
      */
     void startGameLoop();
-    
+
     /**
      * Sets the Controller "view".
      *

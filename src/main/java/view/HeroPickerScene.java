@@ -1,4 +1,4 @@
-package uicontrollers;
+package view;
 import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;

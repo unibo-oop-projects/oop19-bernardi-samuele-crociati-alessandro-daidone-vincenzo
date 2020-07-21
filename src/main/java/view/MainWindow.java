@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 /**
  * 
- *
+ * 
  */
 public class MainWindow extends Application {
     private static final int PROPORTION = 3;

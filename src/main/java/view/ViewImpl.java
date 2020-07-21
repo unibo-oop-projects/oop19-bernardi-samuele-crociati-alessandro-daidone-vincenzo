@@ -6,8 +6,6 @@ import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.util.Pair;
-import uicontrollers.HeroPickerScene;
-import uicontrollers.PrePickerScene;
 
 /**
  * Implementation of an generic View.

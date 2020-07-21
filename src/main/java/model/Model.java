@@ -3,7 +3,6 @@ package model;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import javafx.util.Pair;
 import model.entities.Entity;
@@ -162,7 +161,7 @@ public interface Model {
      * @param arenaMap
      *            the arena map to be created
      */
-    void generateArenaMap(Stream<TerrainType> arenaMap);
+    void generateArenaMap(List<TerrainType> arenaMap);
 
     /// PICKER
 
@@ -285,5 +284,4 @@ public interface Model {
      * @return the info of the current selection
      */
     List<String> getCurrentHeroInfo();
-
 }

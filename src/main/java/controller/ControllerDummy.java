@@ -58,7 +58,7 @@ public final class ControllerDummy implements Controller {
         final List<String> mapNames = new ArrayList<>();
         mapNames.add("DUMMY");
         mapNames.add("DUMMY2");
-        this.v.populateArenaBox(mapNames);
+        this.v.showPrePickerScreen(mapNames);
     }
 
     @Override

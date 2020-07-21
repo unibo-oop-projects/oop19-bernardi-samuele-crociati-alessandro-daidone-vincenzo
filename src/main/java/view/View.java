@@ -2,6 +2,7 @@ package view;
 
 import java.util.List;
 import java.util.Map;
+
 import javafx.util.Pair;
 
 /**
@@ -20,9 +21,10 @@ public interface View {
     void showMainMenu();
 
     /**
-     * Show the pre picker screen.
+     * Show the prepicker screen.
+     * @param arenaNames the arena names
      */
-    void showPrePickerScreen();
+    void showPrePickerScreen(List<String> arenaNames);
 
     /**
      * Show the Hero Picker screen.

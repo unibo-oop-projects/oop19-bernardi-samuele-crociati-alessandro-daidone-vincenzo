@@ -1,6 +1,8 @@
 package uicontrollers;
+
 import controller.ControllerDummy;
 import javafx.fxml.FXML;
+
 /**
  * the main menu of the application.
  * 
@@ -8,22 +10,21 @@ import javafx.fxml.FXML;
 public class MainMenuController {
     @FXML
     private void start1PGame() {
-        //ControllerDummy.getInstance().getView().showPickerScreen();
+        // ControllerDummy.getInstance().getView().showPickerScreen();
     }
 
     @FXML
     private void start2PGame() {
-       ControllerDummy.getInstance().getView().showPrePickerScreen();
-       System.out.println("test");
+        ControllerDummy.getInstance().loadMapNames();
     }
 
     @FXML
-    void openSettings() {
+    private void openSettings() {
 
     }
 
     @FXML
-   private void exitGame() {
+    private void exitGame() {
         Runtime.getRuntime().exit(0);
     }
 }

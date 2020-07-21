@@ -3,8 +3,10 @@ package view;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.util.Pair;
 
 /**
@@ -23,22 +25,26 @@ public final class ViewImpl implements View {
 
     @Override
     public void showMainMenu() {
-       
+
     }
 
     @Override
-    public void showPrePickerScreen() {
+    public void showPrePickerScreen(final List<String> arenaNames) {
+        Scene prePickerScene;
         try {
-            MainWindow.getStage().setScene(new PrePickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/prepicker.fxml"))));
-       } catch (IOException e) {
-           e.printStackTrace();
-       }
+            prePickerScene = new PrePickerScene(
+                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/prepicker.fxml")), arenaNames);
+            MainWindow.getStage().setScene(prePickerScene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void showPickerScreen() {
         try {
-             MainWindow.getStage().setScene(new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
+            MainWindow.getStage().setScene(
+                    new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -133,4 +139,5 @@ public final class ViewImpl implements View {
     public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         // TODO Auto-generated method stub
     }
+
 }

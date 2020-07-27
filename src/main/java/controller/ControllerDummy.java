@@ -11,6 +11,8 @@ import view.View;
 public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAP_HEIGHT = 8;
     private static final int DUMMY_MAP_WIDTH = 6;
+    private static final String DEFAULT_WARRIOR_IMAGE = "images/warrior.png";
+    private static final String DEFAULT_MAGE_IMAGE = "images/mage.png";
 
     private static Controller controllerInstance;
     private View v;
@@ -74,19 +76,19 @@ public final class ControllerDummy implements Controller {
     @Override
     public void loadHeroImages() {
         final List<String> heroImages = new ArrayList<>();
-        heroImages.add("images/warrior.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
-        heroImages.add("images/mage.png");
+        heroImages.add(DEFAULT_WARRIOR_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
+        heroImages.add(DEFAULT_MAGE_IMAGE);
         this.v.showPickerScreen(heroImages);
     }
 }

@@ -71,4 +71,22 @@ public final class ControllerDummy implements Controller {
         return this.v;
     }
 
+    @Override
+    public void loadHeroImages() {
+        final List<String> heroImages = new ArrayList<>();
+        heroImages.add("images/warrior.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        this.v.showPickerScreen(heroImages);
+    }
 }

@@ -12,28 +12,18 @@ import javafx.scene.layout.FlowPane;
  * 
  */
 public class HeroPickerScene extends Scene {
-    private final Scene heroScene;
-    private final FlowPane heroPoolPane;
     private static final int OFFSET = 20;
     /**
      * 
      * @param root
      *            the parent used to load the window
-     */
-    public HeroPickerScene(final Parent root) {
-        super(root);
-        this.heroScene = root.getScene();
-        // this.heroScene = MainWindow.getScene();
-        root.getScene().getStylesheets().add("style/style.css");
-        // this.heroScene = new Scene(root);
-        heroPoolPane = (FlowPane) heroScene.lookup("#heropool");
-    }
-    /**
-     * 
      * @param heroPool
      *            the list of the paths of the hero images
      */
-    public void populatePicker(final List<String> heroPool) {
+    public HeroPickerScene(final Parent root, final List<String> heroPool) {
+        super(root);
+        final var heroScene = root.getScene();
+        final var heroPoolPane = (FlowPane) heroScene.lookup("#heropool");
         for (final String s : heroPool) {
             final Image heroImg = new Image(s, 40, 40, false, false);
             final Button btn = new Button();

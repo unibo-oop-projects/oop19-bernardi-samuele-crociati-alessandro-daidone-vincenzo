@@ -18,6 +18,11 @@ public interface Controller {
     void loadMapNames();
 
     /**
+     * Loads the hero images into view.
+     */
+    void loadHeroImages();
+
+    /**
      * Sets the team size in model.
      * 
      * @param teamSize

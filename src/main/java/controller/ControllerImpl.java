@@ -43,4 +43,10 @@ public final class ControllerImpl implements Controller {
 
     }
 
+    @Override
+    public void loadHeroImages() {
+        // TODO Auto-generated method stub
+        
+    }
+
 }

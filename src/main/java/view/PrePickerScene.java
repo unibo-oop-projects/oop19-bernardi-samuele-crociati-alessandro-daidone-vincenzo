@@ -17,6 +17,7 @@ public class PrePickerScene extends Scene {
      * @param root
      *            the parent used to load the window
      * @param arenaNames
+     *            the list of the names of the arenas
      */
     public PrePickerScene(final Parent root, final List<String> arenaNames) {
         super(root);

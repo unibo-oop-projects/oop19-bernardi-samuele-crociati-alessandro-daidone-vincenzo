@@ -28,8 +28,9 @@ public interface View {
 
     /**
      * Show the Hero Picker screen.
+     * @param heroPool
      */
-    void showPickerScreen();
+    void showPickerScreen(List<String> heroPool);
 
     /**
      * Show the game screen.
@@ -46,13 +47,7 @@ public interface View {
      */
     void showEndgameScreen();
 
-    /**
-     * Populate the hero picker.
-     * 
-     * @param heroPool
-     *            the list of images of the heroes
-     */
-    void populatePicker(List<String> heroPool);
+    
 
     /**
      * Updates the team one hero list.

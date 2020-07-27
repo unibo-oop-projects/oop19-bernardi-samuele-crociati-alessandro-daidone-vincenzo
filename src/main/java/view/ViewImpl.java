@@ -19,11 +19,6 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void populatePicker(final List<String> heroPool) {
-        // HeroPickerScene.populatePicker(heroPool);
-    }
-
-    @Override
     public void showMainMenu() {
 
     }
@@ -41,10 +36,12 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showPickerScreen() {
+    public void showPickerScreen(final List<String> heroPool) {
+        Scene heroPickerScene;
         try {
-            MainWindow.getStage().setScene(
-                    new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
+            heroPickerScene = new HeroPickerScene(
+                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml")), heroPool);
+            MainWindow.getStage().setScene(heroPickerScene);
         } catch (IOException e) {
             e.printStackTrace();
         }

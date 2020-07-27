@@ -10,14 +10,8 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 <BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Choose your characters" BorderPane.alignment="CENTER">
-         <font>
-            <Font size="32.0" />
-         </font></Text>
-   </top>
    <left>
-      <VBox id="player1pool" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox id="player1pool" fx:id="team1" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P1" wrappingWidth="52.349609375">
                <VBox.margin>
@@ -31,7 +25,7 @@
       </VBox>
    </left>
    <right>
-      <VBox id="player2pool" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox id="player2pool" fx:id="team2" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P2">
                <VBox.margin>
@@ -52,42 +46,7 @@
    <bottom>
       <GridPane alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="643.0" BorderPane.alignment="CENTER">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Hero Name : " textAlignment="CENTER" wrappingWidth="118.13671875" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
-               <font>
-                  <Font size="19.0" />
-               </font>
-            </Text>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points : " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
-            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Range : " textAlignment="RIGHT" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
-            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mana Points : " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
             <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points : " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
-            <Text fx:id="hplbl" layoutX="14.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
-            <Text fx:id="rangelbl" layoutX="191.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
-            <Text fx:id="mplbl" layoutX="191.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <font>
                   <Font size="18.0" />
                </font>
@@ -97,11 +56,46 @@
                   <Font size="18.0" />
                </font>
             </Text>
-            <Text id="heroName" fx:id="heronamelbl" layoutX="16.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hero Name" textAlignment="CENTER" wrappingWidth="118.13671875" GridPane.columnIndex="2" GridPane.halignment="LEFT">
+            <Label text="Hero name:" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                <font>
                   <Font size="19.0" />
                </font>
-            </Text>
+            </Label>
+            <Label fx:id="heroname" alignment="CENTER" text="Hero name" GridPane.columnIndex="2">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label text="Health Points :" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label fx:id="hp" contentDisplay="CENTER" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label text="Range :" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label fx:id="range" text="0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label text="Mana Points :" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+            <Label fx:id="mp" text="0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
          </children>
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -119,4 +113,11 @@
          </BorderPane.margin>
       </GridPane>
    </bottom>
+   <top>
+      <Label alignment="CENTER" text="Choose your heores" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="32.0" />
+         </font>
+      </Label>
+   </top>
 </BorderPane>

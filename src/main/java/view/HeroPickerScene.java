@@ -1,18 +1,23 @@
 package view;
+
 import java.util.List;
-import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
+import uicontrollers.HeroPickerController;
+
 /**
  * Implementation of the scene where the player creates the team of heroes.
  * 
  */
 public class HeroPickerScene extends Scene {
     private static final int OFFSET = 20;
+
     /**
      * 
      * @param root
@@ -28,6 +33,12 @@ public class HeroPickerScene extends Scene {
             final Image heroImg = new Image(s, 40, 40, false, false);
             final Button btn = new Button();
             btn.setGraphic(new ImageView(heroImg));
+            btn.setOnAction(e -> {
+                HeroPickerController.heroClick(e);
+            });
+            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                HeroPickerController.heroFocusChanged(btn, newVal);
+            });
             heroPoolPane.getChildren().add(btn);
             FlowPane.setMargin(btn, new Insets(OFFSET));
         }

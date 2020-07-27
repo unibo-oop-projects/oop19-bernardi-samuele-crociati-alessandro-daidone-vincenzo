@@ -21,8 +21,13 @@ public class PrePickerScene extends Scene {
      */
     public PrePickerScene(final Parent root, final List<String> arenaNames) {
         super(root);
-        final var prePicker = root.getScene();
-        final var arenaBox = (ChoiceBox<String>) prePicker.lookup("#arenaList");
+        final Scene prePicker = root.getScene();
+        /*
+         * We are specifically searching for a ChoiceBox<String> so the warning can be
+         * suppressed
+         */
+        @SuppressWarnings("unchecked")
+        final ChoiceBox<String> arenaBox = (ChoiceBox<String>) prePicker.lookup("#arenaList");
         arenaBox.setItems(FXCollections.observableArrayList(arenaNames));
         arenaBox.setValue(arenaBox.getItems().get(0));
     }

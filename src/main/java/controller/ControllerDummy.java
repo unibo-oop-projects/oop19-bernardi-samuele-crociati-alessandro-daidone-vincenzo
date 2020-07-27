@@ -1,0 +1,92 @@
+package controller;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import model.Model;
+import model.ModelImpl;
+import model.utilities.TerrainType;
+import view.View;
+
+public final class ControllerDummy implements Controller {
+    private static final int DUMMY_MAP_HEIGHT = 8;
+    private static final int DUMMY_MAP_WIDTH = 6;
+
+    private static Controller controllerInstance;
+    private View v;
+    private Model m;
+
+    private ControllerDummy() {
+    }
+
+    public static synchronized Controller getInstance() {
+        if (ControllerDummy.controllerInstance == null) {
+            ControllerDummy.controllerInstance = new ControllerDummy();
+        }
+        return ControllerDummy.controllerInstance;
+    }
+
+    @Override
+    public void loadModel() {
+        this.m = new ModelImpl();
+    }
+
+    @Override
+    public void startGameLoop() {
+        v.startView();
+    }
+
+    @Override
+    public void setTeamSize(final int teamSize) {
+        this.m.setTeamSize(teamSize);
+    }
+
+    @Override
+    public void chooseArenaMap(final String name) {
+        final List<TerrainType> arenaMap = new ArrayList<>();
+        final int height = DUMMY_MAP_HEIGHT;
+        final int width = DUMMY_MAP_WIDTH;
+        final int cells = height * width;
+        for (int i = 0; i < cells; i++) {
+            arenaMap.add(TerrainType.EARTH);
+        }
+        this.m.generateArenaMap(arenaMap, height, width);
+    }
+
+    @Override
+    public void loadMapNames() {
+        final List<String> mapNames = new ArrayList<>();
+        mapNames.add("DUMMY");
+        mapNames.add("DUMMY2");
+        this.v.showPrePickerScreen(mapNames);
+    }
+
+    @Override
+    public void setView(final View v) {
+        this.v = v;
+    }
+
+    @Override
+    public View getView() {
+        return this.v;
+    }
+
+    @Override
+    public void loadHeroImages() {
+        final List<String> heroImages = new ArrayList<>();
+        heroImages.add("images/warrior.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        heroImages.add("images/mage.png");
+        this.v.showPickerScreen(heroImages);
+    }
+}

@@ -5,7 +5,7 @@ import java.util.List;
 
 import utilities.EntityStatus;
 
-public class Obstacle implements Entity {
+public final class Obstacle implements Entity {
 
     @Override
     public void move(final Point newPosition) {
@@ -62,13 +62,7 @@ public class Obstacle implements Entity {
     }
 
     @Override
-    public MovementType getMovement() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public String getResource() {
+    public MovementType getMovementType() {
         // TODO Auto-generated method stub
         return null;
     }

@@ -22,12 +22,15 @@ public interface View {
 
     /**
      * Show the prepicker screen.
-     * @param arenaNames the arena names
+     * 
+     * @param arenaNames
+     *            the arena names
      */
     void showPrePickerScreen(List<String> arenaNames);
 
     /**
      * Show the Hero Picker screen.
+     * 
      * @param heroPool
      */
     void showPickerScreen(List<String> heroPool);
@@ -46,8 +49,6 @@ public interface View {
      * Show the screen of the endgame.
      */
     void showEndgameScreen();
-
-    
 
     /**
      * Updates the team one hero list.

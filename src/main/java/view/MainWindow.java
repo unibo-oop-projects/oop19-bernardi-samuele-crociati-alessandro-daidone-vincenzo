@@ -1,22 +1,26 @@
 package view;
+
 import java.awt.Dimension;
 import java.awt.Toolkit;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
 /**
- *
- *
+ * The main window of the application.
+ * 
  */
-public class MainWindow extends Application {
+public final class MainWindow extends Application {
     private static final int PROPORTION = 3;
     private static Stage pStage;
     private static Scene pScene;
+
     @Override
     /**
-     * 
+     * Starts the application.
      */
     public void start(final Stage stage) throws Exception {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
@@ -33,6 +37,7 @@ public class MainWindow extends Application {
         pStage = stage;
         pScene = scene;
     }
+
     /**
      * 
      * @return the primaryStage
@@ -40,21 +45,23 @@ public class MainWindow extends Application {
     public static Stage getStage() {
         return pStage;
     }
+
     /**
      * Sets the primary stage for the application.
      *
      * @param pStage
-     *          the primary stage used in the application
+     *            the primary stage used in the application
      */
     private void setPrimaryStage(final Stage pStage) {
         MainWindow.pStage = pStage;
     }
+
     /**
      * 
      * @return Scene
      *
      */
     public static Scene getScene() {
-       return pScene;
+        return pScene;
     }
 }

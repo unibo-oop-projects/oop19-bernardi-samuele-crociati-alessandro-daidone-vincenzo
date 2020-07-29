@@ -1,11 +1,10 @@
 package model;
 
-import java.awt.Point;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
+import javafx.util.Pair;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.utilities.ActionPerformed;
@@ -33,33 +32,33 @@ public interface Model {
 
     /**
      * Returns heroes in team one.
-     * 
+     *
      * @return List of heroes in team one
      */
     List<Hero> getTeamOne();
 
     /**
      * Returns heroes in team two.
-     * 
+     *
      * @return List of heroes in team two
      */
     List<Hero> getTeamTwo();
 
     /**
-     * 
+     *
      * @return true if team one is full
      */
     boolean isTeamOneFull();
 
     /**
-     * 
+     *
      * @return true if team two is full
      */
     boolean isTeamTwoFull();
 
     /**
      * Adds an hero to team one.
-     * 
+     *
      * @param hero
      *            the hero to add to the team
      * @throws TeamAlreadyFullException
@@ -69,7 +68,7 @@ public interface Model {
 
     /**
      * Adds an hero to team two.
-     * 
+     *
      * @param hero
      *            the hero to add to the team
      * @throws MismatchedPlayerTurnException
@@ -79,7 +78,7 @@ public interface Model {
 
     /**
      * Removes the specified hero from team one if it's present.
-     * 
+     *
      * @param hero
      *            the hero to be removed
      */
@@ -87,7 +86,7 @@ public interface Model {
 
     /**
      * Removes the specified hero from team two if it's present.
-     * 
+     *
      * @param hero
      *            the hero to be removed
      */
@@ -95,14 +94,14 @@ public interface Model {
 
     /**
      * Getter of the hero pool.
-     * 
+     *
      * @return The list of heroes in the hero pool as a defensive list
      */
     List<Hero> getHeroPool();
 
     /**
      * Sets the provided hero pool as the hero pool the model will use.
-     * 
+     *
      * @param heroPool
      *            the hero pool to be used
      */
@@ -115,7 +114,7 @@ public interface Model {
 
     /**
      * Getter for the player turn during the picker phase of the model.
-     * 
+     *
      * @return the player turn during picker
      */
     PlayerTurn getPickerPlayerTurn();
@@ -127,30 +126,30 @@ public interface Model {
 
     /**
      * Getter for the player turn during the game phase of the model.
-     * 
+     *
      * @return the player turn during game phase
      */
     PlayerTurn getGamePlayerTurn();
 
     /**
      * Getter for the model status.
-     * 
+     *
      * @return the model status
      */
     ModelStatus getModelSTatus();
 
     /**
      * Getter for the arena map.
-     * 
+     *
      * @return the arena as a map
      */
-    Map<Point, TerrainType> getArenaMap();
+    Map<Pair<Integer, Integer>, TerrainType> getArenaMap();
 
     /// PREPICKER
 
     /**
      * Setter for the team size (standard size will be used if not specified).
-     * 
+     *
      * @param teamSize
      *            the size to be used for teams
      */
@@ -158,17 +157,21 @@ public interface Model {
 
     /**
      * Generates an arena map in the model created by the given parameter.
-     * 
+     *
      * @param arenaMap
      *            the arena map to be created
+     * @param height
+     *            the height of the map
+     * @param width
+     *            the width of the map
      */
-    void generateArenaMap(Stream<TerrainType> arenaMap);
+    void generateArenaMap(List<TerrainType> arenaMap, int height, int width);
 
     /// PICKER
 
     /**
      * Moves the picker selection steps amount of times.
-     * 
+     *
      * @param steps
      *            the amount of steps to move
      */
@@ -176,21 +179,21 @@ public interface Model {
 
     /**
      * Performs the selection command in the picker.
-     * 
+     *
      * @return the action that got performed
      */
     ActionPerformed selectPickerSelection();
 
     /**
      * Getter for the picker selection position.
-     * 
+     *
      * @return the position the picker selection is currently at
      */
     int getPickerSelectionPosition();
 
     /**
      * Gets the info of the selection in hero picker.
-     * 
+     *
      * @return the info of the selection
      */
     List<String> getPickerSelectionInfo();
@@ -199,17 +202,17 @@ public interface Model {
 
     /**
      * Getter for the game selection position.
-     * 
+     *
      * @return the position of the current game selection
      */
-    Point getGameSelectionPosition();
+    Pair<Integer, Integer> getGameSelectionPosition();
 
     /**
      * Getter for the game cursor position.
-     * 
+     *
      * @return the current position of the game cursor
      */
-    Point getGameCursorSelectionPosition();
+    Pair<Integer, Integer> getGameCursorSelectionPosition();
 
     /**
      * Gives the selection command to the cursor at its current position.
@@ -218,72 +221,71 @@ public interface Model {
 
     /**
      * Getter for the entity info of the current selection.
-     * 
+     *
      * @return the info of the hero currently selected
      */
     List<String> getGameSelectionInfo();
 
     /**
      * Getter for the coordinates the current game selection can attack.
-     * 
+     *
      * @return the list of coordinates
      */
-    List<Point> getGameSelectionAttackCandidates();
+    List<Pair<Integer, Integer>> getGameSelectionAttackCandidates();
 
     /**
      * Getter for the coordinates the current game selection can move to.
-     * 
+     *
      * @return the list of coordinates
      */
-    List<Point> getGameSelectionMovementCandidates();
+    List<Pair<Integer, Integer>> getGameSelectionMovementCandidates();
 
     /**
      * Getter for the entity info at the current cursor position.
-     * 
+     *
      * @return the info of the entity the cursor currently points to
      */
     List<String> getGameCursorSelectionInfo();
 
     /**
      * Getter for the coordinates the current game cursor selection can attack.
-     * 
+     *
      * @return the list of coordinates
      */
-    List<Point> getGameCursorSelectionAttackCandidates();
+    List<Pair<Integer, Integer>> getGameCursorSelectionAttackCandidates();
 
     /**
      * Getter for the coordinates the current game cursor selection can move to.
-     * 
+     *
      * @return the list of coordinates
      */
-    List<Point> getGameCursorSelectionMovementCandidates();
+    List<Pair<Integer, Integer>> getGameCursorSelectionMovementCandidates();
 
     /**
      * Return the full list of alive entities.
-     * 
+     *
      * @return List of entire collection of entities currently alive in the model
      */
     List<Entity> getAliveEntities();
 
     /**
      * Getter for the game status.
-     * 
+     *
      * @return GameStatus Current game status
      */
     GameStatus getGameStatus();
 
     /**
      * Gets the info of the selection.
-     * 
+     *
      * @return the info of the selection
      */
     List<String> getSelectionInfo();
 
     /**
      * Gets the info of the current selection.
-     * 
+     *
      * @return the info of the current selection
      */
     List<String> getCurrentHeroInfo();
-
 }

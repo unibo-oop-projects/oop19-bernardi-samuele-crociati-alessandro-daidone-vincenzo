@@ -4,39 +4,45 @@ import java.util.List;
 import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.util.Pair;
+
 /**
  * Implementation of an generic View.
  */
 public final class ViewImpl implements View {
     @Override
     public void startView() {
-       Application.launch(MainWindow.class); 
-    }
-
-    @Override
-    public void populatePicker(final List<String> heroPool) {
-        //HeroPickerScene.populatePicker(heroPool);
+        Application.launch(MainWindow.class);
     }
 
     @Override
     public void showMainMenu() {
+
+    }
+
+    @Override
+    public void showPrePickerScreen(final List<String> arenaNames) {
+        Scene prePickerScene;
         try {
-            MainWindow.getStage().setScene(new HeroPickerScene(FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml"))));
-            HeroPickerScene.populate();
+            prePickerScene = new PrePickerScene(
+                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/prepicker.fxml")), arenaNames);
+            MainWindow.getStage().setScene(prePickerScene);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     @Override
-    public void showPrePickerScreen() {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void showPickerScreen() {
-        // TODO Auto-generated method stub
+    public void showPickerScreen(final List<String> heroPool) {
+        Scene heroPickerScene;
+        try {
+            heroPickerScene = new HeroPickerScene(
+                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml")), heroPool);
+            MainWindow.getStage().setScene(heroPickerScene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -128,4 +134,5 @@ public final class ViewImpl implements View {
     public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         // TODO Auto-generated method stub
     }
+
 }

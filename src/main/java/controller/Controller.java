@@ -1,13 +1,48 @@
 package controller;
 
-import model.Direction;
 import view.View;
-
 
 /**
  * Interface for a generic Controller.
  */
 public interface Controller {
+
+    /**
+     * Creates the model by reading the arena and hero pool settings.
+     */
+    void loadModel();
+
+    /**
+     * Loads map names into view.
+     */
+    void loadMapNames();
+
+    /**
+     * Loads the hero images into view.
+     */
+    void loadHeroImages();
+
+    /**
+     * Sets the team size in model.
+     * 
+     * @param teamSize
+     *            the size provided
+     */
+    void setTeamSize(int teamSize);
+
+    /**
+     * Finalizes the arena map selection and generates it in model.
+     * 
+     * @param name
+     *            the name of the arena map chosen
+     */
+    void chooseArenaMap(String name);
+
+    /**
+     * Starts the game loop.
+     * 
+     */
+    void startGameLoop();
 
     /**
      * Sets the Controller "view".
@@ -18,51 +53,10 @@ public interface Controller {
     void setView(View v);
 
     /**
-     * Creates the model by reading the arena and hero pool settings.
+     * Getter for the Controller "view".
      * 
-     * @throws IllegalStateException
-     *             if the model already exists
+     * @return the view
      */
-    void loadModel();
+    View getView();
 
-    /**
-     * Changes turn.
-     */
-    void changeTurn();
-
-    /**
-     * Starts the picker.
-     */
-    void startPicker();
-
-    /**
-     * Moves the currently selected position in the hero picker in a certain direction.
-     * 
-     * @param direction
-     *            the direction in which to move the selection
-     */
-    void movePickerPosition(Direction direction);
-
-    /**
-     * Moves the currently selected position in the game screen in a certain direction.
-     * 
-     * @param direction
-     *            the direction in which to move the selection
-     */
-    void moveGamePosition(Direction direction);
-
-    /**
-     * Gives the select input during picker.
-     */
-    void choosePickerSelection();
-
-    /**
-     * Gives the select input during game.
-     */
-    void chooseGameSelection();
-
-    /**
-     * Starts the game.
-     */
-    void startGame();
 }

@@ -1,26 +1,27 @@
 package application;
-
-
+import controller.Controller;
+import controller.ControllerDummy;
 import view.View;
 import view.ViewImpl;
 
 /**
- * This class represents the Launcher of the system, to bypass JAVA 11 modules constraints.
+ * This class represents the Launcher of the system, to bypass JAVA 11 modules
+ * constraints.
  */
 public final class Launcher {
 
-    
-    
-    private Launcher() { }
+    private Launcher() {
+    }
 
     /**
-     * @param args unused
+     * @param args
+     *            unused
      */
     public static void main(final String[] args) {
-        //Main.main(args);
         final View v = new ViewImpl();
-        v.startView();
-        
-        
+        final Controller c = ControllerDummy.getInstance();
+        c.setView(v);
+        c.loadModel();
+        c.startGameLoop();
     }
 }

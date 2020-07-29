@@ -1,14 +1,13 @@
 package model;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableList;
 
@@ -36,9 +35,10 @@ public final class ModelImpl implements Model {
     private final GameStatus gameStatus;
     private int teamSize;
     private int pickerSelectionPosition;
-    private Point gameSelectionPosition;
-    private Point gameCursorPosition;
+    private Pair<Integer, Integer> gameSelectionPosition;
+    private Pair<Integer, Integer> gameCursorPosition;
     private ModelStatus modelStatus;
+    private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
 
     public ModelImpl() {
         this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PICKER_PLAYER,
@@ -58,14 +58,17 @@ public final class ModelImpl implements Model {
         this.gameStatus = startingGameStatus;
         this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
                 : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
-        this.gameCursorPosition = new Point();
-        this.gameSelectionPosition = new Point();
+        this.gameCursorPosition = new Pair<>(0, 0);
+        this.gameSelectionPosition = new Pair<>(0, 0);
         this.modelStatus = ModelStatus.ACTIVE;
+        this.arenaMap = new HashMap<>();
     }
 
     /**
      * Adds an hero to the pool.
-     * @param hero the hero to add
+     * 
+     * @param hero
+     *            the hero to add
      */
     private void addHeroToPool(final Hero hero) {
         this.heroPool.add(new Pair<>(Objects.requireNonNull(hero), true));
@@ -175,9 +178,8 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public Map<Point, TerrainType> getArenaMap() {
-        // TODO Auto-generated method stub
-        return null;
+    public Map<Pair<Integer, Integer>, TerrainType> getArenaMap() {
+        return new HashMap<>(this.arenaMap);
     }
 
     @Override
@@ -186,9 +188,17 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void generateArenaMap(final Stream<TerrainType> arenaMap) {
-        // TODO Auto-generated method stub
-
+    public void generateArenaMap(final List<TerrainType> arenaMap, final int height, final int width) {
+        int i = 0;
+        int j = 0;
+        for (final var tt : arenaMap) {
+            this.arenaMap.put(new Pair<>(i, j), tt);
+            j++;
+            if (j == width) {
+                i++;
+                j = 0;
+            }
+        }
     }
 
     @Override
@@ -215,13 +225,13 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public Point getGameSelectionPosition() {
-        return new Point(this.gameSelectionPosition);
+    public Pair<Integer, Integer> getGameSelectionPosition() {
+        return this.gameSelectionPosition;
     }
 
     @Override
-    public Point getGameCursorSelectionPosition() {
-        return new Point(this.gameCursorPosition);
+    public Pair<Integer, Integer> getGameCursorSelectionPosition() {
+        return this.gameCursorPosition;
     }
 
     @Override
@@ -237,13 +247,13 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public List<Point> getGameSelectionAttackCandidates() {
+    public List<Pair<Integer, Integer>> getGameSelectionAttackCandidates() {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
-    public List<Point> getGameSelectionMovementCandidates() {
+    public List<Pair<Integer, Integer>> getGameSelectionMovementCandidates() {
         // TODO Auto-generated method stub
         return null;
     }
@@ -255,13 +265,13 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public List<Point> getGameCursorSelectionAttackCandidates() {
+    public List<Pair<Integer, Integer>> getGameCursorSelectionAttackCandidates() {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
-    public List<Point> getGameCursorSelectionMovementCandidates() {
+    public List<Pair<Integer, Integer>> getGameCursorSelectionMovementCandidates() {
         // TODO Auto-generated method stub
         return null;
     }

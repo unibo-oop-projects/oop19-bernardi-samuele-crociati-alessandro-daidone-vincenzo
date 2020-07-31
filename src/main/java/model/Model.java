@@ -94,10 +94,11 @@ public interface Model {
 
     /**
      * Getter of the hero pool.
-     *
-     * @return The list of heroes in the hero pool as a defensive list
+     * 
+     * @return The list of heroes and their availability in the hero pool as a
+     *         defensive list
      */
-    List<Hero> getHeroPool();
+    List<Pair<Hero, Boolean>> getHeroPool();
 
     /**
      * Sets the provided hero pool as the hero pool the model will use.

@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableList;
 
@@ -139,8 +138,8 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public List<Hero> getHeroPool() {
-        return ImmutableList.copyOf(this.heroPool.stream().map(Pair::getKey).collect(Collectors.toList()));
+    public List<Pair<Hero, Boolean>> getHeroPool() {
+        return ImmutableList.copyOf(this.heroPool);
     }
 
     @Override

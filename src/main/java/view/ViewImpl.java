@@ -1,13 +1,12 @@
 package view;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.util.Pair;
+import uicontrollers.HeroPickerController;
 
 /**
  * Implementation of an generic View.
@@ -73,8 +72,10 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerHeroPool(final List<String> heroImagesNames) {
-        // TODO Auto-generated method stub
+    public void updatePickerHeroPool(final List<Pair<String, Boolean>> heroImagesNames) {
+        //Scene heroPickerScene = MainWindow.getStage().getScene();
+        HeroPickerController.updatePool(heroImagesNames);
+        
     }
 
     @Override

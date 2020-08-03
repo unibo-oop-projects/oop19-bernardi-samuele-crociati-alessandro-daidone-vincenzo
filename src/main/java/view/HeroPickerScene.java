@@ -1,13 +1,11 @@
 package view;
-
-import java.util.List;
-
-import javafx.geometry.Insets;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import java.util.List;
+import javafx.geometry.Insets;
 import javafx.scene.layout.FlowPane;
 import uicontrollers.HeroPickerController;
 

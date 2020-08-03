@@ -1,5 +1,4 @@
 package application;
-
 import controller.Controller;
 import controller.ControllerDummy;
 import view.View;

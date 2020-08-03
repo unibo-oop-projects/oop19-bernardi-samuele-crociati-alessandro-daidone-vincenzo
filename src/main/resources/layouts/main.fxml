@@ -33,11 +33,11 @@
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btnQuit" mnemonicParsing="false" onMouseClicked="#exitGame" prefHeight="57.0" prefWidth="230.0" text="Quit">
+            <Button fx:id="btnQuit" mnemonicParsing="false" onAction="#exitGame" prefHeight="57.0" prefWidth="230.0" text="Level Editor">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btnEditor" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Level Editor" />
+            <Button fx:id="btnEditor" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Quit" />
          </children>
       </VBox>
    </center>

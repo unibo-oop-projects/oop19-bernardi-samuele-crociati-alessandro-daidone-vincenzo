@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.Hero;
@@ -120,5 +121,14 @@ public final class ControllerDummy implements Controller {
     private Hero createDummyWarrior() {
         return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
                 MovementType.FEET, new Point(0, 0));
+    }
+
+    public void updatePool() {
+        final List<Pair<Hero, Boolean>> heroPool = this.m.getHeroPool();
+        final List<Pair<String, Boolean>> heroImages = new ArrayList<>();
+        for (final var p : heroPool) {
+            heroImages.add(new Pair<>(p.getKey().getInfo().get(0), p.getValue()));
+        }
+        this.v.updatePickerHeroPool(heroImages);
     }
 }

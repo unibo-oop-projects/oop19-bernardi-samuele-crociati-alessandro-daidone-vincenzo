@@ -16,7 +16,7 @@ import view.View;
 public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAP_HEIGHT = 8;
     private static final int DUMMY_MAP_WIDTH = 6;
-    private static final String DUMMY_WARRIOR_NAME = "wWarrior";
+    private static final String DUMMY_WARRIOR_NAME = "Warrior";
     private static final int DUMMY_WARRIOR_HP = 75;
     private static final int DUMMY_WARRIOR_ATTACK = 6;
     private static final int DUMMY_WARRIOR_DEFENSE = 5;

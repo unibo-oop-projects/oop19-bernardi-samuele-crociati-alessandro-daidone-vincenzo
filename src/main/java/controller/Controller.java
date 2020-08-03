@@ -58,7 +58,7 @@ public interface Controller {
      * @return the view
      */
     View getView();
-    
+
     void updatePool();
 
 }

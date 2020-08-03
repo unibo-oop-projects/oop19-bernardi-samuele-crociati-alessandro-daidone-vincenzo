@@ -1,4 +1,5 @@
 package uicontrollers;
+
 import java.util.List;
 
 import controller.ControllerDummy;
@@ -29,7 +30,7 @@ public class HeroPickerController {
 
     @FXML
     private FlowPane heropool;
-    
+
     /**
      * 
      * @param e
@@ -39,6 +40,7 @@ public class HeroPickerController {
         btnSource.setDisable(true);
         ControllerDummy.getInstance().updatePool();
     }
+
     /**
      * 
      * @param btnSource
@@ -51,9 +53,9 @@ public class HeroPickerController {
             btnSource.setStyle("-fx-border-color: transparent;");
         }
     }
-    
+
     public static void updatePool(final List<Pair<String, Boolean>> heroImagesNames) {
-        //("warrior.png",true)
-        //("warrior.png",false)
+        // ("warrior.png",true)
+        // ("warrior.png",false)
     }
 }

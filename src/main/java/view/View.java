@@ -70,7 +70,7 @@ public interface View {
      * @param heroImagesNames
      *            the list of the images of the updated hero pool
      */
-    void updatePickerHeroPool(List<String> heroImagesNames);
+    void updatePickerHeroPool(final List<Pair<String, Boolean>> heroImagesNames);
 
     /**
      * Udates the turn of the player who has to pick an hero.

@@ -74,9 +74,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerHeroPool(final List<Pair<String, Boolean>> heroImagesNames) {
-        // Scene heroPickerScene = MainWindow.getStage().getScene();
-        HeroPickerController.updatePool(heroImagesNames);
+    public void updatePickerHeroPool(final boolean isPickable, final int index) {
+        HeroPickerController.updatePool(isPickable, index);
     }
 
     @Override

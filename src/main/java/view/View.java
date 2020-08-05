@@ -1,6 +1,8 @@
 package view;
+
 import java.util.List;
 import java.util.Map;
+
 import javafx.util.Pair;
 
 /**
@@ -70,7 +72,7 @@ public interface View {
      * @param heroImagesNames
      *            the list of the images of the updated hero pool
      */
-    void updatePickerHeroPool(final List<Pair<String, Boolean>> heroImagesNames);
+    void updatePickerHeroPool(boolean isPickable, int index);
 
     /**
      * Udates the turn of the player who has to pick an hero.

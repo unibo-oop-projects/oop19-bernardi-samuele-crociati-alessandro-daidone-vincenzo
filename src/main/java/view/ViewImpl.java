@@ -1,7 +1,9 @@
 package view;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -72,10 +74,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerHeroPool(final List<Pair<String, Boolean>> heroImagesNames) {
-        //Scene heroPickerScene = MainWindow.getStage().getScene();
-        HeroPickerController.updatePool(heroImagesNames);
-        
+    public void updatePickerHeroPool(final boolean isPickable, final int index) {
+        HeroPickerController.updatePool(isPickable,index);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package uicontrollers;
 
+import java.util.ArrayList;
+import java.util.List;
 
 import controller.ControllerDummy;
 import javafx.event.ActionEvent;
@@ -10,10 +12,8 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-
 
 /**
  * Controller of the scene where you pick your heroes and add them to your team.
@@ -24,9 +24,13 @@ public class HeroPickerController {
     private static final double IMG_HUE = 0.05;
     private static final double IMG_BRIGHTNESS = 0.8;
     private static final double IMG_SATURATION = 0.8;
+    private static final int COLS_IN_ROW = 5;
 
     @FXML
-    private Label heroname, hp, range, mp;
+    private Label heroname;
+
+    @FXML
+    private Label mp;
 
     @FXML
     private BorderPane heroPickerScreen;
@@ -38,23 +42,59 @@ public class HeroPickerController {
     private VBox team2;
 
     @FXML
-    private static GridPane heropool;
+    private Label hp;
+
+    @FXML
+    private Label range;
+
+    @FXML
+    private GridPane heropool;
+
+    @FXML
+    private void initialize() {
+        int irow = 0;
+        int icol = 0;
+        final List<String> heroPool = new ArrayList<>();
+        heroPool.add("images/warrior.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        heroPool.add("images/mage.png");
+        for (final String s : heroPool) {
+            final Image heroImg = new Image(s, 40, 40, false, false);
+            final Button btn = new Button();
+            btn.setGraphic(new ImageView(heroImg));
+            btn.setOnAction(e -> {
+                this.heroClick(e);
+            });
+            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                this.heroFocusChanged(btn, newVal);
+            });
+            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                this.heroHover(btn, COLS_IN_ROW);
+            });
+            heropool.add(btn, icol, irow);
+            icol++;
+            if (icol == COLS_IN_ROW) {
+                icol = 0;
+                irow++;
+            }
+        }
+    }
 
     /**
      * 
      * @param e
      */
-    public static void heroClick(final ActionEvent e) {
-        final ColorAdjust colorAdjust = new ColorAdjust();
-        final Button btnSource = (Button) e.getSource();
-        colorAdjust.setContrast(IMG_CONTRAST);
-        colorAdjust.setHue(-IMG_HUE);
-        colorAdjust.setBrightness(IMG_BRIGHTNESS);
-        colorAdjust.setSaturation(IMG_SATURATION);
-        final Image image = ((ImageView) btnSource.getGraphic()).getImage();
-        final ImageView imageView = new ImageView(image);
-        imageView.setEffect(colorAdjust);
-        btnSource.setGraphic(imageView);
+    public void heroClick(final ActionEvent e) {
         ControllerDummy.getInstance().updatePool();
     }
 
@@ -63,7 +103,7 @@ public class HeroPickerController {
      * @param btnSource
      * @param newVal
      */
-    public static void heroFocusChanged(final Button btnSource, final Boolean newVal) {
+    public void heroFocusChanged(final Button btnSource, final Boolean newVal) {
         if (btnSource.isFocused()) {
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
         } else {
@@ -71,13 +111,24 @@ public class HeroPickerController {
         }
     }
 
-    public static void heroHover(final Button btnSource){
+    public void heroHover(final Button btnSource, final int columns) {
         if (btnSource.isHover()) {
-            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource), GridPane.getColumnIndex(btnSource), heropool.getColumnCount());
+            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), columns);
         }
     }
 
-    public static void updatePool(final boolean isPickable, final int index) {
+    public void updatePool(final boolean isPickable, final int index) {
         final var btn = (Button) heropool.getChildren().get(index);
+        final ColorAdjust colorAdjust = new ColorAdjust();
+        colorAdjust.setContrast(IMG_CONTRAST);
+        colorAdjust.setHue(-IMG_HUE);
+        colorAdjust.setBrightness(IMG_BRIGHTNESS);
+        colorAdjust.setSaturation(IMG_SATURATION);
+        final Image image = ((ImageView) btn.getGraphic()).getImage();
+        final ImageView imageView = new ImageView(image);
+        imageView.setEffect(colorAdjust);
+        btn.setGraphic(imageView);
     }
+
 }

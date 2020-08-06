@@ -201,9 +201,8 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void movePickerSelection(final int steps) {
-        // TODO Auto-generated method stub
-
+    public void setPickerSelection(final int index) {
+        this.pickerSelectionPosition = index;
     }
 
     @Override

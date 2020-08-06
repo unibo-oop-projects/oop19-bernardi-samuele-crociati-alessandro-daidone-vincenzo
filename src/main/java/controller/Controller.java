@@ -59,6 +59,17 @@ public interface Controller {
      */
     View getView();
 
+    /**
+     * 
+     */
     void updatePool();
+
+    /**
+     * 
+     * @param row
+     * @param column
+     * @param columnCount
+     */
+    void changePickerPosition(int row, int column, int columnCount);
 
 }

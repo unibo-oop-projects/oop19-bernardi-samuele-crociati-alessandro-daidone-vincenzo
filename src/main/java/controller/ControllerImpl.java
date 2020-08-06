@@ -55,4 +55,10 @@ public final class ControllerImpl implements Controller {
 
     }
 
+    @Override
+    public void changePickerPosition(final int row, final int column, final int columnCount) {
+        // TODO Auto-generated method stub
+
+    }
+
 }

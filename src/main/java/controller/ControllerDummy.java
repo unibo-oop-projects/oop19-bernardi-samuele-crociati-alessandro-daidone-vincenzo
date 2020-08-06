@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.Hero;
@@ -109,6 +108,11 @@ public final class ControllerDummy implements Controller {
         this.v.showPickerScreen(List.copyOf(heroImages));
     }
 
+    @Override
+    public void changePickerPosition(final int row, final int column, final int columnCount) {
+        this.m.setPickerSelection(row * columnCount + column);
+    }
+
     private String resourceFromName(final String name) {
         return "images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
     }
@@ -123,12 +127,9 @@ public final class ControllerDummy implements Controller {
                 MovementType.FEET, new Point(0, 0));
     }
 
+    @Override
     public void updatePool() {
-        final List<Pair<Hero, Boolean>> heroPool = this.m.getHeroPool();
-        final List<Pair<String, Boolean>> heroImages = new ArrayList<>();
-        for (final var p : heroPool) {
-            heroImages.add(new Pair<>(p.getKey().getInfo().get(0), p.getValue()));
-        }
-        this.v.updatePickerHeroPool(heroImages);
+        this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                this.m.getPickerSelectionPosition());
     }
 }

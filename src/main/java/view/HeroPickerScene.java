@@ -37,6 +37,9 @@ public class HeroPickerScene extends Scene {
             btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
                 HeroPickerController.heroFocusChanged(btn, newVal);
             });
+             btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                HeroPickerController.heroHover(btn);
+            });
             heroPoolPane.getChildren().add(btn);
             FlowPane.setMargin(btn, new Insets(OFFSET));
         }

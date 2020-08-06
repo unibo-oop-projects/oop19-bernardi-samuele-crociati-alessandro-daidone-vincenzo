@@ -11,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 
@@ -37,7 +38,7 @@ public class HeroPickerController {
     private VBox team2;
 
     @FXML
-    private static FlowPane heropool;
+    private static GridPane heropool;
 
     /**
      * 
@@ -68,6 +69,10 @@ public class HeroPickerController {
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");
         }
+    }
+
+    public static void heroHover(final Button btnSource){
+        ControllerDummy.changePickerPosition(heropool.getRowIndex(btnSource), heropool.getColumnIndex(btnSource), heropool.getColumnCount());
     }
 
     public static void updatePool(final boolean isPickable, final int index) {

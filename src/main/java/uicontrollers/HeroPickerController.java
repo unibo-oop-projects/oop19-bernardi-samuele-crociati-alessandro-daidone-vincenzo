@@ -72,7 +72,9 @@ public class HeroPickerController {
     }
 
     public static void heroHover(final Button btnSource){
-        ControllerDummy.changePickerPosition(heropool.getRowIndex(btnSource), heropool.getColumnIndex(btnSource), heropool.getColumnCount());
+        if (btnSource.isHover()) {
+            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource), GridPane.getColumnIndex(btnSource), heropool.getColumnCount());
+        }
     }
 
     public static void updatePool(final boolean isPickable, final int index) {

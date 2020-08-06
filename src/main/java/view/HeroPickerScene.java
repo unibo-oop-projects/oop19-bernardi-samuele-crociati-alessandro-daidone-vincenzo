@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import java.util.List;
 import javafx.geometry.Insets;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import uicontrollers.HeroPickerController;
 
 /**
@@ -15,6 +16,7 @@ import uicontrollers.HeroPickerController;
  */
 public class HeroPickerScene extends Scene {
     private static final int OFFSET = 20;
+    private static final int COLS_IN_ROW = 5;
 
     /**
      * 
@@ -26,7 +28,9 @@ public class HeroPickerScene extends Scene {
     public HeroPickerScene(final Parent root, final List<String> heroPool) {
         super(root);
         final var heroScene = root.getScene();
-        final var heroPoolPane = (FlowPane) heroScene.lookup("#heropool");
+        final var heroPoolPane = (GridPane) heroScene.lookup("#heropool");
+        int irow = 0;
+        int icol = 0;
         for (final String s : heroPool) {
             final Image heroImg = new Image(s, 40, 40, false, false);
             final Button btn = new Button();
@@ -40,8 +44,13 @@ public class HeroPickerScene extends Scene {
              btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
                 HeroPickerController.heroHover(btn);
             });
-            heroPoolPane.getChildren().add(btn);
-            FlowPane.setMargin(btn, new Insets(OFFSET));
+            heroPoolPane.add(btn, icol, irow);
+            icol++;
+            if (icol == COLS_IN_ROW){
+                icol = 0;
+                irow++;
+            }
+            GridPane.setMargin(btn, new Insets(OFFSET));
         }
     }
 }

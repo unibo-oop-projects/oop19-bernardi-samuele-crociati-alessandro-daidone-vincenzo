@@ -1,20 +1,29 @@
 package controller;
 
+import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
-import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.Hero;
+import model.entities.MovementType;
 import model.utilities.TerrainType;
 import view.View;
 
 public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAP_HEIGHT = 8;
     private static final int DUMMY_MAP_WIDTH = 6;
-    private static final String DEFAULT_WARRIOR_IMAGE = "images/warrior.png";
-    private static final String DEFAULT_MAGE_IMAGE = "images/mage.png";
+    private static final String DUMMY_WARRIOR_NAME = "Warrior";
+    private static final int DUMMY_WARRIOR_HP = 75;
+    private static final int DUMMY_WARRIOR_ATTACK = 6;
+    private static final int DUMMY_WARRIOR_DEFENSE = 5;
+    private static final String DUMMY_MAGE_NAME = "Mage";
+    private static final int DUMMY_MAGE_HP = 50;
+    private static final int DUMMY_MAGE_ATTACK = 10;
+    private static final int DUMMY_MAGE_DEFENSE = 5;
 
     private static Controller controllerInstance;
     private View v;
@@ -77,31 +86,50 @@ public final class ControllerDummy implements Controller {
 
     @Override
     public void loadHeroImages() {
+        final List<Hero> heroPool = new ArrayList<>();
+        heroPool.add(createDummyWarrior());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        this.m.setHeroPool(List.copyOf(heroPool));
         final List<String> heroImages = new ArrayList<>();
-        heroImages.add(DEFAULT_WARRIOR_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        heroImages.add(DEFAULT_MAGE_IMAGE);
-        this.v.showPickerScreen(heroImages);
-    }
-    
-    public void updatePool() {
-        final List<Pair<Hero, Boolean>> heroPool = this.m.getHeroPool();
-        final List<Pair<String, Boolean>> heroImages = new ArrayList<>();
-        for(final var p : heroPool){
-            heroImages.add(new Pair<>(p.getKey().getInfo().get(0), p.getValue()));
+        for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
+            heroImages.add(resourceFromName(h.getInfo().get(0)));
         }
-        this.v.updatePickerHeroPool(heroImages);
+        this.v.showPickerScreen(List.copyOf(heroImages));
+    }
+
+    @Override
+    public void changePickerPosition(final int row, final int column, final int columnCount) {
+        this.m.setPickerSelection(row * columnCount + column);
+    }
+
+    private String resourceFromName(final String name) {
+        return "images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
+    }
+
+    private Hero createDummyMage() {
+        return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
+                new Point(0, 0));
+    }
+
+    private Hero createDummyWarrior() {
+        return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
+                MovementType.FEET, new Point(0, 0));
+    }
+
+    @Override
+    public void updatePool() {
+        this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                this.m.getPickerSelectionPosition());
     }
 }
-
-

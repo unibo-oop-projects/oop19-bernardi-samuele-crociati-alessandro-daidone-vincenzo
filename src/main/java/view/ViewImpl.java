@@ -75,7 +75,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void updatePickerHeroPool(final boolean isPickable, final int index) {
-        HeroPickerController.updatePool(isPickable,index);
+        HeroPickerController.updatePool(isPickable, index);
     }
 
     @Override

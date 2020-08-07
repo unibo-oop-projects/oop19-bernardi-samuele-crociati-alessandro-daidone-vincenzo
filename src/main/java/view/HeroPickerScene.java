@@ -1,5 +1,6 @@
 package view;
 
+import java.io.IOException;
 import java.util.List;
 
 import javafx.application.Platform;
@@ -30,31 +31,37 @@ public class HeroPickerScene extends Scene {
         super(root);
         int irow = 0;
         int icol = 0;
-        final Scene heroScene = root.getScene();
-        final GridPane heroPoolPane = (GridPane) heroScene.lookup("#heropool");
-        final HeroPickerController hpc = (HeroPickerController) new FXMLLoader(
-                getClass().getResource("layouts/heropicker.fxml")).getController();
-        for (final String s : heroPool) {
-            final Image heroImg = new Image(s, 40, 40, false, false);
-            final Button btn = new Button();
-            btn.setGraphic(new ImageView(heroImg));
-            btn.setOnAction(e -> {
-                Platform.runLater(() -> {
-                    hpc.heroClick(e);
+        try {
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
+            loader.load();
+            final Scene heroScene = root.getScene();
+            final GridPane heroPoolPane = (GridPane) heroScene.lookup("#heropool");
+            final HeroPickerController hpc = loader.getController();
+            for (final String s : heroPool) {
+                final Image heroImg = new Image(s, 40, 40, false, false);
+                final Button btn = new Button();
+                btn.setGraphic(new ImageView(heroImg));
+                btn.setOnAction(e -> {
+                    Platform.runLater(() -> {
+                        hpc.heroClick(e);
+                    });
                 });
-            });
-            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
-                hpc.heroFocusChanged(btn, newVal);
-            });
-            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
-                hpc.heroHover(btn, COLS_IN_ROW);
-            });
-            heroPoolPane.add(btn, icol, irow);
-            icol++;
-            if (icol == COLS_IN_ROW) {
-                icol = 0;
-                irow++;
+                btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                    hpc.heroFocusChanged(btn, newVal);
+                });
+                btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                    hpc.heroHover(btn, COLS_IN_ROW);
+                });
+                heroPoolPane.add(btn, icol, irow);
+                icol++;
+                if (icol == COLS_IN_ROW) {
+                    icol = 0;
+                    irow++;
+                }
             }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+
     }
 }

@@ -30,6 +30,7 @@ public interface Entity {
      */
 
     List<String> getInfo();
+
     /**
      * @return the maxHP
      */
@@ -39,6 +40,7 @@ public interface Entity {
      * @return the currentHP
      */
     int getCurrentHP();
+
     /**
      * @return the position
      */

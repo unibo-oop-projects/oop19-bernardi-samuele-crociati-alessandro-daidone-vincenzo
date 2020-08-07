@@ -75,7 +75,8 @@ public final class ViewImpl implements View {
 
     @Override
     public void updatePickerHeroPool(final boolean isPickable, final int index) {
-        new HeroPickerController().updatePool(isPickable, index);
+        ((HeroPickerController) new FXMLLoader(getClass().getResource("layouts/heropicker.fxml")).getController())
+                .updatePool(isPickable, index);
     }
 
     @Override

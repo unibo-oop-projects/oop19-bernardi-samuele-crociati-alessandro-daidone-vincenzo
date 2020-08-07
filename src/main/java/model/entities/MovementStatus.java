@@ -15,6 +15,7 @@ public enum MovementStatus {
      * Hero is exhausted from moving.
      */
     EXHAUSTED("EXHAUSTED");
+
     private String text;
 
     MovementStatus(final String text) {

@@ -15,6 +15,7 @@ public enum PlayerTurn {
      * .
      */
     PLAYER_TWO("Player two's turn");
+
     private String text;
 
     PlayerTurn(final String text) {

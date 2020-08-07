@@ -69,8 +69,11 @@ public interface View {
     /**
      * Updates the hero pool picker.
      * 
-     * @param heroImagesNames
-     *            the list of the images of the updated hero pool
+     * @param isPickable
+     *            wether the hero is pickable or not
+     * 
+     * @param index
+     *            the index
      */
     void updatePickerHeroPool(boolean isPickable, int index);
 

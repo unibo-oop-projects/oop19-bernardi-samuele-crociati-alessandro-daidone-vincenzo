@@ -1,5 +1,7 @@
 package uicontrollers;
 
+import java.util.List;
+
 import controller.ControllerDummy;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,6 +23,7 @@ public class HeroPickerController {
     private static final double IMG_HUE = 0.05;
     private static final double IMG_BRIGHTNESS = 0.8;
     private static final double IMG_SATURATION = 0.8;
+    private static final int COLS_IN_ROW = 5;
 
     @FXML
     private Label heroname;
@@ -45,6 +48,31 @@ public class HeroPickerController {
 
     @FXML
     private GridPane heropool;
+
+    public void initData(final List<String> heroImages) {
+        int irow = 0;
+        int icol = 0;
+        for (final String s : heroImages) {
+            final Image heroImg = new Image(s, 40, 40, false, false);
+            final Button btn = new Button("ASDASDASD");
+            btn.setGraphic(new ImageView(heroImg));
+            btn.setOnAction(e -> {
+                this.heroClick(e);
+            });
+            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                this.heroFocusChanged(btn, newVal);
+            });
+            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                this.heroHover(btn, COLS_IN_ROW);
+            });
+            this.heropool.add(btn, icol, irow);
+            icol++;
+            if (icol == COLS_IN_ROW) {
+                icol = 0;
+                irow++;
+            }
+        }
+    }
 
     /**
      * 

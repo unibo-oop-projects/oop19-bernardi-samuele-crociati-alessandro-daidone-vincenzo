@@ -136,9 +136,14 @@ public class HeroPickerController {
         colorAdjust.setHue(-IMG_HUE);
         colorAdjust.setBrightness(IMG_BRIGHTNESS);
         colorAdjust.setSaturation(IMG_SATURATION);
-        final Image image = ((ImageView) btn.getGraphic()).getImage();
-        final ImageView imageView = new ImageView(image);
-        imageView.setEffect(colorAdjust);
-        btn.setGraphic(imageView);
+        final Image heroImage = ((ImageView) btn.getGraphic()).getImage();
+        final ImageView iv = new ImageView();
+        iv.setImage(heroImage);
+        iv.setFitWidth(DEFAULT_DIMENSION);
+        iv.setPreserveRatio(true);
+        iv.setSmooth(true);
+        iv.setCache(true);
+        iv.setEffect(colorAdjust);
+        btn.setGraphic(iv);
     }
 }

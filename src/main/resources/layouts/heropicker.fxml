@@ -106,7 +106,7 @@
       </GridPane>
    </bottom>
    <top>
-      <Label alignment="CENTER" text="Choose your heores" BorderPane.alignment="CENTER">
+      <Label alignment="CENTER" text="Choose your heroes" BorderPane.alignment="CENTER">
          <font>
             <Font size="32.0" />
          </font>

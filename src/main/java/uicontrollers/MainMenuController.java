@@ -24,6 +24,11 @@ public class MainMenuController {
     }
 
     @FXML
+    private void openMapEditor() { // NOPMD
+        ControllerDummy.getInstance().getView().showEditorScreen();
+    }
+
+    @FXML
     private void exitGame() { // NOPMD
         Runtime.getRuntime().exit(0);
     }

@@ -37,7 +37,7 @@
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></Button>
-            <Button fx:id="btnEditor" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Level Editor" />
+            <Button fx:id="btnEditor" mnemonicParsing="false" prefHeight="57.0" prefWidth="230.0" text="Level Editor" onMouseClicked="#openMapEditor"/>
          </children>
       </VBox>
    </center>

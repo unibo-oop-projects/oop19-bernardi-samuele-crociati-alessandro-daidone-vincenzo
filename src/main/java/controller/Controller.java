@@ -1,5 +1,6 @@
 package controller;
 
+import uicontrollers.HeroPickerController;
 import view.View;
 
 /**
@@ -61,15 +62,16 @@ public interface Controller {
 
     /**
      * 
-     */
-    void updatePool();
-
-    /**
-     * 
      * @param row
      * @param column
      * @param columnCount
      */
     void changePickerPosition(int row, int column, int columnCount);
+
+    /**
+     * 
+     * @param hpc
+     */
+    void updatePool(HeroPickerController hpc);
 
 }

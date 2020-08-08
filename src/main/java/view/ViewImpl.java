@@ -42,7 +42,7 @@ public final class ViewImpl implements View {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
             final Parent root = loader.load();
-            final Scene heroPickerScene = new HeroPickerScene(root, heroPool);
+            final Scene heroPickerScene = new HeroPickerScene(root, heroPool, loader.getController());
             MainWindow.getStage().setScene(heroPickerScene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -75,15 +75,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerHeroPool(final boolean isPickable, final int index) {
-        try {
-            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
-            loader.load();
-            final HeroPickerController hpc = loader.getController();
-            hpc.updatePool(isPickable, index);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void updatePickerHeroPool(final boolean isPickable, final int index, final HeroPickerController hpc) {
+        hpc.updatePool(isPickable, index);
     }
 
     @Override

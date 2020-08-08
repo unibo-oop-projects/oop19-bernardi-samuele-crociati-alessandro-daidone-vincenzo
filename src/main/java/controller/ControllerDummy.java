@@ -11,6 +11,7 @@ import model.ModelImpl;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.utilities.TerrainType;
+import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerDummy implements Controller {
@@ -114,7 +115,7 @@ public final class ControllerDummy implements Controller {
     }
 
     private String resourceFromName(final String name) {
-        return "images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
+        return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
     }
 
     private Hero createDummyMage() {
@@ -128,8 +129,8 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
-    public void updatePool() {
+    public void updatePool(final HeroPickerController hpc) {
         this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
-                this.m.getPickerSelectionPosition());
+                this.m.getPickerSelectionPosition(), hpc);
     }
 }

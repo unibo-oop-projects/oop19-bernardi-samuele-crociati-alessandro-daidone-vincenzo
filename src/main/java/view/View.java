@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import javafx.util.Pair;
+import uicontrollers.HeroPickerController;
 
 /**
  * Interface for a generic View.
@@ -74,8 +75,9 @@ public interface View {
      * 
      * @param index
      *            the index
+     * @param hpc
      */
-    void updatePickerHeroPool(boolean isPickable, int index);
+    void updatePickerHeroPool(boolean isPickable, int index, HeroPickerController hpc);
 
     /**
      * Udates the turn of the player who has to pick an hero.

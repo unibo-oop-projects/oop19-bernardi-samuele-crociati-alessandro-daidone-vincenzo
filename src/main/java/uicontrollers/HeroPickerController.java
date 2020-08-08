@@ -24,6 +24,7 @@ public class HeroPickerController {
     private static final double IMG_BRIGHTNESS = 0.8;
     private static final double IMG_SATURATION = 0.8;
     private static final int COLS_IN_ROW = 5;
+    private static final int DEFAULT_DIMENSION = 40;
 
     @FXML
     private Label heroname;
@@ -49,17 +50,29 @@ public class HeroPickerController {
     @FXML
     private GridPane heropool;
 
+    private HeroPickerController hpc;
+
     /**
      * 
      * @param heroImages
+     * @param hpc
      */
-    public void initData(final List<String> heroImages) {
+    public void initData(final List<String> heroImages, final HeroPickerController hpc) {
+        if (this.hpc == null) {
+            this.hpc = hpc;
+        }
         int irow = 0;
         int icol = 0;
         for (final String s : heroImages) {
-            final Image heroImg = new Image(s, 40, 40, false, false);
-            final Button btn = new Button("ASDASDASD");
-            btn.setGraphic(new ImageView(heroImg));
+            final Image heroImg = new Image(getClass().getResource(s).toExternalForm());
+            final ImageView iv = new ImageView();
+            iv.setImage(heroImg);
+            iv.setFitWidth(DEFAULT_DIMENSION);
+            iv.setPreserveRatio(true);
+            iv.setSmooth(true);
+            iv.setCache(true);
+            final Button btn = new Button();
+            btn.setGraphic(iv);
             btn.setOnAction(e -> {
                 this.heroClick(e);
             });
@@ -83,7 +96,7 @@ public class HeroPickerController {
      * @param e
      */
     public void heroClick(final ActionEvent e) {
-        ControllerDummy.getInstance().updatePool();
+        ControllerDummy.getInstance().updatePool(this.hpc);
     }
 
     /**

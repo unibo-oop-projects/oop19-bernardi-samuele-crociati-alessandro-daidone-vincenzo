@@ -15,6 +15,7 @@ public enum AttackStatus {
      * The Hero is exhausted from attacking.
      */
     EXHAUSTED("EXHAUSTED");
+
     private String text;
 
     AttackStatus(final String text) {

@@ -2,13 +2,8 @@ package view;
 
 import java.util.List;
 
-import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.FlowPane;
 import uicontrollers.HeroPickerController;
 
 /**
@@ -16,7 +11,6 @@ import uicontrollers.HeroPickerController;
  * 
  */
 public class HeroPickerScene extends Scene {
-    private static final int OFFSET = 20;
 
     /**
      * 
@@ -24,23 +18,11 @@ public class HeroPickerScene extends Scene {
      *            the parent used to load the window
      * @param heroPool
      *            the list of the paths of the hero images
+     * @param hpc
+     *            the controller
      */
-    public HeroPickerScene(final Parent root, final List<String> heroPool) {
+    public HeroPickerScene(final Parent root, final List<String> heroPool, final HeroPickerController hpc) {
         super(root);
-        final var heroScene = root.getScene();
-        final var heroPoolPane = (FlowPane) heroScene.lookup("#heropool");
-        for (final String s : heroPool) {
-            final Image heroImg = new Image(s, 40, 40, false, false);
-            final Button btn = new Button();
-            btn.setGraphic(new ImageView(heroImg));
-            btn.setOnAction(e -> {
-                HeroPickerController.heroClick(e);
-            });
-            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
-                HeroPickerController.heroFocusChanged(btn, newVal);
-            });
-            heroPoolPane.getChildren().add(btn);
-            FlowPane.setMargin(btn, new Insets(OFFSET));
-        }
+        hpc.initData(heroPool, hpc);
     }
 }

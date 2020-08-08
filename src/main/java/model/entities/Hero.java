@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.google.common.base.Strings;
+
 import utilities.EntityStatus;
 
 public final class Hero implements Entity {
@@ -19,7 +20,8 @@ public final class Hero implements Entity {
     private final MovementType movementType;
     private Point position;
 
-    public Hero(final String name, final int maxHP, final int attack, final int defense, final MovementType movementType, final Point initialPosition) {
+    public Hero(final String name, final int maxHP, final int attack, final int defense,
+            final MovementType movementType, final Point initialPosition) {
         this.name = Strings.nullToEmpty(name);
         this.maxHP = maxHP;
         this.attack = attack;
@@ -38,9 +40,9 @@ public final class Hero implements Entity {
 
     @Override
     public List<String> getInfo() {
-        return new ArrayList<String>(Arrays.asList(new String[]{this.name, String.valueOf(this.maxHP), String.valueOf(this.currentHP), 
-                                                                  String.valueOf(this.attack), String.valueOf(this.defense), 
-                                                                  this.entityType.toString(), this.entityStatus.toString(), this.movementType.toString()}));
+        return new ArrayList<String>(Arrays.asList(new String[] { this.name, String.valueOf(this.maxHP),
+                String.valueOf(this.currentHP), String.valueOf(this.attack), String.valueOf(this.defense),
+                this.entityType.toString(), this.entityStatus.toString(), this.movementType.toString() }));
     }
 
     @Override
@@ -67,6 +69,7 @@ public final class Hero implements Entity {
     public EntityStatus getStatus() {
         return this.entityStatus;
     }
+
     @Override
     public void loseHP(final int damage) {
         this.currentHP -= damage;
@@ -88,6 +91,7 @@ public final class Hero implements Entity {
     public int getAttack() {
         return this.attack;
     }
+
     /**
      * @return the defense
      */

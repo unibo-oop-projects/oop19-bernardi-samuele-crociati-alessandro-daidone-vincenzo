@@ -173,10 +173,10 @@ public interface Model {
     /**
      * Moves the picker selection steps amount of times.
      *
-     * @param steps
-     *            the amount of steps to move
+     * @param index
+     *            the new index
      */
-    void movePickerSelection(int steps);
+    void setPickerSelection(int index);
 
     /**
      * Performs the selection command in the picker.

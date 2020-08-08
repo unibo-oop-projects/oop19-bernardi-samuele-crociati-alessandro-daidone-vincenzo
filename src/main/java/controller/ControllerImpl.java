@@ -1,5 +1,6 @@
 package controller;
 
+import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
@@ -45,6 +46,18 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void loadHeroImages() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void changePickerPosition(final int row, final int column, final int columnCount) {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void updatePool(final HeroPickerController hpc) {
         // TODO Auto-generated method stub
 
     }

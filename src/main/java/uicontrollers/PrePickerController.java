@@ -9,7 +9,6 @@ import javafx.scene.control.TextField;
 /**
  * Implementation of the view controller class dedicated to the game settings.
  */
-
 public class PrePickerController {
 
     @FXML
@@ -26,6 +25,5 @@ public class PrePickerController {
         ControllerDummy.getInstance().setTeamSize(Integer.parseInt(this.teamSizeBox.getText()));
         ControllerDummy.getInstance().chooseArenaMap(this.arenaList.getSelectionModel().getSelectedItem().toString());
         ControllerDummy.getInstance().loadHeroImages();
-        // ControllerDummy.getInstance().getView().showPickerScreen();
     }
 }

@@ -2,6 +2,7 @@ package view;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.io.IOException;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -23,19 +24,24 @@ public final class MainWindow extends Application {
      * Starts the application.
      */
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
-        final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-        final int sw = (int) screen.getWidth();
-        final int sh = (int) screen.getHeight();
-        final Scene scene = new Scene(root, sw / PROPORTION, sh / PROPORTION);
-        // Stage configuration
-        setPrimaryStage(stage);
-        stage.setTitle("Battle Tactics");
-        stage.setScene(scene);
-        scene.getStylesheets().add("style/style.css");
-        stage.show();
-        pStage = stage;
-        pScene = scene;
+        try {
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/main.fxml"));
+            final Parent root = loader.load();
+            final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+            final int sw = (int) screen.getWidth();
+            final int sh = (int) screen.getHeight();
+            final Scene scene = new Scene(root, sw / PROPORTION, sh / PROPORTION);
+            // Stage configuration
+            setPrimaryStage(stage);
+            stage.setTitle("Battle Tactics");
+            stage.setScene(scene);
+            scene.getStylesheets().add("/style/style.css");
+            stage.show();
+            pStage = stage;
+            pScene = scene;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**

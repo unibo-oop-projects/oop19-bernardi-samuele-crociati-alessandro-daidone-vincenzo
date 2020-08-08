@@ -5,28 +5,51 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 
 public class MapEditorController {
 
     @FXML
-    private Button btnSave, btnImport, btnQuit;
+    private Button btnSave;
+
     @FXML
-    private GridPane Grid;
+    private Button btnImport;
+
     @FXML
-    private Button btnSmallSize, btnMediumSize, btnHighSize;
+    private Button btnQuit;
+
+    @FXML
+    private GridPane grid;
+
+    @FXML
+    private Button btnSmallSize;
+
+    @FXML
+    private Button btnMediumSize;
+
+    @FXML
+    private Button btnHighSize;
+
+    @FXML
+    private HBox hbMapSize;
+
+    private MapEditorController mec;
+
+    public void initData(final MapEditorController mec) {
+        if (this.mec == null) {
+            this.mec = mec;
+        }
+    }
 
     @FXML
     private void handleButtonEventMapEditor(ActionEvent e) {
         if (e.getTarget() == btnSave) {
-
         }
 
         if (e.getTarget() == btnImport) {
-
         }
 
         if (e.getTarget() == btnQuit) {
-
             System.out.println("Quitting...");
             Platform.exit();
         }
@@ -46,13 +69,13 @@ public class MapEditorController {
     }
 
     private void onLoad(int columns, int rows) {
-        Grid.getChildren().clear();
+        grid.getChildren().clear();
         for (int i = 0; i < columns; i++) {
             for (int j = 0; j < rows; j++) {
                 Button bottone = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
-                Grid.add(bottone, i, j);
-                Grid.setFillWidth(bottone, true);
-                Grid.setFillHeight(bottone, true);
+                grid.add(bottone, i, j);
+                grid.setFillWidth(bottone, true);
+                grid.setFillHeight(bottone, true);
             }
         }
     }

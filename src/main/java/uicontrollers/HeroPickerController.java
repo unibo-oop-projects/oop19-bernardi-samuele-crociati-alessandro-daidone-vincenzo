@@ -49,6 +49,10 @@ public class HeroPickerController {
     @FXML
     private GridPane heropool;
 
+    /**
+     * 
+     * @param heroImages
+     */
     public void initData(final List<String> heroImages) {
         int irow = 0;
         int icol = 0;

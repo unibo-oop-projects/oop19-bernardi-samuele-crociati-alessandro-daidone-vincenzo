@@ -31,6 +31,5 @@ public class HeroPickerScene extends Scene {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 }

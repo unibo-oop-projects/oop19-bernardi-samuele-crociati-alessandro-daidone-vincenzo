@@ -6,6 +6,7 @@ import java.util.Map;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.util.Pair;
 import uicontrollers.HeroPickerController;
@@ -26,10 +27,10 @@ public final class ViewImpl implements View {
 
     @Override
     public void showPrePickerScreen(final List<String> arenaNames) {
-        Scene prePickerScene;
         try {
-            prePickerScene = new PrePickerScene(
-                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/prepicker.fxml")), arenaNames);
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/prepicker.fxml"));
+            final Parent root = loader.load();
+            final Scene prePickerScene = new PrePickerScene(root, arenaNames);
             MainWindow.getStage().setScene(prePickerScene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -38,10 +39,10 @@ public final class ViewImpl implements View {
 
     @Override
     public void showPickerScreen(final List<String> heroPool) {
-        Scene heroPickerScene;
         try {
-            heroPickerScene = new HeroPickerScene(
-                    FXMLLoader.load(ClassLoader.getSystemResource("layouts/heropicker.fxml")), heroPool);
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
+            final Parent root = loader.load();
+            final Scene heroPickerScene = new HeroPickerScene(root, heroPool);
             MainWindow.getStage().setScene(heroPickerScene);
         } catch (IOException e) {
             e.printStackTrace();

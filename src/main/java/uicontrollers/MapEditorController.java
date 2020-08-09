@@ -8,6 +8,12 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 
 public class MapEditorController {
+    private static final int DEFAULT_SMALL_HEIGHT = 6;
+    private static final int DEFAULT_SMALL_WIDTH = 6;
+    private static final int DEFAULT_MEDIUM_HEIGHT = 6;
+    private static final int DEFAULT_MEDIUM_WIDTH = 8;
+    private static final int DEFAULT_HIGH_HEIGHT = 10;
+    private static final int DEFAULT_HIGH_WIDTH = 12;
 
     @FXML
     private Button btnSave;
@@ -35,6 +41,10 @@ public class MapEditorController {
 
     private MapEditorController mec;
 
+    /**
+     * 
+     * @param mec
+     */
     public void initData(final MapEditorController mec) {
         if (this.mec == null) {
             this.mec = mec;
@@ -42,11 +52,13 @@ public class MapEditorController {
     }
 
     @FXML
-    private void handleButtonEventMapEditor(ActionEvent e) {
+    private void handleButtonEventMapEditor(final ActionEvent e) { // NOPMD
         if (e.getTarget() == btnSave) {
+            System.out.println("Saving...");
         }
 
         if (e.getTarget() == btnImport) {
+            System.out.println("Importing...");
         }
 
         if (e.getTarget() == btnQuit) {
@@ -56,26 +68,26 @@ public class MapEditorController {
     }
 
     @FXML
-    private void eventButtonMapSize(ActionEvent e) {
+    private void eventButtonMapSize(final ActionEvent e) { // NOPMD
         if (e.getTarget() == btnSmallSize) {
-            onLoad(6, 6);
+            onLoad(DEFAULT_SMALL_HEIGHT, DEFAULT_SMALL_WIDTH);
         }
         if (e.getTarget() == btnMediumSize) {
-            onLoad(6, 8);
+            onLoad(DEFAULT_MEDIUM_HEIGHT, DEFAULT_MEDIUM_WIDTH);
         }
         if (e.getTarget() == btnHighSize) {
-            onLoad(10, 12);
+            onLoad(DEFAULT_HIGH_HEIGHT, DEFAULT_HIGH_WIDTH);
         }
     }
 
-    private void onLoad(int columns, int rows) {
+    private void onLoad(final int columns, final int rows) {
         grid.getChildren().clear();
         for (int i = 0; i < columns; i++) {
             for (int j = 0; j < rows; j++) {
-                Button bottone = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
-                grid.add(bottone, i, j);
-                grid.setFillWidth(bottone, true);
-                grid.setFillHeight(bottone, true);
+                final Button btn = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
+                grid.add(btn, i, j);
+                GridPane.setFillWidth(btn, true);
+                GridPane.setFillHeight(btn, true);
             }
         }
     }

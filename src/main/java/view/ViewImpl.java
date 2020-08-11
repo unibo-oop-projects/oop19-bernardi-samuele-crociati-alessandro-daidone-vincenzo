@@ -80,8 +80,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerTurn(final String playerTurn) {
-        // TODO Auto-generated method stub
+    public void updatePickerTurn(final String playerTurn,final HeroPickerController hpc) {
+        hpc.updateTurn(playerTurn);    
     }
 
     @Override

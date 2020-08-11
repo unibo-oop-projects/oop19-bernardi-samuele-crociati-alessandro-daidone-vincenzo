@@ -85,7 +85,7 @@ public interface View {
      * @param playerTurn
      *            the name of the player who has to pick.
      */
-    void updatePickerTurn(String playerTurn);
+    void updatePickerTurn(String playerTurn, HeroPickerController hpc);
 
     /**
      * Updates the position of the cursor in the hero pool.

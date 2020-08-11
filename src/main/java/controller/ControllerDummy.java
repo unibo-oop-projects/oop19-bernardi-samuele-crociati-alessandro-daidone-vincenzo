@@ -11,6 +11,8 @@ import model.ModelImpl;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.utilities.TerrainType;
+import model.utilities.exceptions.MismatchedPlayerTurnException;
+import model.utilities.exceptions.TeamAlreadyFullException;
 import uicontrollers.HeroPickerController;
 import view.View;
 
@@ -132,5 +134,23 @@ public final class ControllerDummy implements Controller {
     public void updatePool(final HeroPickerController hpc) {
         this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                 this.m.getPickerSelectionPosition(), hpc);
+    }
+
+    public void updateTeamOne(final HeroPickerController hpc) {
+        /*try {
+            this.m.addToTeamOne(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getKey());
+        } catch (TeamAlreadyFullException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } catch (MismatchedPlayerTurnException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        List<Hero> team1List = new ArrayList<>();
+        team1List = this.m.getTeamOne();*/
+    }
+    
+    public void updateTurn(final String playerTurn, final HeroPickerController hpc) {
+        this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
     }
 }

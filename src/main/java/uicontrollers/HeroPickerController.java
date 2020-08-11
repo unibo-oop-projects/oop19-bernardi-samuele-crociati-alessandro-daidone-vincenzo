@@ -13,6 +13,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import model.Model;
+import model.ModelImpl;
 
 /**
  * Controller of the scene where you pick your heroes and add them to your team.
@@ -46,6 +48,9 @@ public class HeroPickerController {
 
     @FXML
     private Label range;
+    
+    @FXML
+    private Label turn;
 
     @FXML
     private GridPane heropool;
@@ -63,6 +68,7 @@ public class HeroPickerController {
         }
         int irow = 0;
         int icol = 0;
+        this.turn.setText("");
         for (final String s : heroImages) {
             final Image heroImg = new Image(getClass().getResource(s).toExternalForm());
             final ImageView iv = new ImageView();
@@ -97,6 +103,11 @@ public class HeroPickerController {
      */
     public void heroClick(final ActionEvent e) {
         ControllerDummy.getInstance().updatePool(this.hpc);
+        /*if heropickable
+            aggiungi al team di cui è il turno
+            else
+              lo rendi disponibile ma solo se è il turno del team di quella persona*/ 
+        //ControllerDummy.getInstance().updateTeamOne(this.hpc);
     }
 
     /**
@@ -145,5 +156,9 @@ public class HeroPickerController {
         iv.setCache(true);
         iv.setEffect(colorAdjust);
         btn.setGraphic(iv);
+    }
+    
+    public void updateTurn(final String playerTurn) {
+        this.turn.setText(playerTurn);
     }
 }

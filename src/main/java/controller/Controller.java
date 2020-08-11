@@ -74,4 +74,9 @@ public interface Controller {
      */
     void updatePool(HeroPickerController hpc);
 
+    /**
+     *  @param hpc
+     */
+    void updateTeamOne(HeroPickerController hpc);
+
 }

@@ -59,7 +59,10 @@ public final class ControllerImpl implements Controller {
     @Override
     public void updatePool(final HeroPickerController hpc) {
         // TODO Auto-generated method stub
-
     }
 
+    @Override
+    public void updateTeamOne(final HeroPickerController hpc) {
+        // TODO Auto-generated method stub
+    }
 }

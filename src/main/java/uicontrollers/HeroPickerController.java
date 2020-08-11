@@ -13,8 +13,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import model.Model;
-import model.ModelImpl;
 
 /**
  * Controller of the scene where you pick your heroes and add them to your team.
@@ -48,7 +46,7 @@ public class HeroPickerController {
 
     @FXML
     private Label range;
-    
+
     @FXML
     private Label turn;
 
@@ -62,7 +60,8 @@ public class HeroPickerController {
      * @param heroImages
      * @param hpc
      */
-    public void initData(final List<String> heroImages, final HeroPickerController hpc, final String initialPlayerTurn) {
+    public void initData(final List<String> heroImages, final HeroPickerController hpc,
+            final String initialPlayerTurn) {
         if (this.hpc == null) {
             this.hpc = hpc;
         }
@@ -136,23 +135,25 @@ public class HeroPickerController {
      * @param index
      */
     public void updatePool(final boolean isPickable, final int index) {
-        final var btn = (Button) heropool.getChildren().get(index);
+        final Button btn = (Button) heropool.getChildren().get(index);
         final ColorAdjust colorAdjust = new ColorAdjust();
-        colorAdjust.setContrast(IMG_CONTRAST);
-        colorAdjust.setHue(-IMG_HUE);
-        colorAdjust.setBrightness(IMG_BRIGHTNESS);
-        colorAdjust.setSaturation(IMG_SATURATION);
-        final Image heroImage = ((ImageView) btn.getGraphic()).getImage();
         final ImageView iv = new ImageView();
+        final Image heroImage = ((ImageView) btn.getGraphic()).getImage();
         iv.setImage(heroImage);
         iv.setFitWidth(DEFAULT_DIMENSION);
         iv.setPreserveRatio(true);
         iv.setSmooth(true);
         iv.setCache(true);
-        iv.setEffect(colorAdjust);
+        if (!isPickable) {
+            colorAdjust.setContrast(IMG_CONTRAST);
+            colorAdjust.setHue(-IMG_HUE);
+            colorAdjust.setBrightness(IMG_BRIGHTNESS);
+            colorAdjust.setSaturation(IMG_SATURATION);
+            iv.setEffect(colorAdjust);
+        }
         btn.setGraphic(iv);
     }
-    
+
     public void updateTurn(final String playerTurn) {
         this.turn.setText(playerTurn);
     }

@@ -112,6 +112,7 @@ public final class ModelImpl implements Model {
         }
         if (team1.size() < teamSize) {
             this.team1.add(Objects.requireNonNull(hero));
+            this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, false));
         } else {
             throw new TeamAlreadyFullException();
         }
@@ -124,6 +125,7 @@ public final class ModelImpl implements Model {
         }
         if (team2.size() < teamSize) {
             this.team2.add(Objects.requireNonNull(hero));
+            this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, false));
         } else {
             throw new TeamAlreadyFullException();
         }

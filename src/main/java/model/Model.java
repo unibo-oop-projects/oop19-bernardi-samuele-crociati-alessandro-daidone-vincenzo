@@ -81,16 +81,18 @@ public interface Model {
      *
      * @param hero
      *            the hero to be removed
+     * @throws MismatchedPlayerTurnException 
      */
-    void removeFromTeamOne(Hero hero);
+    void removeFromTeamOne(Hero hero) throws MismatchedPlayerTurnException;
 
     /**
      * Removes the specified hero from team two if it's present.
      *
      * @param hero
      *            the hero to be removed
+     * @throws MismatchedPlayerTurnException
      */
-    void removeFromTeamTwo(Hero hero);
+    void removeFromTeamTwo(Hero hero) throws MismatchedPlayerTurnException;
 
     /**
      * Getter of the hero pool.

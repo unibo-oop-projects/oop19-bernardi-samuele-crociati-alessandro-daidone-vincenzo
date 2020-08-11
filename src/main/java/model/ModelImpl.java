@@ -132,13 +132,19 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void removeFromTeamOne(final Hero hero) {
+    public void removeFromTeamOne(final Hero hero) throws MismatchedPlayerTurnException {
+        if (this.pickerPlayerTurn != PlayerTurn.PLAYER_ONE) {
+            throw new MismatchedPlayerTurnException();
+        }
         this.team1.remove(hero);
         this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, true));
     }
 
     @Override
-    public void removeFromTeamTwo(final Hero hero) {
+    public void removeFromTeamTwo(final Hero hero) throws MismatchedPlayerTurnException {
+        if (this.pickerPlayerTurn != PlayerTurn.PLAYER_TWO) {
+            throw new MismatchedPlayerTurnException();
+        }
         this.team2.remove(hero);
         this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, true));
     }

@@ -131,10 +131,14 @@ public final class ModelImpl implements Model {
 
     @Override
     public void removeFromTeamOne(final Hero hero) {
+        this.team1.remove(hero);
+        this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, true));
     }
 
     @Override
     public void removeFromTeamTwo(final Hero hero) {
+        this.team2.remove(hero);
+        this.heroPool.set(this.pickerSelectionPosition, new Pair<Hero, Boolean>(hero, true));
     }
 
     @Override
@@ -163,7 +167,6 @@ public final class ModelImpl implements Model {
     public void changeGameTurn() {
         this.gamePlayerTurn = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
                 : PlayerTurn.PLAYER_ONE;
-
     }
 
     @Override
@@ -172,7 +175,7 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public ModelStatus getModelSTatus() {
+    public ModelStatus getModelStatus() {
         return this.modelStatus;
     }
 
@@ -206,9 +209,27 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public ActionPerformed selectPickerSelection() {
-        // TODO Auto-generated method stub
-        return null;
+    public ActionPerformed selectPickerSelection() throws TeamAlreadyFullException, MismatchedPlayerTurnException {
+        final Pair<Hero, Boolean> p = this.heroPool.get(this.pickerSelectionPosition);
+        final boolean isPickable = p.getValue();
+        final Hero selectedHero = p.getKey();
+        if (isPickable) {
+            if (this.pickerPlayerTurn == PlayerTurn.PLAYER_ONE) {
+                this.addToTeamOne(selectedHero);
+                return ActionPerformed.ADD_TO_TEAM_ONE;
+            } else {
+                this.addToTeamTwo(selectedHero);
+                return ActionPerformed.ADD_TO_TEAM_TWO;
+            }
+        } else {
+            if (this.pickerPlayerTurn == PlayerTurn.PLAYER_ONE) {
+                this.removeFromTeamOne(selectedHero);
+                return ActionPerformed.REMOVE_FROM_TEAM_ONE;
+            } else {
+                this.removeFromTeamTwo(selectedHero);
+                return ActionPerformed.REMOVE_FROM_TEAM_TWO;
+            }
+        }
     }
 
     @Override
@@ -218,8 +239,7 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getPickerSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.heroPool.get(this.pickerSelectionPosition).getKey().getInfo();
     }
 
     @Override

@@ -56,7 +56,14 @@ public final class ViewImpl implements View {
 
     @Override
     public void showEditorScreen() {
-        // TODO Auto-generated method stub
+        try {
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/mapeditor.fxml"));
+            final Parent root = loader.load();
+            final Scene mapEditorScene = new MapEditorScene(root, loader.getController());
+            MainWindow.getStage().setScene(mapEditorScene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

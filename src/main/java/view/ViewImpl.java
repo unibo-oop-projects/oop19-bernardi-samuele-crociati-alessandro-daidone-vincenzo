@@ -38,11 +38,11 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showPickerScreen(final List<String> heroPool) {
+    public void showPickerScreen(final List<String> heroPool, final String initialPlayerTurn) {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
             final Parent root = loader.load();
-            final Scene heroPickerScene = new HeroPickerScene(root, heroPool, loader.getController());
+            final Scene heroPickerScene = new HeroPickerScene(root, heroPool, loader.getController(), initialPlayerTurn);
             MainWindow.getStage().setScene(heroPickerScene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -72,12 +72,12 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerTeamOne(final List<String> heroImagesNames) {
+    public void updatePickerTeamOne(final String heroImageName) {
         // TODO Auto-generated method stub
     }
 
     @Override
-    public void updatePickerTeamTwo(final List<String> heroImagesNames) {
+    public void updatePickerTeamTwo(final String heroImageName) {
         // TODO Auto-generated method stub
     }
 
@@ -145,5 +145,4 @@ public final class ViewImpl implements View {
     public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         // TODO Auto-generated method stub
     }
-
 }

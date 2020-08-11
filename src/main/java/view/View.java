@@ -34,7 +34,7 @@ public interface View {
      * 
      * @param heroPool
      */
-    void showPickerScreen(List<String> heroPool);
+    void showPickerScreen(List<String> heroPool, String initialPlayerTurn);
 
     /**
      * Show the game screen.
@@ -54,18 +54,18 @@ public interface View {
     /**
      * Updates the team one hero list.
      * 
-     * @param heroImagesNames
-     *            the list of the images of the team one
+     * @param heroImageName
+     *            the image name
      */
-    void updatePickerTeamOne(List<String> heroImagesNames);
+    void updatePickerTeamOne(String heroImageName);
 
     /**
      * Updates the team two hero list.
      * 
-     * @param heroImagesNames
-     *            the list of the images of the team two
+     * @param heroImageName
+     *            the image name
      */
-    void updatePickerTeamTwo(List<String> heroImagesNames);
+    void updatePickerTeamTwo(String heroImageName);
 
     /**
      * Updates the hero pool picker.

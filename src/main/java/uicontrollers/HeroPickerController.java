@@ -62,13 +62,13 @@ public class HeroPickerController {
      * @param heroImages
      * @param hpc
      */
-    public void initData(final List<String> heroImages, final HeroPickerController hpc) {
+    public void initData(final List<String> heroImages, final HeroPickerController hpc, final String initialPlayerTurn) {
         if (this.hpc == null) {
             this.hpc = hpc;
         }
         int irow = 0;
         int icol = 0;
-        this.turn.setText("");
+        this.turn.setText(initialPlayerTurn);
         for (final String s : heroImages) {
             final Image heroImg = new Image(getClass().getResource(s).toExternalForm());
             final ImageView iv = new ImageView();
@@ -102,12 +102,7 @@ public class HeroPickerController {
      * @param e
      */
     public void heroClick(final ActionEvent e) {
-        ControllerDummy.getInstance().updatePool(this.hpc);
-        /*if heropickable
-            aggiungi al team di cui è il turno
-            else
-              lo rendi disponibile ma solo se è il turno del team di quella persona*/ 
-        //ControllerDummy.getInstance().updateTeamOne(this.hpc);
+        ControllerDummy.getInstance().pickerSelectionAction(this.hpc);
     }
 
     /**

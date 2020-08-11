@@ -21,8 +21,8 @@ public class HeroPickerScene extends Scene {
      * @param hpc
      *            the controller
      */
-    public HeroPickerScene(final Parent root, final List<String> heroPool, final HeroPickerController hpc) {
+    public HeroPickerScene(final Parent root, final List<String> heroPool, final HeroPickerController hpc,  final String initialPlayerTurn ){
         super(root);
-        hpc.initData(heroPool, hpc);
+        hpc.initData(heroPool, hpc, initialPlayerTurn);
     }
 }

@@ -10,6 +10,7 @@ import model.Model;
 import model.ModelImpl;
 import model.entities.Hero;
 import model.entities.MovementType;
+import model.utilities.ActionPerformed;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
@@ -108,7 +109,7 @@ public final class ControllerDummy implements Controller {
         for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
             heroImages.add(resourceFromName(h.getInfo().get(0)));
         }
-        this.v.showPickerScreen(List.copyOf(heroImages));
+        this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
     }
 
     @Override
@@ -137,20 +138,49 @@ public final class ControllerDummy implements Controller {
     }
 
     public void updateTeamOne(final HeroPickerController hpc) {
-        /*try {
-            this.m.addToTeamOne(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getKey());
-        } catch (TeamAlreadyFullException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } catch (MismatchedPlayerTurnException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        List<Hero> team1List = new ArrayList<>();
-        team1List = this.m.getTeamOne();*/
+        /*
+         * try { this.m.addToTeamOne(this.m.getHeroPool().get(this.m.
+         * getPickerSelectionPosition()).getKey()); } catch (TeamAlreadyFullException e)
+         * { // TODO Auto-generated catch block e.printStackTrace(); } catch
+         * (MismatchedPlayerTurnException e) { // TODO Auto-generated catch block
+         * e.printStackTrace(); } List<Hero> team1List = new ArrayList<>(); team1List =
+         * this.m.getTeamOne();
+         */
     }
-    
-    public void updateTurn(final String playerTurn, final HeroPickerController hpc) {
-        this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
+
+    public void pickerSelectionAction(final HeroPickerController hpc) {
+        try {
+            ActionPerformed result = this.m.selectPickerSelection();
+            switch (result) {
+            case ADD_TO_TEAM_ONE:
+                this.v.updatePickerTeamOne(this.m.getPickerSelectionInfo().get(0));
+                this.m.changePickerTurn();
+                this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case ADD_TO_TEAM_TWO:
+                this.v.updatePickerTeamTwo(this.m.getPickerSelectionInfo().get(0));
+                this.m.changePickerTurn();
+                this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case REMOVE_FROM_TEAM_ONE:
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case REMOVE_FROM_TEAM_TWO:
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            default:
+                break;
+            }
+        } catch (TeamAlreadyFullException e) {
+            //this.v.showPickerError(e.toString());
+        } catch (MismatchedPlayerTurnException e) {
+            //this.v.showPickerError(e.toString());
+        }
     }
 }

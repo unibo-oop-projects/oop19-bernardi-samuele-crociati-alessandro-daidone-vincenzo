@@ -65,4 +65,10 @@ public final class ControllerImpl implements Controller {
     public void updateTeamOne(final HeroPickerController hpc) {
         // TODO Auto-generated method stub
     }
+
+    @Override
+    public void pickerSelectionAction(HeroPickerController hpc) {
+        // TODO Auto-generated method stub
+        
+    }
 }

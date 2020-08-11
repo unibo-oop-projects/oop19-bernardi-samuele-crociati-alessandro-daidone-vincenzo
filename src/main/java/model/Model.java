@@ -137,7 +137,7 @@ public interface Model {
      *
      * @return the model status
      */
-    ModelStatus getModelSTatus();
+    ModelStatus getModelStatus();
 
     /**
      * Getter for the arena map.
@@ -182,8 +182,10 @@ public interface Model {
      * Performs the selection command in the picker.
      *
      * @return the action that got performed
+     * @throws MismatchedPlayerTurnException 
+     * @throws TeamAlreadyFullException 
      */
-    ActionPerformed selectPickerSelection();
+    ActionPerformed selectPickerSelection() throws TeamAlreadyFullException, MismatchedPlayerTurnException;
 
     /**
      * Getter for the picker selection position.

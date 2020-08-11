@@ -230,7 +230,7 @@ public final class ModelImpl implements Model {
                 return ActionPerformed.ADD_TO_TEAM_TWO;
             }
         } else {
-            if (this.pickerPlayerTurn == PlayerTurn.PLAYER_ONE) {
+            if (this.team1.contains(selectedHero)) {
                 this.removeFromTeamOne(selectedHero);
                 return ActionPerformed.REMOVE_FROM_TEAM_ONE;
             } else {

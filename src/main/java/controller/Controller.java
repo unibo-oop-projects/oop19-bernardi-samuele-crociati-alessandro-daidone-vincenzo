@@ -78,6 +78,6 @@ public interface Controller {
     /**
      * @param hpc
      */
-    void pickerSelectionAction(HeroPickerController hpc);
+    void pickerSelectionAction(HeroPickerController hpc, int index);
 
 }

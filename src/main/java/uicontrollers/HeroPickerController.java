@@ -1,10 +1,13 @@
 package uicontrollers;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import controller.ControllerDummy;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
@@ -55,6 +58,10 @@ public class HeroPickerController {
 
     private HeroPickerController hpc;
 
+    private List<HeroButton> lteam1;
+
+    private List<HeroButton> lteam2;
+
     /**
      * 
      * @param heroImages
@@ -68,6 +75,9 @@ public class HeroPickerController {
         }
         int irow = 0;
         int icol = 0;
+        int index = 0;
+        lteam1 = new ArrayList<>();
+        lteam2 = new ArrayList<>();
         this.turn.setText(initialPlayerTurn);
         for (final String s : heroImages) {
             final Image heroImg = new Image(getClass().getResource(s).toExternalForm());
@@ -77,13 +87,15 @@ public class HeroPickerController {
             iv.setPreserveRatio(true);
             iv.setSmooth(true);
             iv.setCache(true);
-            final Button btn = new Button();
+            // final Button btn = new Button();
+            final HeroButton btn = new HeroButton();
+            btn.setIndex(index);
             btn.setGraphic(iv);
             btn.setOnAction(e -> {
                 this.heroClick(e);
             });
             btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
-                this.heroFocusChanged(btn, newVal);
+                this.heroFocusChanged(btn, newVal, COLS_IN_ROW);
             });
             btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
                 this.heroHover(btn, COLS_IN_ROW);
@@ -94,6 +106,7 @@ public class HeroPickerController {
                 icol = 0;
                 irow++;
             }
+            index++;
         }
     }
 
@@ -102,17 +115,21 @@ public class HeroPickerController {
      * @param e
      */
     public void heroClick(final ActionEvent e) {
-        ControllerDummy.getInstance().pickerSelectionAction(this.hpc);
+        HeroButton tmp = (HeroButton) e.getSource();
+        ControllerDummy.getInstance().pickerSelectionAction(this.hpc, tmp.getIndex());
     }
 
     /**
      * 
      * @param btnSource
      * @param newVal
+     * @param columns
      */
-    public void heroFocusChanged(final Button btnSource, final Boolean newVal) {
+    public void heroFocusChanged(final Button btnSource, final Boolean newVal, final int columns) {
         if (btnSource.isFocused()) {
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
+            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), columns, this.hpc);
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");
         }
@@ -125,19 +142,25 @@ public class HeroPickerController {
      */
     public void heroHover(final Button btnSource, final int columns) {
         if (btnSource.isHover()) {
+            btnSource.requestFocus();
+            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
             ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
-                    GridPane.getColumnIndex(btnSource), columns);
+                    GridPane.getColumnIndex(btnSource), columns, this.hpc);
+        } else {
+            btnSource.setStyle("-fx-border-color: transparent;");
         }
     }
 
     /**
      * 
      * @param isPickable
-     * 
+     *  
      * @param index
+     *  
      */
     public void updatePool(final boolean isPickable, final int index) {
-        final Button btn = (Button) heropool.getChildren().get(index);
+        // final Button btn = (Button) heropool.getChildren().get(index);
+        final HeroButton btn = (HeroButton) heropool.getChildren().get(index);
         final ColorAdjust colorAdjust = new ColorAdjust();
         final ImageView iv = new ImageView();
         final Image heroImage = ((ImageView) btn.getGraphic()).getImage();
@@ -168,46 +191,75 @@ public class HeroPickerController {
     /**
      * 
      * @param heroImageName
+     * @param identifier
      */
-    public void addTeamOne(final String heroImageName) {
+    public void addTeamOne(final String heroImageName, final int identifier) {
         final Image img = new Image(heroImageName);
         final ImageView iv = new ImageView(img);
         iv.setFitWidth(DEFAULT_DIMENSION);
         iv.setPreserveRatio(true);
         iv.setSmooth(true);
         iv.setCache(true);
-        final Button hBtn = new Button();
+        // final Button hBtn = new Button();
+        final HeroButton hBtn = new HeroButton();
+        hBtn.setIndex(identifier);
         hBtn.setGraphic(iv);
+        this.lteam1.add(hBtn);
         this.team1.getChildren().add(hBtn);
     }
 
     /**
      * 
      * @param heroImageName
+     * @param identifier
      */
-    public void addTeamTwo(final String heroImageName) {
+    public void addTeamTwo(final String heroImageName, final int identifier) {
         final Image img = new Image(heroImageName);
         final ImageView iv = new ImageView(img);
         iv.setFitWidth(DEFAULT_DIMENSION);
         iv.setPreserveRatio(true);
         iv.setSmooth(true);
         iv.setCache(true);
-        final Button hBtn = new Button();
+        final HeroButton hBtn = new HeroButton();
+        hBtn.setIndex(identifier);
         hBtn.setGraphic(iv);
+        this.lteam2.add(hBtn);
         this.team2.getChildren().add(hBtn);
     }
 
     /**
-     * 
+     * @param identifier
      */
-    public void removeTeamOne() {
-        this.team1.getChildren().remove(this.team1.getChildren().size() - 1);
+    public void removeTeamOne(final int identifier) {
+        HeroButton remove = null;
+        for (final HeroButton hBtn : this.lteam1) {
+            if (hBtn.getIndex() == identifier) {
+                remove = hBtn;
+            }
+        }
+        this.lteam1.remove(remove);
+        final List<Node> save = this.team1.getChildren().stream().filter(n -> !(n instanceof HeroButton))
+                .collect(Collectors.toList());
+        this.team1.getChildren().clear();
+        this.team1.getChildren().addAll(save);
+        this.team1.getChildren().addAll(this.lteam1);
     }
 
     /**
-     * 
+     * @param identifier
      */
-    public void removeTeamTwo() {
-        this.team2.getChildren().remove(this.team2.getChildren().size() - 1);
+    public void removeTeamTwo(final int identifier) {
+        HeroButton remove = null;
+        for (final HeroButton hBtn : this.lteam2) {
+            if (hBtn.getIndex() == identifier) {
+                remove = hBtn;
+            }
+        }
+        this.lteam2.remove(remove);
+        final List<Node> save = this.team2.getChildren().stream().filter(n -> !(n instanceof HeroButton))
+                .collect(Collectors.toList());
+        this.team2.getChildren().clear();
+        this.team2.getChildren().addAll(save);
+        this.team2.getChildren().addAll(this.lteam2);
     }
 }

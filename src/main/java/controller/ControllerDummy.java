@@ -143,31 +143,31 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
-    public void pickerSelectionAction(final HeroPickerController hpc) {
+    public void pickerSelectionAction(final HeroPickerController hpc, final int identifier) {
         try {
             final ActionPerformed result = this.m.selectPickerSelection();
             switch (result) {
             case ADD_TO_TEAM_ONE:
-                this.v.addTeamOne(resourceFromName(this.m.getPickerSelectionInfo().get(0)), hpc);
+                this.v.addTeamOne(resourceFromName(this.m.getPickerSelectionInfo().get(0)), identifier, hpc);
                 this.m.changePickerTurn();
                 this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case ADD_TO_TEAM_TWO:
-                this.v.addTeamTwo(resourceFromName(this.m.getPickerSelectionInfo().get(0)), hpc);
+                this.v.addTeamTwo(resourceFromName(this.m.getPickerSelectionInfo().get(0)), identifier, hpc);
                 this.m.changePickerTurn();
                 this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case REMOVE_FROM_TEAM_ONE:
-                this.v.removeTeamOne(hpc);
+                this.v.removeTeamOne(hpc, identifier);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case REMOVE_FROM_TEAM_TWO:
-                this.v.removeTeamTwo(hpc);
+                this.v.removeTeamTwo(hpc, identifier);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;

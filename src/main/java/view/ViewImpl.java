@@ -72,23 +72,24 @@ public final class ViewImpl implements View {
         // TODO Auto-generated method stub
     }
 
-    public void addTeamOne(final String heroImageName, final HeroPickerController hpc) {
-        hpc.addTeamOne(heroImageName);
+    @Override
+    public void addTeamOne(final String heroImageName, final int identifier, final HeroPickerController hpc) {
+        hpc.addTeamOne(heroImageName, identifier);
     }
 
     @Override
-    public void addTeamTwo(final String heroImageName, final HeroPickerController hpc) {
-        hpc.addTeamTwo(heroImageName);
+    public void addTeamTwo(final String heroImageName, final int identifier, final HeroPickerController hpc) {
+        hpc.addTeamTwo(heroImageName, identifier);
     }
 
     @Override
-    public void removeTeamOne(final HeroPickerController hpc) {
-        hpc.removeTeamOne();
+    public void removeTeamOne(final HeroPickerController hpc, final int identifier) {
+        hpc.removeTeamOne(identifier);
     }
 
     @Override
-    public void removeTeamTwo(final HeroPickerController hpc) {
-        hpc.removeTeamTwo();
+    public void removeTeamTwo(final HeroPickerController hpc, final int identifier) {
+        hpc.removeTeamTwo(identifier);
     }
 
     @Override
@@ -154,5 +155,12 @@ public final class ViewImpl implements View {
     @Override
     public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         // TODO Auto-generated method stub
+    }
+
+    @Override
+    public void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
+            String attackRange, HeroPickerController hpc) {
+        // TODO Auto-generated method stub
+
     }
 }

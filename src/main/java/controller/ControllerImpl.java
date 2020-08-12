@@ -63,7 +63,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void pickerSelectionAction(final HeroPickerController hpc) {
+    public void pickerSelectionAction(final HeroPickerController hpc, final int index) {
         // TODO Auto-generated method stub
 
     }

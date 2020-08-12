@@ -61,7 +61,7 @@ public interface View {
      * @param hpc
      *            the controller of the scene
      */
-    void addTeamOne(String heroImageName, HeroPickerController hpc);
+    void addTeamOne(String heroImageName, int identifier, HeroPickerController hpc);
 
     /**
      * Add the hero to team two.
@@ -71,7 +71,7 @@ public interface View {
      * @param hpc
      *            the controller of the scene
      */
-    void addTeamTwo(String heroImageName, HeroPickerController hpc);
+    void addTeamTwo(String heroImageName, int identifier, HeroPickerController hpc);
 
     /**
      * Removes the hero from team one.
@@ -80,7 +80,7 @@ public interface View {
      *            the controller
      * 
      */
-    void removeTeamOne(HeroPickerController hpc);
+    void removeTeamOne(HeroPickerController hpc, int identifier);
 
     /**
      * Removes the hero from team one.
@@ -89,7 +89,7 @@ public interface View {
      *            the controller
      * 
      */
-    void removeTeamTwo(HeroPickerController hpc);
+    void removeTeamTwo(HeroPickerController hpc, int identifier);
 
     /**
      * Updates the hero pool picker.
@@ -203,4 +203,7 @@ public interface View {
      *            list of position of the cells where the hovered hero can move
      */
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+
+    void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
+            String attackRange, HeroPickerController hpc);
 }

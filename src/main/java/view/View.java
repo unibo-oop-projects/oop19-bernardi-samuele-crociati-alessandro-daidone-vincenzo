@@ -59,7 +59,7 @@ public interface View {
      * @param heroImageName
      *            the image name
      * @param hpc
-     *          the controller of the scene
+     *            the controller of the scene
      */
     void addTeamOne(String heroImageName, HeroPickerController hpc);
 
@@ -69,15 +69,15 @@ public interface View {
      * @param heroImageName
      *            the image name
      * @param hpc
-     *          the controller of the scene
+     *            the controller of the scene
      */
     void addTeamTwo(String heroImageName, HeroPickerController hpc);
 
     /**
      * Removes the hero from team one.
      * 
-     * @param heroImageName
-     *              the image name of the hero
+     * @param hpc
+     *            the controller
      * 
      */
     void removeTeamOne(HeroPickerController hpc);
@@ -85,9 +85,8 @@ public interface View {
     /**
      * Removes the hero from team one.
      * 
-     * @param heroImageName
-     *               the image name of the hero
      * @param hpc
+     *            the controller
      * 
      */
     void removeTeamTwo(HeroPickerController hpc);

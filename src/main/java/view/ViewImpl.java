@@ -80,14 +80,14 @@ public final class ViewImpl implements View {
     public void addTeamTwo(final String heroImageName, final HeroPickerController hpc) {
         hpc.addTeamTwo(heroImageName);
     }
-    
+
     @Override
-    public void removeTeamOne(HeroPickerController hpc) {
+    public void removeTeamOne(final HeroPickerController hpc) {
         hpc.removeTeamOne();
     }
 
     @Override
-    public void removeTeamTwo(HeroPickerController hpc) {
+    public void removeTeamTwo(final HeroPickerController hpc) {
         hpc.removeTeamTwo();
     }
 

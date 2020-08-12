@@ -26,7 +26,6 @@ public class HeroPickerController {
     private static final int COLS_IN_ROW = 5;
     private static final int DEFAULT_DIMENSION = 40;
 
-    
     @FXML
     private Label heroname;
 
@@ -134,7 +133,7 @@ public class HeroPickerController {
     /**
      * 
      * @param isPickable
-     *          
+     * 
      * @param index
      */
     public void updatePool(final boolean isPickable, final int index) {
@@ -160,12 +159,16 @@ public class HeroPickerController {
     /**
      * 
      * @param playerTurn
-     *          the string with the player turn 
+     *            the string with the player turn
      */
     public void updateTurn(final String playerTurn) {
         this.turn.setText(playerTurn);
     }
-    
+
+    /**
+     * 
+     * @param heroImageName
+     */
     public void addTeamOne(final String heroImageName) {
         final Image img = new Image(heroImageName);
         final ImageView iv = new ImageView(img);
@@ -177,7 +180,11 @@ public class HeroPickerController {
         hBtn.setGraphic(iv);
         this.team1.getChildren().add(hBtn);
     }
-    
+
+    /**
+     * 
+     * @param heroImageName
+     */
     public void addTeamTwo(final String heroImageName) {
         final Image img = new Image(heroImageName);
         final ImageView iv = new ImageView(img);
@@ -190,11 +197,17 @@ public class HeroPickerController {
         this.team2.getChildren().add(hBtn);
     }
 
+    /**
+     * 
+     */
     public void removeTeamOne() {
-        this.team1.getChildren().remove(this.team1.getChildren().size()-1);
+        this.team1.getChildren().remove(this.team1.getChildren().size() - 1);
     }
 
+    /**
+     * 
+     */
     public void removeTeamTwo() {
-        this.team2.getChildren().remove(this.team2.getChildren().size()-1);
+        this.team2.getChildren().remove(this.team2.getChildren().size() - 1);
     }
 }

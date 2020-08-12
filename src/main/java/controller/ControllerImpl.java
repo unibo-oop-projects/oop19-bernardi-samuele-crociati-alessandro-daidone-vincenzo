@@ -51,18 +51,14 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void changePickerPosition(final int row, final int column, final int columnCount) {
+    public void changePickerPosition(final int row, final int column, final int columnCount,
+            final HeroPickerController hpc) {
         // TODO Auto-generated method stub
 
     }
 
     @Override
     public void updatePool(final HeroPickerController hpc) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void updateTeamOne(final HeroPickerController hpc) {
         // TODO Auto-generated method stub
     }
 

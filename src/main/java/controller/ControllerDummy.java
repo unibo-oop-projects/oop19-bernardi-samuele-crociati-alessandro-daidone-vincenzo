@@ -114,11 +114,12 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
-    public void changePickerPosition(final int row, final int column, final int columnCount) {
+    public void changePickerPosition(final int row, final int column, final int columnCount,
+            final HeroPickerController hpc) {
         this.m.setPickerSelection(row * columnCount + column);
         final List<String> infos = this.m.getPickerSelectionInfo();
         this.v.showPickerSelectionInfo(infos.get(0), infos.get(1), infos.get(3), infos.get(4), infos.get(7),
-                infos.get(8));
+                infos.get(8), hpc);
         new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE, MovementType.FEET,
                 AttackType.SWORD, new Point(0, 0));
     }
@@ -141,18 +142,6 @@ public final class ControllerDummy implements Controller {
     public void updatePool(final HeroPickerController hpc) {
         this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                 this.m.getPickerSelectionPosition(), hpc);
-    }
-
-    @Override
-    public void updateTeamOne(final HeroPickerController hpc) {
-        /*
-         * try { this.m.addToTeamOne(this.m.getHeroPool().get(this.m.
-         * getPickerSelectionPosition()).getKey()); } catch (TeamAlreadyFullException e)
-         * { // TODO Auto-generated catch block e.printStackTrace(); } catch
-         * (MismatchedPlayerTurnException e) { // TODO Auto-generated catch block
-         * e.printStackTrace(); } List<Hero> team1List = new ArrayList<>(); team1List =
-         * this.m.getTeamOne();
-         */
     }
 
     @Override

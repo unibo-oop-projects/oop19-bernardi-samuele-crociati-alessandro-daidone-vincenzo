@@ -65,19 +65,15 @@ public interface Controller {
      * @param row
      * @param column
      * @param columnCount
+     * @param hpc
      */
-    void changePickerPosition(int row, int column, int columnCount);
+    void changePickerPosition(int row, int column, int columnCount, HeroPickerController hpc);
 
     /**
      * 
      * @param hpc
      */
     void updatePool(HeroPickerController hpc);
-
-    /**
-     * @param hpc
-     */
-    void updateTeamOne(HeroPickerController hpc);
 
     /**
      * @param hpc

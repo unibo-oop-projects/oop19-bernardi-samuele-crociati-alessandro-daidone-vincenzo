@@ -1,70 +1,26 @@
 package model.entities;
 
 import java.awt.Point;
-import java.util.List;
 
 import utilities.EntityStatus;
 
-public final class Obstacle implements Entity {
+public final class Obstacle extends EntityAbstract {
 
-    @Override
-    public void move(final Point newPosition) {
-        // TODO Auto-generated method stub
+    public Obstacle(final String name, final int maxHP, final int attack, final int defense,
+            final Point initialPosition) {
+        super(name, maxHP, attack, defense, EntityType.OBSTACLE, EntityStatus.ALIVE, MovementType.NONE, AttackType.NONE,
+                initialPosition);
+    }
 
+    private Obstacle(final String name, final int maxHP, final int attack, final int defense,
+            final EntityType entityType, final EntityStatus entityStatus, final MovementType movementType,
+            final AttackType attackType, final Point initialPosition) {
+        super(name, maxHP, attack, defense, entityType, entityStatus, movementType, attackType, initialPosition);
     }
 
     @Override
-    public List<String> getInfo() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public int getMaxHP() {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    @Override
-    public int getCurrentHP() {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    @Override
-    public Point getPosition() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public EntityType getType() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public EntityStatus getStatus() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public void loseHP(final int damage) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void setStatus(final EntityStatus status) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public MovementType getMovementType() {
-        // TODO Auto-generated method stub
-        return null;
+    protected int calculateDamage(final int incomingDamage) {
+        return 1;
     }
 
 }

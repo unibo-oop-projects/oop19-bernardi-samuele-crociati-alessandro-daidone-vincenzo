@@ -59,10 +59,10 @@ public interface Entity {
     /**
      * inflicts damage to the entity.
      * 
-     * @param damage
+     * @param incomingDamage
      *            the damage inflicted
      */
-    void loseHP(int damage);
+    void loseHP(int incomingDamage);
 
     /**
      * @param status
@@ -74,5 +74,10 @@ public interface Entity {
      * @return the movement
      */
     MovementType getMovementType();
+
+    /**
+     * @return the attack type
+     */
+    AttackType getAttackType();
 
 }

@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import model.Model;
 import model.ModelImpl;
+import model.entities.AttackType;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.utilities.ActionPerformed;
@@ -123,12 +124,12 @@ public final class ControllerDummy implements Controller {
 
     private Hero createDummyMage() {
         return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
-                new Point(0, 0));
+                AttackType.BOW, new Point(0, 0));
     }
 
     private Hero createDummyWarrior() {
         return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
-                MovementType.FEET, new Point(0, 0));
+                MovementType.FEET, AttackType.SWORD, new Point(0, 0));
     }
 
     @Override

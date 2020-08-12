@@ -119,8 +119,6 @@ public final class ControllerDummy implements Controller {
         final List<String> infos = this.m.getPickerSelectionInfo();
         this.v.showPickerSelectionInfo(infos.get(0), infos.get(1), infos.get(3), infos.get(4), infos.get(7),
                 infos.get(8));
-        new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE, MovementType.FEET,
-                AttackType.SWORD, new Point(0, 0));
     }
 
     private String resourceFromName(final String name) {

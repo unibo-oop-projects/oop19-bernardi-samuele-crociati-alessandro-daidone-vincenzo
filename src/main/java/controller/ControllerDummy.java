@@ -155,24 +155,26 @@ public final class ControllerDummy implements Controller {
             final ActionPerformed result = this.m.selectPickerSelection();
             switch (result) {
             case ADD_TO_TEAM_ONE:
-                this.v.updatePickerTeamOne(this.m.getPickerSelectionInfo().get(0));
+                this.v.addTeamOne(resourceFromName(this.m.getPickerSelectionInfo().get(0)), hpc);
                 this.m.changePickerTurn();
                 this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case ADD_TO_TEAM_TWO:
-                this.v.updatePickerTeamTwo(this.m.getPickerSelectionInfo().get(0));
+                this.v.addTeamTwo(resourceFromName(this.m.getPickerSelectionInfo().get(0)), hpc);
                 this.m.changePickerTurn();
                 this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case REMOVE_FROM_TEAM_ONE:
+                this.v.removeTeamOne(hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;
             case REMOVE_FROM_TEAM_TWO:
+                this.v.removeTeamTwo(hpc);
                 this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                         this.m.getPickerSelectionPosition(), hpc);
                 break;

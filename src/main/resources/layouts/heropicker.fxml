@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="409.0" prefWidth="638.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.HeroPickerController">
+<BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.HeroPickerController">
    <left>
       <VBox id="player1pool" fx:id="team1" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
@@ -38,7 +38,7 @@
    <bottom>
       <GridPane alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="643.0" BorderPane.alignment="CENTER">
          <children>
-            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points :" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+            <Text layoutX="10.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health Points : " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                <font>
                   <Font size="18.0" />
                </font>
@@ -88,7 +88,7 @@
                   <Font size="19.0" />
                </font>
             </Label>
-            <Label fx:id="turn">
+            <Label fx:id="turn" text="Label">
                <font>
                   <Font size="19.0" />
                </font>

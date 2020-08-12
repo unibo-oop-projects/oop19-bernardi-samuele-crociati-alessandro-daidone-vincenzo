@@ -72,14 +72,23 @@ public final class ViewImpl implements View {
         // TODO Auto-generated method stub
     }
 
-    @Override
-    public void updatePickerTeamOne(final String heroImageName) {
-        // TODO Auto-generated method stub
+    public void addTeamOne(final String heroImageName, final HeroPickerController hpc) {
+        hpc.addTeamOne(heroImageName);
     }
 
     @Override
-    public void updatePickerTeamTwo(final String heroImageName) {
-        // TODO Auto-generated method stub
+    public void addTeamTwo(final String heroImageName, final HeroPickerController hpc) {
+        hpc.addTeamTwo(heroImageName);
+    }
+    
+    @Override
+    public void removeTeamOne(HeroPickerController hpc) {
+        hpc.removeTeamOne();
+    }
+
+    @Override
+    public void removeTeamTwo(HeroPickerController hpc) {
+        hpc.removeTeamTwo();
     }
 
     @Override

@@ -54,20 +54,43 @@ public interface View {
     void showEndgameScreen();
 
     /**
-     * Updates the team one hero list.
+     * Add the hero to team one.
      * 
      * @param heroImageName
      *            the image name
+     * @param hpc
+     *          the controller of the scene
      */
-    void updatePickerTeamOne(String heroImageName);
+    void addTeamOne(String heroImageName, HeroPickerController hpc);
 
     /**
-     * Updates the team two hero list.
+     * Add the hero to team two.
      * 
      * @param heroImageName
      *            the image name
+     * @param hpc
+     *          the controller of the scene
      */
-    void updatePickerTeamTwo(String heroImageName);
+    void addTeamTwo(String heroImageName, HeroPickerController hpc);
+
+    /**
+     * Removes the hero from team one.
+     * 
+     * @param heroImageName
+     *              the image name of the hero
+     * 
+     */
+    void removeTeamOne(HeroPickerController hpc);
+
+    /**
+     * Removes the hero from team one.
+     * 
+     * @param heroImageName
+     *               the image name of the hero
+     * @param hpc
+     * 
+     */
+    void removeTeamTwo(HeroPickerController hpc);
 
     /**
      * Updates the hero pool picker.

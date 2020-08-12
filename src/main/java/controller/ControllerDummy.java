@@ -116,6 +116,11 @@ public final class ControllerDummy implements Controller {
     @Override
     public void changePickerPosition(final int row, final int column, final int columnCount) {
         this.m.setPickerSelection(row * columnCount + column);
+        final List<String> infos = this.m.getPickerSelectionInfo();
+        this.v.showPickerSelectionInfo(infos.get(0), infos.get(1), infos.get(3), infos.get(4), infos.get(7),
+                infos.get(8));
+        new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE, MovementType.FEET,
+                AttackType.SWORD, new Point(0, 0));
     }
 
     private String resourceFromName(final String name) {

@@ -81,7 +81,7 @@ public interface Model {
      *
      * @param hero
      *            the hero to be removed
-     * @throws MismatchedPlayerTurnException 
+     * @throws MismatchedPlayerTurnException
      */
     void removeFromTeamOne(Hero hero) throws MismatchedPlayerTurnException;
 
@@ -184,8 +184,8 @@ public interface Model {
      * Performs the selection command in the picker.
      *
      * @return the action that got performed
-     * @throws MismatchedPlayerTurnException 
-     * @throws TeamAlreadyFullException 
+     * @throws MismatchedPlayerTurnException
+     * @throws TeamAlreadyFullException
      */
     ActionPerformed selectPickerSelection() throws TeamAlreadyFullException, MismatchedPlayerTurnException;
 

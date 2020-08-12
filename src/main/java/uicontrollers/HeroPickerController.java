@@ -59,6 +59,7 @@ public class HeroPickerController {
      * 
      * @param heroImages
      * @param hpc
+     * @param initialPlayerTurn
      */
     public void initData(final List<String> heroImages, final HeroPickerController hpc,
             final String initialPlayerTurn) {
@@ -154,6 +155,10 @@ public class HeroPickerController {
         btn.setGraphic(iv);
     }
 
+    /**
+     * 
+     * @param playerTurn
+     */
     public void updateTurn(final String playerTurn) {
         this.turn.setText(playerTurn);
     }

@@ -137,6 +137,7 @@ public final class ControllerDummy implements Controller {
                 this.m.getPickerSelectionPosition(), hpc);
     }
 
+    @Override
     public void updateTeamOne(final HeroPickerController hpc) {
         /*
          * try { this.m.addToTeamOne(this.m.getHeroPool().get(this.m.
@@ -148,9 +149,10 @@ public final class ControllerDummy implements Controller {
          */
     }
 
+    @Override
     public void pickerSelectionAction(final HeroPickerController hpc) {
         try {
-            ActionPerformed result = this.m.selectPickerSelection();
+            final ActionPerformed result = this.m.selectPickerSelection();
             switch (result) {
             case ADD_TO_TEAM_ONE:
                 this.v.updatePickerTeamOne(this.m.getPickerSelectionInfo().get(0));
@@ -178,9 +180,11 @@ public final class ControllerDummy implements Controller {
                 break;
             }
         } catch (TeamAlreadyFullException e) {
-            //this.v.showPickerError(e.toString());
+            System.out.println("Team already full.");
+            e.printStackTrace();
         } catch (MismatchedPlayerTurnException e) {
-            //this.v.showPickerError(e.toString());
+            System.out.println("Mismatched player turn.");
+            e.printStackTrace();
         }
     }
 }

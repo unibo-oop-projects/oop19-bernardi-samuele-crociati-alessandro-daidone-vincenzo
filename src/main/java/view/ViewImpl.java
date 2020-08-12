@@ -42,7 +42,8 @@ public final class ViewImpl implements View {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/heropicker.fxml"));
             final Parent root = loader.load();
-            final Scene heroPickerScene = new HeroPickerScene(root, heroPool, loader.getController(), initialPlayerTurn);
+            final Scene heroPickerScene = new HeroPickerScene(root, heroPool, loader.getController(),
+                    initialPlayerTurn);
             MainWindow.getStage().setScene(heroPickerScene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -87,8 +88,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerTurn(final String playerTurn,final HeroPickerController hpc) {
-        hpc.updateTurn(playerTurn);    
+    public void updatePickerTurn(final String playerTurn, final HeroPickerController hpc) {
+        hpc.updateTurn(playerTurn);
     }
 
     @Override

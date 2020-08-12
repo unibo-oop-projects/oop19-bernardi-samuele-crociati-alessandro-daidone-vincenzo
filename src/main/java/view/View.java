@@ -33,6 +33,8 @@ public interface View {
      * Show the Hero Picker screen.
      * 
      * @param heroPool
+     * @param initialPlayerTurn
+     *            the initial player turn
      */
     void showPickerScreen(List<String> heroPool, String initialPlayerTurn);
 
@@ -84,6 +86,8 @@ public interface View {
      * 
      * @param playerTurn
      *            the name of the player who has to pick.
+     * @param hpc
+     *            the controller
      */
     void updatePickerTurn(String playerTurn, HeroPickerController hpc);
 

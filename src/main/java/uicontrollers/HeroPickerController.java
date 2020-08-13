@@ -33,7 +33,22 @@ public class HeroPickerController {
     private Label heroname;
 
     @FXML
-    private Label mp;
+    private Label hp;
+
+    @FXML
+    private Label atk;
+
+    @FXML
+    private Label def;
+
+    @FXML
+    private Label movement;
+
+    @FXML
+    private Label atkType;
+
+    @FXML
+    private Label turn;
 
     @FXML
     private BorderPane heroPickerScreen;
@@ -43,15 +58,6 @@ public class HeroPickerController {
 
     @FXML
     private VBox team2;
-
-    @FXML
-    private Label hp;
-
-    @FXML
-    private Label range;
-
-    @FXML
-    private Label turn;
 
     @FXML
     private GridPane heropool;
@@ -87,7 +93,6 @@ public class HeroPickerController {
             iv.setPreserveRatio(true);
             iv.setSmooth(true);
             iv.setCache(true);
-            // final Button btn = new Button();
             final HeroButton btn = new HeroButton();
             btn.setIdentifier(index);
             btn.setGraphic(iv);
@@ -143,6 +148,7 @@ public class HeroPickerController {
     public void heroHover(final Button btnSource, final int columns) {
         if (btnSource.isHover()) {
             btnSource.requestFocus();
+            ControllerDummy.getInstance().pickerSelectionInfo(this.hpc);
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
             ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
                     GridPane.getColumnIndex(btnSource), columns, this.hpc);
@@ -159,7 +165,6 @@ public class HeroPickerController {
      * 
      */
     public void updatePool(final boolean isPickable, final int index) {
-        // final Button btn = (Button) heropool.getChildren().get(index);
         final HeroButton btn = (HeroButton) heropool.getChildren().get(index);
         final ColorAdjust colorAdjust = new ColorAdjust();
         final ImageView iv = new ImageView();
@@ -261,5 +266,15 @@ public class HeroPickerController {
         this.team2.getChildren().clear();
         this.team2.getChildren().addAll(save);
         this.team2.getChildren().addAll(this.lteam2);
+    }
+
+    public void showPickerInfo(final String name, final String maxHp, final String attack, final String defence,
+            final String movementRange, final String attackRange) {
+        this.hp.setText(maxHp);
+        this.atk.setText(attack);
+        this.def.setText(defence);
+        this.movement.setText(movementRange);
+        this.atkType.setText(attackRange);
+        this.heroname.setText(name);
     }
 }

@@ -161,7 +161,6 @@ public final class ViewImpl implements View {
     public void showPickerSelectionInfo(final String name, final String maxHp, final String attack,
             final String defence, final String movementRange, final String attackRange,
             final HeroPickerController hpc) {
-        // TODO Auto-generated method stub
-
+        hpc.showPickerInfo(name, maxHp, attack, defence, movementRange, attackRange);
     }
 }

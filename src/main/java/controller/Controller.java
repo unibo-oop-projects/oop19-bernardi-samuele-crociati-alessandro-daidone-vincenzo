@@ -80,5 +80,11 @@ public interface Controller {
      * @param identifier
      */
     void pickerSelectionAction(HeroPickerController hpc, int identifier);
+    
+    /**
+     * 
+     * @param hpc
+     */
+    void pickerSelectionInfo(final HeroPickerController hpc);
 
 }

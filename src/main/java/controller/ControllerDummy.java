@@ -188,4 +188,15 @@ public final class ControllerDummy implements Controller {
             e.printStackTrace();
         }
     }
+
+    /**
+     * 
+     * @param hpc
+     */
+    public void pickerSelectionInfo(final HeroPickerController hpc) {
+        final List<String> heroInfo = this.m.getPickerSelectionInfo();
+        this.v.showPickerSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS), heroInfo.get(INFO_MOVEMENTTYPE_POS),
+                heroInfo.get(INFO_ATTACKTYPE_POS), hpc);
+    }
 }

@@ -29,6 +29,12 @@ public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAGE_HP = 50;
     private static final int DUMMY_MAGE_ATTACK = 10;
     private static final int DUMMY_MAGE_DEFENSE = 5;
+    private static final int INFO_NAME_POS = 0;
+    private static final int INFO_MAXHP_POS = 1;
+    private static final int INFO_ATTACK_POS = 3;
+    private static final int INFO_DEFENSE_POS = 4;
+    private static final int INFO_MOVEMENTTYPE_POS = 7;
+    private static final int INFO_ATTACKTYPE_POS = 8;
 
     private static Controller controllerInstance;
     private View v;
@@ -118,8 +124,8 @@ public final class ControllerDummy implements Controller {
             final HeroPickerController hpc) {
         this.m.setPickerSelection(row * columnCount + column);
         final List<String> infos = this.m.getPickerSelectionInfo();
-        this.v.showPickerSelectionInfo(infos.get(0), infos.get(1), infos.get(3), infos.get(4), infos.get(7),
-                infos.get(8), hpc);
+        this.v.showPickerSelectionInfo(infos.get(INFO_NAME_POS), infos.get(INFO_MAXHP_POS), infos.get(INFO_ATTACK_POS),
+                infos.get(INFO_DEFENSE_POS), infos.get(INFO_MOVEMENTTYPE_POS), infos.get(INFO_ATTACKTYPE_POS), hpc);
     }
 
     private String resourceFromName(final String name) {

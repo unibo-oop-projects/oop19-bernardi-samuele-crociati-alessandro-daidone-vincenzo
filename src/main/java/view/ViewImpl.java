@@ -158,8 +158,9 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
-            String attackRange, HeroPickerController hpc) {
+    public void showPickerSelectionInfo(final String name, final String maxHp, final String attack,
+            final String defence, final String movementRange, final String attackRange,
+            final HeroPickerController hpc) {
         // TODO Auto-generated method stub
 
     }

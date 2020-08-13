@@ -58,6 +58,8 @@ public interface View {
      * 
      * @param heroImageName
      *            the image name
+     * @param identifier
+     *            the identifier
      * @param hpc
      *            the controller of the scene
      */
@@ -68,6 +70,8 @@ public interface View {
      * 
      * @param heroImageName
      *            the image name
+     * @param identifier
+     *            the identifier
      * @param hpc
      *            the controller of the scene
      */
@@ -78,6 +82,8 @@ public interface View {
      * 
      * @param hpc
      *            the controller
+     * @param identifier
+     *            the identifier
      * 
      */
     void removeTeamOne(HeroPickerController hpc, int identifier);
@@ -87,6 +93,8 @@ public interface View {
      * 
      * @param hpc
      *            the controller
+     * @param identifier
+     *            the identifier
      * 
      */
     void removeTeamTwo(HeroPickerController hpc, int identifier);

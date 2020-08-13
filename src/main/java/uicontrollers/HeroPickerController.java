@@ -89,7 +89,7 @@ public class HeroPickerController {
             iv.setCache(true);
             // final Button btn = new Button();
             final HeroButton btn = new HeroButton();
-            btn.setIndex(index);
+            btn.setIdentifier(index);
             btn.setGraphic(iv);
             btn.setOnAction(e -> {
                 this.heroClick(e);
@@ -115,8 +115,8 @@ public class HeroPickerController {
      * @param e
      */
     public void heroClick(final ActionEvent e) {
-        HeroButton tmp = (HeroButton) e.getSource();
-        ControllerDummy.getInstance().pickerSelectionAction(this.hpc, tmp.getIndex());
+        final HeroButton btnSource = (HeroButton) e.getSource();
+        ControllerDummy.getInstance().pickerSelectionAction(this.hpc, btnSource.getIdentifier());
     }
 
     /**
@@ -154,9 +154,9 @@ public class HeroPickerController {
     /**
      * 
      * @param isPickable
-     *  
+     * 
      * @param index
-     *  
+     * 
      */
     public void updatePool(final boolean isPickable, final int index) {
         // final Button btn = (Button) heropool.getChildren().get(index);
@@ -202,7 +202,7 @@ public class HeroPickerController {
         iv.setCache(true);
         // final Button hBtn = new Button();
         final HeroButton hBtn = new HeroButton();
-        hBtn.setIndex(identifier);
+        hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
         this.lteam1.add(hBtn);
         this.team1.getChildren().add(hBtn);
@@ -221,7 +221,7 @@ public class HeroPickerController {
         iv.setSmooth(true);
         iv.setCache(true);
         final HeroButton hBtn = new HeroButton();
-        hBtn.setIndex(identifier);
+        hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
         this.lteam2.add(hBtn);
         this.team2.getChildren().add(hBtn);
@@ -233,7 +233,7 @@ public class HeroPickerController {
     public void removeTeamOne(final int identifier) {
         HeroButton remove = null;
         for (final HeroButton hBtn : this.lteam1) {
-            if (hBtn.getIndex() == identifier) {
+            if (hBtn.getIdentifier() == identifier) {
                 remove = hBtn;
             }
         }
@@ -251,7 +251,7 @@ public class HeroPickerController {
     public void removeTeamTwo(final int identifier) {
         HeroButton remove = null;
         for (final HeroButton hBtn : this.lteam2) {
-            if (hBtn.getIndex() == identifier) {
+            if (hBtn.getIdentifier() == identifier) {
                 remove = hBtn;
             }
         }

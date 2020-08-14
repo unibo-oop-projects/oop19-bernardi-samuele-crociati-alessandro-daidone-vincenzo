@@ -189,10 +189,7 @@ public final class ControllerDummy implements Controller {
         }
     }
 
-    /**
-     * 
-     * @param hpc
-     */
+    @Override
     public void pickerSelectionInfo(final HeroPickerController hpc) {
         final List<String> heroInfo = this.m.getPickerSelectionInfo();
         this.v.showPickerSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),

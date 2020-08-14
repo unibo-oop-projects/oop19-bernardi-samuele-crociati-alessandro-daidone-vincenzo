@@ -268,6 +268,15 @@ public class HeroPickerController {
         this.team2.getChildren().addAll(this.lteam2);
     }
 
+    /**
+     * 
+     * @param name
+     * @param maxHp
+     * @param attack
+     * @param defence
+     * @param movementRange
+     * @param attackRange
+     */
     public void showPickerInfo(final String name, final String maxHp, final String attack, final String defence,
             final String movementRange, final String attackRange) {
         this.hp.setText(maxHp);

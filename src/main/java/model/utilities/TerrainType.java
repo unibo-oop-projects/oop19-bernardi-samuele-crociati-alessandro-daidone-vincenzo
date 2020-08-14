@@ -4,20 +4,22 @@ public enum TerrainType {
     /**
      * Defines EARTH.
      */
-    EARTH(0),
+    EARTH(0, "Earth"),
     /**
      * Defines MOUNTAIN.
      */
-    MOUNTAIN(1),
+    MOUNTAIN(1, "Mountain"),
     /**
      * Defines WATER.
      */
-    WATER(2);
+    WATER(2, "Water");
 
     private final int terrainCode;
+    private final String text;
 
-    TerrainType(final int i) {
+    TerrainType(final int i, final String text) {
         this.terrainCode = i;
+        this.text = text;
     }
 
     /**
@@ -46,4 +48,15 @@ public enum TerrainType {
     public int getTerrainCode() {
         return this.terrainCode;
     }
+
+    /**
+     * Returns a string representation of the enumerator.
+     * 
+     * @return the string representing the enumerator.
+     */
+    @Override
+    public String toString() {
+        return this.text;
+    }
+
 }

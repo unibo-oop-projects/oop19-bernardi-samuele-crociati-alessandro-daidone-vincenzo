@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 
 public class BattleScene extends Scene {
 
-    public BattleScene(Parent root) {
+    public BattleScene(final Parent root) {
         super(root);
         // TODO Auto-generated constructor stub
     }

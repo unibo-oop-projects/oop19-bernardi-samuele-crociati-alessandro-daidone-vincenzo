@@ -286,7 +286,7 @@ public class HeroPickerController {
         this.atkType.setText(attackRange);
         this.heroname.setText(name);
     }
-    
+
     @FXML
     private void openGame() { // NOPMD
         ControllerDummy.getInstance().loadBattleScene();

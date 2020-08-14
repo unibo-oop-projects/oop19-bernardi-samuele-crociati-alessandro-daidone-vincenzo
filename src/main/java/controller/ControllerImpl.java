@@ -77,4 +77,10 @@ public final class ControllerImpl implements Controller {
     public void loadBattleScene() {
         // TODO Auto-generated method stub
     }
+
+    @Override
+    public void loadBattleMap() {
+        // TODO Auto-generated method stub
+
+    }
 }

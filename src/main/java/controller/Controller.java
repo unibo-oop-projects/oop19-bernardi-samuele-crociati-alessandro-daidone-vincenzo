@@ -87,6 +87,14 @@ public interface Controller {
      */
     void pickerSelectionInfo(HeroPickerController hpc);
 
+    /**
+     * 
+     */
     void loadBattleScene();
+
+    /**
+     * 
+     */
+    void loadBattleMap();
 
 }

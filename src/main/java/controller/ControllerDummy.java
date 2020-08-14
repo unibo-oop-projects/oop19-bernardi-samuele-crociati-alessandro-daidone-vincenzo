@@ -4,8 +4,10 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 
+import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.AttackType;
@@ -200,5 +202,12 @@ public final class ControllerDummy implements Controller {
     @Override
     public void loadBattleScene() {
         this.v.showGameScreen();
+    }
+
+    @Override
+    public void loadBattleMap() {
+        final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().toString()));
+        this.v.drawArenaTerrain(arenaMap);
     }
 }

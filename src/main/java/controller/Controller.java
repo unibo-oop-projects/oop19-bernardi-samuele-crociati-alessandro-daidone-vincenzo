@@ -1,5 +1,6 @@
 package controller;
 
+import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
 
@@ -95,6 +96,6 @@ public interface Controller {
     /**
      * 
      */
-    void loadBattleMap();
+    void loadBattleMap(BattleController bc);
 
 }

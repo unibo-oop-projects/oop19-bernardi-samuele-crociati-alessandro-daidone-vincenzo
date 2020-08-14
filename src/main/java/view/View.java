@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import javafx.util.Pair;
+import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 
 /**
@@ -133,7 +134,7 @@ public interface View {
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the terrain
      */
-    void drawArenaTerrain(Map<Pair<Integer, Integer>, String> arenaMap);
+    void drawArenaTerrain(Map<Pair<Integer, Integer>, String> arenaMap, BattleController bc);
 
     /**
      * Draw the alive heroes in the arena.

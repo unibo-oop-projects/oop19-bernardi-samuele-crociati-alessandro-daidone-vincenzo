@@ -1,5 +1,6 @@
 package controller;
 
+import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
 
@@ -79,7 +80,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void loadBattleMap() {
+    public void loadBattleMap(final BattleController bc) {
         // TODO Auto-generated method stub
 
     }

@@ -17,6 +17,7 @@ import model.utilities.ActionPerformed;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
+import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
 
@@ -205,9 +206,9 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
-    public void loadBattleMap() {
+    public void loadBattleMap(final BattleController bc) {
         final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().toString()));
-        this.v.drawArenaTerrain(arenaMap);
+        this.v.drawArenaTerrain(arenaMap,bc);
     }
 }

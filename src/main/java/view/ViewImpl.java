@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.util.Pair;
+import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 
 /**
@@ -55,7 +56,7 @@ public final class ViewImpl implements View {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/battlewindow.fxml"));
             final Parent root = loader.load();
-            final Scene battleScene = new BattleScene(root);
+            final Scene battleScene = new BattleScene(root, loader.getController());
             MainWindow.getStage().setScene(battleScene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -115,8 +116,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
-        // TODO Auto-generated method stub
+    public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap, final BattleController bc) {
+        bc.drawTerrain(arenaMap);
     }
 
     @Override

@@ -196,4 +196,8 @@ public final class ControllerDummy implements Controller {
                 heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS), heroInfo.get(INFO_MOVEMENTTYPE_POS),
                 heroInfo.get(INFO_ATTACKTYPE_POS), hpc);
     }
+    
+    public void loadBattleScene() {
+        this.v.showGameScreen();
+    }
 }

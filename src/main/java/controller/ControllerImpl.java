@@ -71,6 +71,10 @@ public final class ControllerImpl implements Controller {
     @Override
     public void pickerSelectionInfo(final HeroPickerController hpc) {
         // TODO Auto-generated method stub
+    }
 
+    @Override
+    public void loadBattleScene() {
+        // TODO Auto-generated method stub
     }
 }

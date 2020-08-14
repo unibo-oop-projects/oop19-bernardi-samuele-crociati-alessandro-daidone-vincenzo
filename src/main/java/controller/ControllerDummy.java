@@ -209,6 +209,6 @@ public final class ControllerDummy implements Controller {
     public void loadBattleMap(final BattleController bc) {
         final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().toString()));
-        this.v.drawArenaTerrain(arenaMap,bc);
+        this.v.drawArenaTerrain(arenaMap, bc);
     }
 }

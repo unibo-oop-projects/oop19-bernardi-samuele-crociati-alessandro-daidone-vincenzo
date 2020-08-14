@@ -133,6 +133,7 @@ public interface View {
      * @param arenaMap
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the terrain
+     * @param bc
      */
     void drawArenaTerrain(Map<Pair<Integer, Integer>, String> arenaMap, BattleController bc);
 

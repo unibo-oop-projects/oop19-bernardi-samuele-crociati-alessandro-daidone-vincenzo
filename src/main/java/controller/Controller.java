@@ -95,6 +95,7 @@ public interface Controller {
 
     /**
      * 
+     * @param bc
      */
     void loadBattleMap(BattleController bc);
 

@@ -16,9 +16,6 @@ import javafx.util.Pair;
  *
  */
 public class BattleController {
-
-    private static final int ARENA_WIDTH = 5;
-    private static final int ARENA_HEIGHT = 5;
     private static final int DEFAULT_DIMENSION = 40;
 
     @FXML
@@ -37,8 +34,12 @@ public class BattleController {
         ControllerDummy.getInstance().loadBattleMap(this.bc);
     }
 
+    /**
+     * 
+     * @param arenaMap
+     */
     public void drawTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
-        for (final Map.Entry e : arenaMap.entrySet()) {
+        for (final Map.Entry<Pair<Integer, Integer>, String> e : arenaMap.entrySet()) {
             final Image terrainImg = new Image(getClass().getResource(e.getValue().toString()).toExternalForm());
             final ImageView iv = new ImageView();
             iv.setImage(terrainImg);
@@ -48,7 +49,8 @@ public class BattleController {
             iv.setCache(true);
             final Button btn = new Button();
             btn.setGraphic(iv);
-            this.battlegrid.add(btn, (int)(((Pair)e.getKey()).getValue()), (int)(((Pair)e.getKey()).getKey()));
+            this.battlegrid.add(btn, (int) (((Pair<Integer, Integer>) e.getKey()).getValue()),
+                    (int) (((Pair<Integer, Integer>) e.getKey()).getKey()));
         }
     }
 }

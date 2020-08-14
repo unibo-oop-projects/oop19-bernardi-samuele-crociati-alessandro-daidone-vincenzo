@@ -49,8 +49,7 @@ public class BattleController {
             iv.setCache(true);
             final Button btn = new Button();
             btn.setGraphic(iv);
-            this.battlegrid.add(btn, (int) (((Pair<Integer, Integer>) e.getKey()).getValue()),
-                    (int) (((Pair<Integer, Integer>) e.getKey()).getKey()));
+            this.battlegrid.add(btn, e.getKey().getValue(), e.getKey().getKey());
         }
     }
 }

@@ -5,6 +5,7 @@ import java.util.Map;
 import controller.ControllerDummy;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -22,6 +23,8 @@ public class BattleController {
     private GridPane battlegrid;
 
     private BattleController bc;
+    
+    private Label currentHp;
 
     /**
      * 
@@ -49,8 +52,7 @@ public class BattleController {
             iv.setCache(true);
             final Button btn = new Button();
             btn.setGraphic(iv);
-            this.battlegrid.add(btn, (int) (((Pair<Integer, Integer>) e.getKey()).getValue()),
-                    (int) (((Pair<Integer, Integer>) e.getKey()).getKey()));
+            this.battlegrid.add(btn, e.getKey().getValue(), e.getKey().getKey());
         }
     }
 }

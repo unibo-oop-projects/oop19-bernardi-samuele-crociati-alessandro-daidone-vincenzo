@@ -34,6 +34,7 @@ public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAGE_DEFENSE = 5;
     private static final int INFO_NAME_POS = 0;
     private static final int INFO_MAXHP_POS = 1;
+    private static final int INFO_CURRENTHP_POS = 2;
     private static final int INFO_ATTACK_POS = 3;
     private static final int INFO_DEFENSE_POS = 4;
     private static final int INFO_MOVEMENTTYPE_POS = 7;
@@ -137,12 +138,12 @@ public final class ControllerDummy implements Controller {
 
     private Hero createDummyMage() {
         return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
-                AttackType.BOW, new Point(0, 0));
+                AttackType.BOW, new Pair<>(0, 0));
     }
 
     private Hero createDummyWarrior() {
         return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
-                MovementType.FEET, AttackType.SWORD, new Point(0, 0));
+                MovementType.FEET, AttackType.SWORD, new Pair<>(0, 0));
     }
 
     @Override
@@ -210,5 +211,21 @@ public final class ControllerDummy implements Controller {
         final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString())));
         this.v.drawArenaTerrain(arenaMap, bc);
+    }
+    
+    @Override
+    public void battleSelectionInfo(final BattleController bc) {
+        final List<String> heroInfo = this.m.getGameSelectionInfo();
+        this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+    }
+    
+    @Override
+    public void battleCursorInfo(final BattleController bc) {
+        final List<String> heroInfo = this.m.getCurrentHeroInfo();
+        this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
     }
 }

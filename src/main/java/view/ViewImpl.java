@@ -171,4 +171,18 @@ public final class ViewImpl implements View {
             final HeroPickerController hpc) {
         hpc.showPickerInfo(name, maxHp, attack, defence, movementRange, attackRange);
     }
+
+    @Override
+    public void showGameSelectionInfo(String string, String string2, String string3, String string4, String string5,
+            String string6, String string7, BattleController bc) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
+            String string6, String string7, BattleController bc) {
+        // TODO Auto-generated method stub
+        
+    }
 }

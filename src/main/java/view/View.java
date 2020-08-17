@@ -216,4 +216,10 @@ public interface View {
 
     void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
             String attackRange, HeroPickerController hpc);
+
+    void showGameSelectionInfo(String string, String string2, String string3, String string4, String string5,
+            String string6, String string7, BattleController bc);
+
+    void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
+            String string6, String string7, BattleController bc);
 }

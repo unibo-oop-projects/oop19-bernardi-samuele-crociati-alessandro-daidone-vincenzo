@@ -99,4 +99,8 @@ public interface Controller {
      */
     void loadBattleMap(BattleController bc);
 
+    void battleSelectionInfo(BattleController bc);
+
+    void battleCursorInfo(BattleController bc);
+
 }

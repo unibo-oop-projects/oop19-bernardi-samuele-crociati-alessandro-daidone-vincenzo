@@ -200,6 +200,8 @@ public final class ControllerDummy implements Controller {
                 heroInfo.get(INFO_ATTACKTYPE_POS), hpc);
     }
 
+    /// BATTLE
+
     @Override
     public void loadBattleScene() {
         this.v.showGameScreen();
@@ -209,6 +211,7 @@ public final class ControllerDummy implements Controller {
     public void loadBattleMap(final BattleController bc) {
         final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString())));
+        this.m.startGame();
         this.v.drawArenaTerrain(arenaMap, bc);
     }
 
@@ -226,5 +229,11 @@ public final class ControllerDummy implements Controller {
         this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
                 heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
                 heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+    }
+
+    @Override
+    public void changeGameCursorPosition(final int row, final int column, final BattleController bc) {
+        this.m.setGameCursorPosition(new Pair<>(row, column));
+       this.battleCursorInfo(bc);
     }
 }

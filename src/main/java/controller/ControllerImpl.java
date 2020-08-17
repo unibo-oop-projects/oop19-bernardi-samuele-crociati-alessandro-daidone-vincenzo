@@ -96,4 +96,10 @@ public final class ControllerImpl implements Controller {
         // TODO Auto-generated method stub
 
     }
+
+    @Override
+    public void changeGameCursorPosition(final int row, final int column, final BattleController bc) {
+        // TODO Auto-generated method stub
+
+    }
 }

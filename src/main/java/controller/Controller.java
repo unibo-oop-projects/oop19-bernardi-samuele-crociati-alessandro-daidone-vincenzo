@@ -99,8 +99,24 @@ public interface Controller {
      */
     void loadBattleMap(BattleController bc);
 
+    /**
+     * 
+     * @param bc
+     */
     void battleSelectionInfo(BattleController bc);
 
+    /**
+     * 
+     * @param bc
+     */
     void battleCursorInfo(BattleController bc);
+
+    /**
+     * 
+     * @param row
+     * @param column
+     * @param bc
+     */
+    void changeGameCursorPosition(int row, int column, BattleController bc);
 
 }

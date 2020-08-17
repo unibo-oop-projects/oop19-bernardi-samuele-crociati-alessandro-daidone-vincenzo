@@ -3,9 +3,9 @@
  */
 package model.entities;
 
-import java.awt.Point;
 import java.util.List;
 
+import javafx.util.Pair;
 import utilities.EntityStatus;
 
 /**
@@ -21,7 +21,7 @@ public interface Entity {
      * @throws IllegalStateException
      *             if the Entity is set to not be moved
      */
-    void move(Point newPosition);
+    void move(Pair<Integer, Integer> newPosition);
 
     /**
      * Returns the info of this entity.
@@ -44,7 +44,7 @@ public interface Entity {
     /**
      * @return the position
      */
-    Point getPosition();
+    Pair<Integer, Integer> getPosition();
 
     /**
      * @return the type

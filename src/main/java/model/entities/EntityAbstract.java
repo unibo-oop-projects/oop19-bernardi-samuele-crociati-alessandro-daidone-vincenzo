@@ -1,10 +1,10 @@
 package model.entities;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import javafx.util.Pair;
 import utilities.EntityStatus;
 
 /**
@@ -22,14 +22,14 @@ public abstract class EntityAbstract implements Entity {
     private EntityStatus entityStatus;
     private final MovementType movementType;
     private final AttackType attackType;
-    private Point position;
+    private Pair<Integer, Integer> position;
 
     /**
      * Defines an entity.
      */
     EntityAbstract(final String name, final int maxHP, final int attack, final int defense, final EntityType entityType,
             final EntityStatus entityStatus, final MovementType movementType, final AttackType attackType,
-            final Point initialPosition) {
+            final Pair<Integer, Integer> initialPosition) {
         this.name = name;
         this.maxHP = maxHP;
         this.currentHP = this.maxHP;
@@ -39,7 +39,7 @@ public abstract class EntityAbstract implements Entity {
         this.entityStatus = entityStatus;
         this.movementType = movementType;
         this.attackType = attackType;
-        this.position = new Point(initialPosition);
+        this.position = new Pair<>(initialPosition.getKey(), initialPosition.getValue());
     }
 
     protected abstract int calculateDamage(int incomingDamage);
@@ -50,9 +50,9 @@ public abstract class EntityAbstract implements Entity {
     }
 
     @Override
-    public final void move(final Point newPosition) {
+    public final void move(final Pair<Integer, Integer> newPosition) {
         if (this.movementType != MovementType.NONE) {
-            this.position = new Point(newPosition);
+            this.position = new Pair<>(newPosition.getKey(), newPosition.getValue());
         }
     }
 
@@ -114,7 +114,7 @@ public abstract class EntityAbstract implements Entity {
     }
 
     @Override
-    public final Point getPosition() {
+    public final Pair<Integer, Integer> getPosition() {
         return this.position;
     }
 

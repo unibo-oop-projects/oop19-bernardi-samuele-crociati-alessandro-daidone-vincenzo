@@ -1,6 +1,5 @@
 package controller;
 
-import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -137,12 +136,12 @@ public final class ControllerDummy implements Controller {
 
     private Hero createDummyMage() {
         return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
-                AttackType.BOW, new Point(0, 0));
+                AttackType.BOW, new Pair<>(0, 0));
     }
 
     private Hero createDummyWarrior() {
         return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
-                MovementType.FEET, AttackType.SWORD, new Point(0, 0));
+                MovementType.FEET, AttackType.SWORD, new Pair<>(0, 0));
     }
 
     @Override

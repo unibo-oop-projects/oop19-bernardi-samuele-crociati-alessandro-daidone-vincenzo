@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableList;
 
@@ -251,6 +253,16 @@ public final class ModelImpl implements Model {
     }
 
     @Override
+    public void setGameCursorPosition(final Pair<Integer, Integer> newPosition) {
+        this.gameCursorPosition = newPosition;
+    }
+
+    @Override
+    public void setGameSelectionPosition(final Pair<Integer, Integer> newPosition) {
+        this.gameSelectionPosition = newPosition;
+    }
+
+    @Override
     public Pair<Integer, Integer> getGameSelectionPosition() {
         return this.gameSelectionPosition;
     }
@@ -263,13 +275,12 @@ public final class ModelImpl implements Model {
     @Override
     public void selectGameCursorSelection() {
         // TODO Auto-generated method stub
-
     }
 
     @Override
     public List<String> getGameSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition))
+                .findFirst().get().getInfo();
     }
 
     @Override
@@ -286,8 +297,12 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getGameCursorSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE) {
+            return this.team1.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
+                    .getInfo();
+        }
+        return this.team2.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
+                .getInfo();
     }
 
     @Override
@@ -304,25 +319,12 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Entity> getAliveEntities() {
-        // TODO Auto-generated method stub
-        return null;
+        return new ArrayList<>(Stream.concat(this.team1.stream(), this.team2.stream()).collect(Collectors.toList()));
     }
 
     @Override
     public GameStatus getGameStatus() {
         return this.gameStatus;
-    }
-
-    @Override
-    public List<String> getSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public List<String> getCurrentHeroInfo() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
 }

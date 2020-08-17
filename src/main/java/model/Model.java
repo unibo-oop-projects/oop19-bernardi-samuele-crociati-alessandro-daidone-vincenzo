@@ -281,16 +281,14 @@ public interface Model {
     GameStatus getGameStatus();
 
     /**
-     * Gets the info of the selection.
-     *
-     * @return the info of the selection
+     * 
+     * @param newPosition
      */
-    List<String> getSelectionInfo();
+    void setGameCursorPosition(Pair<Integer, Integer> newPosition);
 
     /**
-     * Gets the info of the current selection.
-     *
-     * @return the info of the current selection
+     * 
+     * @param newPosition
      */
-    List<String> getCurrentHeroInfo();
+    void setGameSelectionPosition(Pair<Integer, Integer> newPosition);
 }

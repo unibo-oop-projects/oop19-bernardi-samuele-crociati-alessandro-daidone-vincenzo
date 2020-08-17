@@ -7,10 +7,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableList;
 
 import javafx.util.Pair;
+import model.entities.AttackType;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.utilities.ActionPerformed;
@@ -20,6 +23,7 @@ import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
 
 public final class ModelImpl implements Model {
+    private static final int DEFAULT_MAP_HEIGTH = 8;
     private static final int DEFAULT_TEAM_SIZE = 4;
     private static final int DEFAULT_STARTING_PICKER_SELECTION_POSITION = 0;
     private static final PlayerTurn DEFAULT_STARTING_PICKER_PLAYER = PlayerTurn.PLAYER_ONE;
@@ -76,13 +80,11 @@ public final class ModelImpl implements Model {
     @Override
     public void startPicker() {
         // TODO Auto-generated method stub
-
     }
 
     @Override
     public void startGame() {
-        // TODO Auto-generated method stub
-
+        this.setTeamPositions();
     }
 
     @Override
@@ -251,6 +253,16 @@ public final class ModelImpl implements Model {
     }
 
     @Override
+    public void setGameCursorPosition(final Pair<Integer, Integer> newPosition) {
+        this.gameCursorPosition = newPosition;
+    }
+
+    @Override
+    public void setGameSelectionPosition(final Pair<Integer, Integer> newPosition) {
+        this.gameSelectionPosition = newPosition;
+    }
+
+    @Override
     public Pair<Integer, Integer> getGameSelectionPosition() {
         return this.gameSelectionPosition;
     }
@@ -263,13 +275,12 @@ public final class ModelImpl implements Model {
     @Override
     public void selectGameCursorSelection() {
         // TODO Auto-generated method stub
-
     }
 
     @Override
     public List<String> getGameSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition))
+                .findFirst().get().getInfo();
     }
 
     @Override
@@ -286,8 +297,12 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getGameCursorSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE) {
+            return this.team1.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
+                    .getInfo();
+        }
+        return this.team2.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
+                .getInfo();
     }
 
     @Override
@@ -304,8 +319,7 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Entity> getAliveEntities() {
-        // TODO Auto-generated method stub
-        return null;
+        return new ArrayList<>(Stream.concat(this.team1.stream(), this.team2.stream()).collect(Collectors.toList()));
     }
 
     @Override
@@ -313,16 +327,28 @@ public final class ModelImpl implements Model {
         return this.gameStatus;
     }
 
-    @Override
-    public List<String> getSelectionInfo() {
-        // TODO Auto-generated method stub
-        return null;
+    private void setTeamPositions() {
+        int i = 0;
+        int j = 0;
+        for (final Hero h : this.team1) {
+            if (h.getAttackType() != AttackType.BOW) {
+                h.move(new Pair<>(1, i));
+                i++;
+            } else {
+                h.move(new Pair<>(0, j));
+                j++;
+            }
+        }
+        i = 0;
+        j = 0;
+        for (final Hero h : this.team2) {
+            if (h.getAttackType() != AttackType.BOW) {
+                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, i));
+                i++;
+            } else {
+                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, j));
+                j++;
+            }
+        }
     }
-
-    @Override
-    public List<String> getCurrentHeroInfo() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
 }

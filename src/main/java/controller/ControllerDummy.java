@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -10,6 +11,7 @@ import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.AttackType;
+import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.utilities.ActionPerformed;
@@ -213,6 +215,11 @@ public final class ControllerDummy implements Controller {
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString())));
         this.m.startGame();
         this.v.drawArenaTerrain(arenaMap, bc);
+        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+        for (final Entity e : this.m.getAliveEntities()) {
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+        }
+        this.v.drawAliveEntities(aliveEntities);
     }
 
     @Override

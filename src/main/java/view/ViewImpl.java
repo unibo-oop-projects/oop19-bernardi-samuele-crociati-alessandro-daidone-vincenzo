@@ -173,16 +173,18 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showGameSelectionInfo(String string, String string2, String string3, String string4, String string5,
-            String string6, String string7, BattleController bc) {
+    public void showGameSelectionInfo(final String string, final String string2, final String string3,
+            final String string4, final String string5, final String string6, final String string7,
+            final BattleController bc) {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
-    public void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
-            String string6, String string7, BattleController bc) {
+    public void showGameCursorInfo(final String string, final String string2, final String string3,
+            final String string4, final String string5, final String string6, final String string7,
+            final BattleController bc) {
         // TODO Auto-generated method stub
-        
+
     }
 }

@@ -86,14 +86,14 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void battleSelectionInfo(BattleController bc) {
+    public void battleSelectionInfo(final BattleController bc) {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
-    public void battleCursorInfo(BattleController bc) {
+    public void battleCursorInfo(final BattleController bc) {
         // TODO Auto-generated method stub
-        
+
     }
 }

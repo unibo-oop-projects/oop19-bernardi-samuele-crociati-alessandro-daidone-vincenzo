@@ -119,10 +119,10 @@ public final class ViewImpl implements View {
     public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap, final BattleController bc) {
         bc.drawTerrain(arenaMap);
     }
-
+    
     @Override
-    public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities) {
-        // TODO Auto-generated method stub
+    public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities,final BattleController bc) {
+        bc.drawAlive(aliveEntities);
     }
 
     @Override

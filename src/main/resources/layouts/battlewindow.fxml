@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<BorderPane prefHeight="554.0" prefWidth="566.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.BattleController">
+<BorderPane prefHeight="700" prefWidth="900" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.BattleController">
    <center>
       <GridPane fx:id="battlegrid" alignment="CENTER">
         <columnConstraints>
@@ -76,17 +76,17 @@
                   <Label text="Max Health" GridPane.rowIndex="1" />
                   <Label text="Current Health" GridPane.rowIndex="2" />
                   <Label text="Attack Points" GridPane.rowIndex="3" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label fx:id="srcMaxHp" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="srcHp" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label fx:id="srcAtk" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <Label text="Attack Type" GridPane.rowIndex="4" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label fx:id="srcAtkType" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                   <Label text="Defence Points" GridPane.rowIndex="5" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label fx:id="srcDef" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                   <Label text="Movement Type" GridPane.rowIndex="6" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <Label fx:id="srcMov" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                   <Label text="Hero Name" />
-                  <Label text="Label" GridPane.columnIndex="1" />
+                  <Label fx:id="srcName" GridPane.columnIndex="1" />
                </children>
             </GridPane>
          </children></VBox>
@@ -101,17 +101,17 @@
                   <Label text="Max Health" GridPane.rowIndex="1" />
                   <Label text="Current Health" GridPane.rowIndex="2" />
                   <Label text="Attack Points" GridPane.rowIndex="3" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label fx:id="trgtMaxHp" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="tgrtHp" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label fx:id="trgtAtk" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <Label text="Attack Type" GridPane.rowIndex="4" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label fx:id="trgtAtkType" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                   <Label text="Defence Points" GridPane.rowIndex="5" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label fx:id="trgtDef" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                   <Label text="Movement Type" GridPane.rowIndex="6" />
-                  <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <Label fx:id="trgtMov" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                   <Label text="Hero Name" />
-                  <Label text="Label" GridPane.columnIndex="1" />
+                  <Label fx:id="trgtName" GridPane.columnIndex="1" />
                </children>
                <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

@@ -144,7 +144,7 @@ public interface View {
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the hero
      */
-    void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities);
+    void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
 
     /**
      * Show all the stats of the element selected.

@@ -219,7 +219,7 @@ public final class ControllerDummy implements Controller {
         for (final Entity e : this.m.getAliveEntities()) {
             aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
         }
-        this.v.drawAliveEntities(aliveEntities);
+        this.v.drawAliveEntities(aliveEntities, bc);
     }
 
     @Override

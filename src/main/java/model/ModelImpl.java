@@ -343,7 +343,7 @@ public final class ModelImpl implements Model {
         j = 0;
         for (final Hero h : this.team2) {
             if (h.getAttackType() != AttackType.BOW) {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, i));
+                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 2, i));
                 i++;
             } else {
                 h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, j));

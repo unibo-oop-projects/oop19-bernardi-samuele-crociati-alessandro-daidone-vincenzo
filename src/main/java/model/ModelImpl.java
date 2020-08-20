@@ -274,20 +274,43 @@ public final class ModelImpl implements Model {
 
     @Override
     public ActionPerformed selectGameCursorSelection() {
-        final Entity selectedEntity = this.getAliveEntities().stream()
-                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst().orElseThrow();
-        if (this.gameSelectionPosition.isPresent()) {
-            return ActionPerformed.ADD_TO_TEAM_ONE;
+        final Optional<Entity> selectedEntity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
+        if (selectedEntity.isPresent()) {
+            if (this.gameSelectionPosition.isPresent()) {
+                if (this.canBeFought(selectedEntity.get().getPosition())) {
+                    selectedEntity.get()
+                            .loseHP(this.getAliveEntities().stream()
+                                    .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
+                                    .get().getAttack());
+                    return ActionPerformed.ATTACKED_ENTITY;
+                } else {
+                    this.gameSelectionPosition = Optional.empty();
+                    return ActionPerformed.DESELECT_ENTITY;
+                }
+            } else {
+                final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
+                        ? this.team1.contains(selectedEntity.get())
+                        : this.team2.contains(selectedEntity.get());
+                if (isPickable) {
+                    this.setGameSelectionPosition(selectedEntity.get().getPosition());
+                    return ActionPerformed.SELECT_ENTITY;
+                }
+            }
         } else {
-            final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
-                    ? this.team1.contains(selectedEntity)
-                    : this.team2.contains(selectedEntity);
-            if (isPickable) {
-                this.setGameSelectionPosition(selectedEntity.getPosition());
-                return ActionPerformed.SELECT_ENTITY;
+            if (this.gameSelectionPosition.isPresent()) {
+                if (this.canBeMovedTo(this.gameSelectionPosition.get())) {
+                    this.getAliveEntities().stream()
+                            .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
+                            .move(this.gameCursorPosition);
+                    return ActionPerformed.MOVE_ENTITY;
+                } else {
+                    this.gameSelectionPosition = Optional.empty();
+                    return ActionPerformed.DESELECT_ENTITY;
+                }
             }
         }
-        return null;
+        return ActionPerformed.NONE;
     }
 
     @Override
@@ -355,5 +378,13 @@ public final class ModelImpl implements Model {
                 j++;
             }
         }
+    }
+
+    private boolean canBeFought(final Pair<Integer, Integer> pos) {
+        return pos != null ? true : true;
+    }
+
+    private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
+        return pos != null ? true : true;
     }
 }

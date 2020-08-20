@@ -74,16 +74,12 @@ public abstract class EntityAbstract implements Entity {
         return this.currentHP;
     }
 
-    /**
-     * @return the attack
-     */
+    @Override
     public int getAttack() {
         return this.attack;
     }
 
-    /**
-     * @return the defense
-     */
+    @Override
     public int getDefense() {
         return this.defense;
     }

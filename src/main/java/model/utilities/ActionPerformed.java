@@ -20,5 +20,21 @@ public enum ActionPerformed {
     /**
      * 
      */
-    SELECT_ENTITY
+    SELECT_ENTITY,
+    /**
+     * 
+     */
+    DESELECT_ENTITY,
+    /**
+     * 
+     */
+    MOVE_ENTITY,
+    /**
+     * 
+     */
+    ATTACKED_ENTITY,
+    /**
+     * 
+     */
+    NONE
 }

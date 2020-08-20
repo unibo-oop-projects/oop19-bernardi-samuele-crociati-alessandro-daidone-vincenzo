@@ -80,4 +80,14 @@ public interface Entity {
      */
     AttackType getAttackType();
 
+    /**
+     * @return the attack
+     */
+    int getAttack();
+
+    /**
+     * @return the defense
+     */
+    int getDefense();
+
 }

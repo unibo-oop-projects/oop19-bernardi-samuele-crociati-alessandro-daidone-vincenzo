@@ -243,4 +243,35 @@ public final class ControllerImpl implements Controller {
         this.m.setGameCursorPosition(new Pair<>(row, column));
         this.battleCursorInfo(bc);
     }
+
+    @Override
+    public void pickerSelectionAction(final BattleController bc, final int identifier) {
+        final ActionPerformed result = this.m.selectGameCursorSelection();
+        switch (result) {
+        case SELECT_ENTITY:
+            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
+            this.v.showSelectionInfo(this.m.getGameSelectionInfo());
+            this.v.showSelectionAttackCandidates(null);
+            this.v.showSelectionMovementCandidates(null);
+            break;
+        case DESELECT_ENTITY:
+            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
+            this.v.showSelectionInfo(null);
+            this.v.showSelectionAttackCandidates(null);
+            this.v.showSelectionMovementCandidates(null);
+            break;
+        case MOVE_ENTITY:
+            this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
+            break;
+        case ATTACKED_ENTITY:
+            final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+            for (final Entity e : this.m.getAliveEntities()) {
+                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+            }
+            this.v.drawAliveEntities(aliveEntities, bc);
+            break;
+        default:
+            break;
+        }
+    }
 }

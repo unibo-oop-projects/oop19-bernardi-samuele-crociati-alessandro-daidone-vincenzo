@@ -119,4 +119,10 @@ public interface Controller {
      */
     void changeGameCursorPosition(int row, int column, BattleController bc);
 
+    /**
+     * @param bc
+     * @param identifier
+     */
+    void pickerSelectionAction(BattleController bc, int identifier);
+
 }

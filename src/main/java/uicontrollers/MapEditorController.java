@@ -1,43 +1,89 @@
 package uicontrollers;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.RowConstraints;
 
 public class MapEditorController {
-    private static final int DEFAULT_SMALL_HEIGHT = 6;
-    private static final int DEFAULT_SMALL_WIDTH = 6;
-    private static final int DEFAULT_MEDIUM_HEIGHT = 6;
-    private static final int DEFAULT_MEDIUM_WIDTH = 8;
-    private static final int DEFAULT_HIGH_HEIGHT = 10;
-    private static final int DEFAULT_HIGH_WIDTH = 12;
 
     @FXML
     private Button btnSave;
-
     @FXML
     private Button btnImport;
-
     @FXML
     private Button btnQuit;
-
     @FXML
     private GridPane grid;
-
     @FXML
     private Button btnSmallSize;
-
     @FXML
     private Button btnMediumSize;
-
     @FXML
     private Button btnHighSize;
-
     @FXML
-    private HBox hbMapSize;
+    private RadioButton rbGrass, rbSand, rbWater, rbObstacles, rbSpawnT1, rbSpawnT2, rbObsacle2;
+    @FXML
+    private FlowPane southflowpane;
+
+    final private Label columnslabel = new Label();
+    final private Label rowslabel = new Label();
+    private int p = 0;
+
+    // Prelevo le immagini solo una volta senza che il codice diventi ridondante
+
+    private static final String WATER_PATH = "/images/water.png";
+    private static final String GRASS_PATH = "/images/earth.png";
+    private static final String SAND_PATH = "/images/sand.jpg";
+    private static final String PORTAL_PATH = "/images/portalstone.jpg";
+    private static final String OBST_PATH = "/images/spikefloor.png";   //Da definire
+    private static final String OBST2_PATH = "/images/obstacle.png";    //Da definire
+    private static final String MOUNTAIN_PATH = "/images/mounain.png";
+
+    private static final int ROWS_MIN_MAP = 6;
+    private static final int COL_MIN_MAP = 6;
+
+    private static final int ROWS_MED_MAP = 8;
+    private static final int COL_MED_MAP = 6;
+
+    private static final int ROWS_MAX_MAP = 12;
+    private static final int COL_MAX_MAP = 10;
+
+    private static final int PERC_COL_GRID = 15;
+    private static final int PERC_ROW_GRID = 15;
+
+    private static final int MIN_HEIGHT_BUTTON = 20;
+    private static final int MIN_WIDTH_BUTTON = 30;
+
+    // Variabili locali ai fini del programma
+    private int portals = 0;
+    private int indexR = 0;
+    private int indexC = 0;
+    private int prevR = 0;
+    private int prevC = 0;
 
     private MapEditorController mec;
 
@@ -52,43 +98,343 @@ public class MapEditorController {
     }
 
     @FXML
-    private void handleButtonEventMapEditor(final ActionEvent e) { // NOPMD
+    private void handleButtonEventMapEditor(final ActionEvent e) {
+
+        int fileNo = 0;
+        boolean delete = false;
+
+        // Se viene cliccato il tasto Salva
         if (e.getTarget() == btnSave) {
-            System.out.println("Saving...");
+
+            try {
+
+                int portalNo = 0;
+
+                // Creo il file dove scrivere la mappa da salvare
+                File myObj = new File("resources/maps/map.txt");
+
+                // Controllo che il file non esista già
+                if (myObj.exists() && !myObj.isDirectory()) {
+
+                    // Se esiste incremento la variabile "FileNo" e rinizializzo myObj con il nuovo
+                    // nome file
+                    while (myObj.exists()) {
+                        fileNo++;
+                        myObj = new File("resources/maps/map(" + fileNo + ").txt");
+                    }
+                    // Se il file non esiste allora semplicemente creo il nuovo file
+                } else if (!myObj.createNewFile()) {
+                    System.out.println("Il file esisteva già");
+                }
+
+                // Creo il writer assegnando il nome file di myObj
+                final FileWriter myWriter = new FileWriter(myObj);
+
+                // Debug Message
+                System.out.println("Saving...");
+
+                final int columnsNo = grid.getColumnCount();
+                int index = 0;
+
+                for (final Node bottone : grid.getChildren()) {
+                    // tmp = (Button) bottone;
+
+                    if (index >= columnsNo) {
+                        myWriter.write(System.lineSeparator());
+                        index = 0;
+                    }
+
+                    // Controllo se eventuali caselle possano essere vuote/non assegnate,
+                    // nel caso affermativo termino il ciclo
+                    if (bottone.getId() == null) {
+
+                        final Alert alert = new Alert(AlertType.ERROR);
+                        alert.setTitle("Error Dialog");
+                        alert.setHeaderText("ATTENZIONE!!!");
+                        alert.setContentText("Alcune caselle risultano essere vuote o non assegnate!");
+
+                        alert.showAndWait();
+
+                        delete = true;
+
+                        break;
+
+                    }
+
+                    if (bottone.getId().equals("P")) {
+                        portalNo++;
+                    }
+
+                    // Prendi l'id del Nodo bottone e scrivilo su file
+                    myWriter.write(bottone.getId() + " ");
+                    index++;
+                }
+
+                // Controllo infine che siano presenti almeno 2 portali
+                if (portalNo < 2) {
+                    delete = true;
+                    final Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Error Dialog");
+                    alert.setHeaderText("ATTENZIONE!!!");
+                    alert.setContentText("Un portale sembra non essere stato assegnato!");
+
+                    alert.showAndWait();
+                }
+
+                myWriter.close();
+
+                // Controllo che il file non sia da eliminare perchè incompleto
+                // In caso affermativo elimino la mappa creata
+                if (delete) {
+                    myObj.delete();
+                } else {
+                    final Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Error Dialog");
+                    alert.setHeaderText("ATTENZIONE!!!");
+                    alert.setContentText("Errore nell'eliminazione del file!");
+
+                    alert.showAndWait();
+                }
+
+            } catch (IOException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
+            }
+
         }
 
         if (e.getTarget() == btnImport) {
-            System.out.println("Importing...");
+
+            final JFileChooser fileChooser = new JFileChooser();
+
+            fileChooser.setDialogTitle("Seleziona mappa");
+
+            // fileChooser.setInitialDirectory("/maps");
+
+            final FileNameExtensionFilter filter = new FileNameExtensionFilter("TEXT FILES", "txt", "text");
+            fileChooser.setFileFilter(filter);
+            fileChooser.setCurrentDirectory(new File("./resources/maps"));
+            final int returnVal = fileChooser.showOpenDialog(null);
+
+            if (returnVal == JFileChooser.APPROVE_OPTION) {
+
+                try {
+
+                    final File file = fileChooser.getSelectedFile();
+                    final BufferedReader read = new BufferedReader(new FileReader(file));
+                    final ArrayList<String> line = new ArrayList<>();
+                    String fileline;
+                    int fileRows = 0;
+                    int fileColumns = 0;
+                    while ((fileline = read.readLine()) != null) {
+                        line.addAll(Arrays.asList(fileline.split(" ")));
+                        fileColumns = fileline.split(" ").length;
+                        fileRows++;
+                    }
+
+                    read.close();
+
+                    onLoad(fileColumns, fileRows);
+                    creatingImportGrid(line);
+
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                    System.out.println("Errore nella lettura del file");
+                }
+            }
+
         }
 
         if (e.getTarget() == btnQuit) {
+
             System.out.println("Quitting...");
             Platform.exit();
         }
     }
 
+    // EventHandler per i bottoni che decidono la grandezza della mappa da creare
+    // Ogni volta che il bottone viene schiacciato viene chiamata il metodo OnLoad
+    // che dati una lunghezza e altezza prefissati, crea la griglia di bottoni
     @FXML
-    private void eventButtonMapSize(final ActionEvent e) { // NOPMD
-        if (e.getTarget() == btnSmallSize) {
-            onLoad(DEFAULT_SMALL_HEIGHT, DEFAULT_SMALL_WIDTH);
+    private void eventButtonMapSize(final ActionEvent event) {
+        if (event.getTarget() == btnSmallSize) {
+            onLoad(COL_MIN_MAP, ROWS_MIN_MAP);
         }
-        if (e.getTarget() == btnMediumSize) {
-            onLoad(DEFAULT_MEDIUM_HEIGHT, DEFAULT_MEDIUM_WIDTH);
+        if (event.getTarget() == btnMediumSize) {
+            onLoad(COL_MED_MAP, ROWS_MED_MAP);
         }
-        if (e.getTarget() == btnHighSize) {
-            onLoad(DEFAULT_HIGH_HEIGHT, DEFAULT_HIGH_WIDTH);
+        if (event.getTarget() == btnHighSize) {
+            onLoad(COL_MAX_MAP, ROWS_MAX_MAP);
         }
+
+        // Aggiungo per scopo di debugging
+        columnslabel.setText("Columns: " + Integer.toString(grid.getColumnCount()));
+        rowslabel.setText("Rows: " + Integer.toString(grid.getRowCount()));
+
+        if (p == 0) {
+            southflowpane.getChildren().add(columnslabel);
+            southflowpane.getChildren().add(rowslabel);
+            p++;
+        }
+
     }
 
+    // Metodo OnLoad richiamato nell'event handler "eventButtonMapSize": Crea la
+    // griglia di bottoni
     private void onLoad(final int columns, final int rows) {
-        grid.getChildren().clear();
-        for (int i = 0; i < columns; i++) {
-            for (int j = 0; j < rows; j++) {
-                final Button btn = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
-                grid.add(btn, i, j);
-                GridPane.setFillWidth(btn, true);
-                GridPane.setFillHeight(btn, true);
+
+        // Ripulisco tutta la griglia precedente
+            grid.getChildren().clear();
+            grid.getColumnConstraints().clear();
+            grid.getRowConstraints().clear();
+
+        // Creo la griglia
+        for (int i = 0; i < rows; i++) {
+
+            grid.getRowConstraints().add(new RowConstraints());
+            grid.getRowConstraints().get(i).setPercentHeight(PERC_ROW_GRID);
+
+            for (int j = 0; j < columns; j++) {
+                final Button bottone = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
+                bottone.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+                // Aggiungo un listener con il corrispettivo eventhandler per ogni bottone
+                // creato
+                // nella griglia in modo che possa essere modificato
+                // nel momento in cui l'utente vuole usare le caselle per creare la mappa
+                bottone.setOnAction((ActionEvent event) -> {
+                    tileModify(event);
+                });
+
+                if (i == 0) {
+                    grid.getColumnConstraints().add(new ColumnConstraints());
+                    grid.getColumnConstraints().get(j).setPercentWidth(PERC_COL_GRID);
+                }
+
+                GridPane.setConstraints(bottone, j, i);
+
+                bottone.setMinSize(MIN_HEIGHT_BUTTON, MIN_WIDTH_BUTTON);
+                grid.getChildren().add(bottone);
+
+                GridPane.setHgrow(bottone, Priority.ALWAYS);
+                GridPane.setVgrow(bottone, Priority.ALWAYS);
+
+                // Impostazioni non necessarie ma da poter testare
+                // Grid.setFillWidth(bottone, true);
+                // Grid.setFillHeight(bottone, true);
+                // Grid.setGridLinesVisible(true);
             }
         }
     }
+
+    private void tileModify(final ActionEvent e) {
+        final Button tmp = (Button) e.getTarget();
+
+        tmp.setText("");
+
+        if (rbGrass.isSelected()) {
+
+            imageTile(GRASS_PATH, tmp);
+            tmp.setId("G");
+        }
+
+        if (rbSand.isSelected()) {
+
+            // set the size for image
+            imageTile(SAND_PATH, tmp);
+            tmp.setId("S");
+        }
+        if (rbWater.isSelected()) {
+
+            imageTile(WATER_PATH, tmp);
+
+            tmp.setId("W");
+        }
+        if (rbObstacles.isSelected()) {
+
+            imageTile(OBST_PATH, tmp);
+            tmp.setId("O");
+        }
+        if (rbSpawnT1.isSelected()) {
+
+            if (portals > 1) {
+                removePortal(prevC, prevR);
+                prevR = indexR;
+                prevC = indexC;
+            }
+            if (portals == 0) {
+                prevR = GridPane.getRowIndex(tmp);
+                prevC = GridPane.getColumnIndex(tmp);
+            }
+            indexC = GridPane.getColumnIndex(tmp);
+            indexR = GridPane.getRowIndex(tmp);
+            portals++;
+
+            imageTile(PORTAL_PATH, tmp);
+            tmp.setId("P");
+
+        }
+        /*
+         * if (rbSpawnT2.isSelected()) {
+         * 
+         * }
+         */
+        if (rbObsacle2.isSelected()) {
+
+            imageTile(OBST2_PATH, tmp);
+            tmp.setId("T");
+        }
+    }
+
+    private void imageTile(final String imagepath, final Button modifiedbutton) {
+        final Image image = new Image(imagepath, true);
+        final ImageView imageView = new ImageView(image);
+        modifiedbutton.setGraphic(imageView);
+        imageView.fitWidthProperty().bind(modifiedbutton.widthProperty());
+        imageView.fitHeightProperty().bind(modifiedbutton.heightProperty());
+    }
+
+    private void removePortal(final int indexColumn, final int indexRow) {
+
+        for (final Node node : grid.getChildren()) {
+            if (GridPane.getRowIndex(node).equals(indexRow) && GridPane.getColumnIndex(node).equals(indexColumn)) {
+                final Button prevPortal = (Button) node;
+                prevPortal.setGraphic(null);
+                break;
+            }
+        }
+
+    }
+
+    private void creatingImportGrid(final ArrayList<String> file) {
+
+        int index = 0;
+        String idnode = "";
+        for (final Node b : grid.getChildren()) {
+            b.setId(file.get(index));
+            idnode = b.getId();
+            if ("G".equals(idnode)) {
+                imageTile(GRASS_PATH, (Button) b);
+            }
+            if ("S".equals(idnode)) {
+                imageTile(SAND_PATH, (Button) b);
+            }
+            if ("W".equals(idnode)) {
+                imageTile(WATER_PATH, (Button) b);
+            }
+            if ("P".equals(idnode)) {
+                imageTile(PORTAL_PATH, (Button) b);
+            }
+            if ("O".equals(idnode)) {
+                imageTile(OBST_PATH, (Button) b);
+            }
+            if ("T".equals(idnode)) {
+                imageTile(OBST2_PATH, (Button) b);
+            }
+            index++;
+        }
+
+    }
+
+    // FINE
 }

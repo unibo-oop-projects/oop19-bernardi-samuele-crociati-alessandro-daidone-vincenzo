@@ -79,7 +79,6 @@ public final class ModelImpl implements Model {
 
     @Override
     public void startPicker() {
-        // TODO Auto-generated method stub
     }
 
     @Override
@@ -274,7 +273,6 @@ public final class ModelImpl implements Model {
 
     @Override
     public void selectGameCursorSelection() {
-        // TODO Auto-generated method stub
     }
 
     @Override
@@ -307,13 +305,11 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionAttackCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionMovementCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 

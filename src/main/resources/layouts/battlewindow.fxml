@@ -129,4 +129,7 @@
             </GridPane>
          </children></VBox>
    </right>
+   <top>
+      <Label fx:id="playerTurn" text="Label" BorderPane.alignment="CENTER" />
+   </top>
 </BorderPane>

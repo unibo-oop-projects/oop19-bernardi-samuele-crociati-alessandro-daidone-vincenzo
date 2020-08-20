@@ -3,6 +3,7 @@ package uicontrollers;
 import java.util.Map;
 
 import controller.ControllerDummy;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -72,6 +73,9 @@ public class BattleController {
     @FXML
     private Label trgtAtkType;
 
+    @FXML
+    private Label playerTurn;
+
     /**
      * 
      * @param bc
@@ -97,6 +101,15 @@ public class BattleController {
             iv.setSmooth(true);
             iv.setCache(true);
             final Button btn = new Button();
+            btn.setOnAction(x -> {
+                this.cellClick(x);
+            });
+            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                this.cellOver(btn);
+            });
+            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                this.cellFocusChanged(btn,newVal);
+            });
             final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     new BackgroundSize(btn.getWidth(), btn.getHeight(), true, true, true, false));
@@ -123,6 +136,15 @@ public class BattleController {
             iv.setCache(true);
             this.battlegrid.getChildren().remove(node);
             final Button btn = (Button) node;
+            btn.setOnAction(x -> {
+                this.cellClick(x);
+            });
+            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                this.cellOver(btn);
+            });
+            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                this.cellFocusChanged(btn, newVal);
+            });
             btn.setGraphic(iv);
             this.battlegrid.add(btn, a.getKey().getValue(), a.getKey().getKey());
         }
@@ -136,6 +158,44 @@ public class BattleController {
             }
         }
         return null;
+    }
+
+    public void cellClick(final ActionEvent x) {
+        final Button btnSource = (Button)x.getSource();
+        ControllerDummy.getInstance().battleSelectionInfo(this.bc);
+
+    }
+
+    public void cellFocusChanged(final Button btnSource, final Boolean newVal) {
+        if (btnSource.isFocused()) {
+            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), this.bc);
+        } else {
+            btnSource.setStyle("-fx-border-color: transparent;");
+        }
+    }
+
+    public void cellOver(final Button btnSource) {
+        if (btnSource.isHover()) {
+            btnSource.requestFocus();
+            ControllerDummy.getInstance().battleCursorInfo(this.bc);
+            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), this.bc);
+        } else {
+            btnSource.setStyle("-fx-border-color: transparent;");
+        }
+    }
+
+    public void showSelectionInfo(String name, String maxHP, String currentHP, String attack, String defence, String movementType, String attackType) {
+        this.srcName.setText(name);
+        this.srcMaxHp.setText(maxHP);
+        this.srcHp.setText(currentHP);
+        this.srcAtk.setText(attack);
+        this.srcDef.setText(defence);
+        this.srcMov.setText(movementType);
+        this.srcAtkType.setText(attackType);
     }
 
 }

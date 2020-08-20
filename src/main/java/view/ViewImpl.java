@@ -119,9 +119,9 @@ public final class ViewImpl implements View {
     public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap, final BattleController bc) {
         bc.drawTerrain(arenaMap);
     }
-    
+
     @Override
-    public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities,final BattleController bc) {
+    public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities, final BattleController bc) {
         bc.drawAlive(aliveEntities);
     }
 
@@ -173,10 +173,10 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showGameSelectionInfo(final String string, final String string2, final String string3,
-            final String string4, final String string5, final String string6, final String string7,
+    public void showGameSelectionInfo(final String name, final String maxHP, final String currentHP,
+            final String attack, final String defence, final String movementType, final String attackType,
             final BattleController bc) {
-        // TODO Auto-generated method stub
+        bc.showSelectionInfo(name, maxHP, currentHP, attack, defence, movementType, attackType);
 
     }
 

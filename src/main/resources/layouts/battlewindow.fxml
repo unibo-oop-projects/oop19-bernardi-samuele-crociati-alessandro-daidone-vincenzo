@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.text.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.*?>
 <?import java.lang.*?>
@@ -130,6 +131,10 @@
          </children></VBox>
    </right>
    <top>
-      <Label fx:id="playerTurn" text="Label" BorderPane.alignment="CENTER" />
+      <Label fx:id="playerTurn" text="PLAYER TURN LABEL" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
    </top>
 </BorderPane>

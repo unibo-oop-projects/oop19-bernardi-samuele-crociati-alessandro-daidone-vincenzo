@@ -85,6 +85,7 @@ public class BattleController {
             this.bc = bc;
         }
         ControllerImpl.getInstance().loadBattleMap(this.bc);
+        
     }
 
     /**
@@ -110,9 +111,10 @@ public class BattleController {
             btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
                 this.cellFocusChanged(btn, newVal);
             });
+            
             final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                    new BackgroundSize(btn.getWidth(), btn.getHeight(), true, true, true, false));
+                    new BackgroundSize(btn.getWidth(), btn.getHeight(), false, false, false, true));
             final Background backGround = new Background(bImage);
             btn.setBackground(backGround);
             btn.setGraphic(iv);

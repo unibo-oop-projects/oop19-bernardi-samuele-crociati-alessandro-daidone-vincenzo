@@ -111,7 +111,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerSelectionPosition() {
+    public void updatePickerSelectionPosition(Pair<Integer, Integer> pair) {
         // TODO Auto-generated method stub
     }
 
@@ -186,5 +186,11 @@ public final class ViewImpl implements View {
             final BattleController bc) {
         // TODO Auto-generated method stub
 
+    }
+
+    @Override
+    public void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> pair) {
+        // TODO Auto-generated method stub
+        
     }
 }

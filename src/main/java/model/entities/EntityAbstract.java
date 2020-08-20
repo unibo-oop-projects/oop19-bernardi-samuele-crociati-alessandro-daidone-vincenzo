@@ -75,12 +75,12 @@ public abstract class EntityAbstract implements Entity {
     }
 
     @Override
-    public int getAttack() {
+    public final int getAttack() {
         return this.attack;
     }
 
     @Override
-    public int getDefense() {
+    public final int getDefense() {
         return this.defense;
     }
 

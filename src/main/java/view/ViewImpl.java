@@ -125,15 +125,7 @@ public final class ViewImpl implements View {
         bc.drawAlive(aliveEntities);
     }
 
-    @Override
-    public void showSelectionInfo(final List<String> infos) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void showCursorSelectionInfo(final List<String> infos) {
-        // TODO Auto-generated method stub
-    }
+  
 
     @Override
     public void updateSelectionPosition(final Pair<Integer, Integer> position) {

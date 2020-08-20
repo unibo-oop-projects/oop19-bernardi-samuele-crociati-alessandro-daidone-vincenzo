@@ -149,6 +149,7 @@ public class BattleController {
             });
             btn.setGraphic(iv);
             this.battlegrid.add(btn, a.getKey().getValue(), a.getKey().getKey());
+            
         }
 
     }

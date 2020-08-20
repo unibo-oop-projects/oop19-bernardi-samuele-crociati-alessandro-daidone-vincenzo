@@ -148,21 +148,7 @@ public interface View {
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
 
-    /**
-     * Show all the stats of the element selected.
-     * 
-     * @param infos
-     *            list containing all the infos of the selected element
-     */
-    void showSelectionInfo(List<String> infos);
-
-    /**
-     * Show all the stats of the element hovered by the cursor of the arena.
-     * 
-     * @param infos
-     *            list containing all the infos of the element hovered by the cursor
-     */
-    void showCursorSelectionInfo(List<String> infos);
+   
 
     /**
      * Update the element selected in the arena.

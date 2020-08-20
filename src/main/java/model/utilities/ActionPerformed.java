@@ -16,5 +16,25 @@ public enum ActionPerformed {
     /**
      * 
      */
-    REMOVE_FROM_TEAM_TWO
+    REMOVE_FROM_TEAM_TWO,
+    /**
+     * 
+     */
+    SELECT_ENTITY,
+    /**
+     * 
+     */
+    DESELECT_ENTITY,
+    /**
+     * 
+     */
+    MOVE_ENTITY,
+    /**
+     * 
+     */
+    ATTACKED_ENTITY,
+    /**
+     * 
+     */
+    NONE
 }

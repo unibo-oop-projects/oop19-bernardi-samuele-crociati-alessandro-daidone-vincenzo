@@ -3,6 +3,7 @@ package model;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import javafx.util.Pair;
 import model.entities.Entity;
@@ -210,7 +211,7 @@ public interface Model {
      *
      * @return the position of the current game selection
      */
-    Pair<Integer, Integer> getGameSelectionPosition();
+    Optional<Pair<Integer, Integer>> getGameSelectionPosition();
 
     /**
      * Getter for the game cursor position.
@@ -221,8 +222,10 @@ public interface Model {
 
     /**
      * Gives the selection command to the cursor at its current position.
+     * 
+     * @return TODO
      */
-    void selectGameCursorSelection();
+    ActionPerformed selectGameCursorSelection();
 
     /**
      * Getter for the entity info of the current selection.

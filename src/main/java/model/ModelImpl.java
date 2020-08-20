@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -38,7 +39,7 @@ public final class ModelImpl implements Model {
     private final GameStatus gameStatus;
     private int teamSize;
     private int pickerSelectionPosition;
-    private Pair<Integer, Integer> gameSelectionPosition;
+    private Optional<Pair<Integer, Integer>> gameSelectionPosition;
     private Pair<Integer, Integer> gameCursorPosition;
     private ModelStatus modelStatus;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
@@ -62,7 +63,7 @@ public final class ModelImpl implements Model {
         this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
                 : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
         this.gameCursorPosition = new Pair<>(0, 0);
-        this.gameSelectionPosition = new Pair<>(0, 0);
+        this.gameSelectionPosition = Optional.empty();
         this.modelStatus = ModelStatus.ACTIVE;
         this.arenaMap = new HashMap<>();
     }
@@ -79,7 +80,6 @@ public final class ModelImpl implements Model {
 
     @Override
     public void startPicker() {
-        // TODO Auto-generated method stub
     }
 
     @Override
@@ -259,11 +259,11 @@ public final class ModelImpl implements Model {
 
     @Override
     public void setGameSelectionPosition(final Pair<Integer, Integer> newPosition) {
-        this.gameSelectionPosition = newPosition;
+        this.gameSelectionPosition = Optional.ofNullable(newPosition);
     }
 
     @Override
-    public Pair<Integer, Integer> getGameSelectionPosition() {
+    public Optional<Pair<Integer, Integer>> getGameSelectionPosition() {
         return this.gameSelectionPosition;
     }
 
@@ -273,47 +273,75 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void selectGameCursorSelection() {
-        // TODO Auto-generated method stub
+    public ActionPerformed selectGameCursorSelection() {
+        final Optional<Entity> selectedEntity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
+        if (selectedEntity.isPresent()) {
+            if (this.gameSelectionPosition.isPresent()) {
+                if (this.canBeFought(selectedEntity.get().getPosition())) {
+                    selectedEntity.get()
+                            .loseHP(this.getAliveEntities().stream()
+                                    .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
+                                    .get().getAttack());
+                    return ActionPerformed.ATTACKED_ENTITY;
+                } else {
+                    this.gameSelectionPosition = Optional.empty();
+                    return ActionPerformed.DESELECT_ENTITY;
+                }
+            } else {
+                final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
+                        ? this.team1.contains(selectedEntity.get())
+                        : this.team2.contains(selectedEntity.get());
+                if (isPickable) {
+                    this.setGameSelectionPosition(selectedEntity.get().getPosition());
+                    return ActionPerformed.SELECT_ENTITY;
+                }
+            }
+        } else {
+            if (this.gameSelectionPosition.isPresent()) {
+                if (this.canBeMovedTo(this.gameSelectionPosition.get())) {
+                    this.getAliveEntities().stream()
+                            .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
+                            .move(this.gameCursorPosition);
+                    return ActionPerformed.MOVE_ENTITY;
+                } else {
+                    this.gameSelectionPosition = Optional.empty();
+                    return ActionPerformed.DESELECT_ENTITY;
+                }
+            }
+        }
+        return ActionPerformed.NONE;
     }
 
     @Override
     public List<String> getGameSelectionInfo() {
-        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition))
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition.get()))
                 .findFirst().get().getInfo();
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionAttackCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionMovementCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<String> getGameCursorSelectionInfo() {
-        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE) {
-            return this.team1.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
-                    .getInfo();
-        }
-        return this.team2.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
-                .getInfo();
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst()
+                .get().getInfo();
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionAttackCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionMovementCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
@@ -343,12 +371,20 @@ public final class ModelImpl implements Model {
         j = 0;
         for (final Hero h : this.team2) {
             if (h.getAttackType() != AttackType.BOW) {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, i));
+                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 2, i));
                 i++;
             } else {
                 h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, j));
                 j++;
             }
         }
+    }
+
+    private boolean canBeFought(final Pair<Integer, Integer> pos) {
+        return pos != null ? true : true;
+    }
+
+    private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
+        return pos != null ? true : true;
     }
 }

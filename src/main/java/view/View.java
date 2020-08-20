@@ -143,6 +143,7 @@ public interface View {
      * @param aliveEntities
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the hero
+     * @param bc
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
 

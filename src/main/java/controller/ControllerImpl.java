@@ -250,15 +250,18 @@ public final class ControllerImpl implements Controller {
         switch (result) {
         case SELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
-            this.v.showSelectionInfo(this.m.getGameSelectionInfo());
-            this.v.showSelectionAttackCandidates(null);
+            final List<String> heroInfo = this.m.getGameSelectionInfo();
+            this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                    heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                    heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
             this.v.showSelectionMovementCandidates(null);
+            this.v.showSelectionAttackCandidates(null);
             break;
         case DESELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
-            this.v.showSelectionInfo(null);
-            this.v.showSelectionAttackCandidates(null);
+            this.v.showGameSelectionInfo(null, null, null, null, null, null, null, bc);
             this.v.showSelectionMovementCandidates(null);
+            this.v.showSelectionAttackCandidates(null);
             break;
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());

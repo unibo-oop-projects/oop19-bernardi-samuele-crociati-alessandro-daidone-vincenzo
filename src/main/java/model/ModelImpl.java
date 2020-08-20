@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -38,7 +39,7 @@ public final class ModelImpl implements Model {
     private final GameStatus gameStatus;
     private int teamSize;
     private int pickerSelectionPosition;
-    private Pair<Integer, Integer> gameSelectionPosition;
+    private Optional<Pair<Integer, Integer>> gameSelectionPosition;
     private Pair<Integer, Integer> gameCursorPosition;
     private ModelStatus modelStatus;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
@@ -62,7 +63,7 @@ public final class ModelImpl implements Model {
         this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
                 : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
         this.gameCursorPosition = new Pair<>(0, 0);
-        this.gameSelectionPosition = new Pair<>(0, 0);
+        this.gameSelectionPosition = Optional.empty();
         this.modelStatus = ModelStatus.ACTIVE;
         this.arenaMap = new HashMap<>();
     }
@@ -258,11 +259,11 @@ public final class ModelImpl implements Model {
 
     @Override
     public void setGameSelectionPosition(final Pair<Integer, Integer> newPosition) {
-        this.gameSelectionPosition = newPosition;
+        this.gameSelectionPosition = Optional.ofNullable(newPosition);
     }
 
     @Override
-    public Pair<Integer, Integer> getGameSelectionPosition() {
+    public Optional<Pair<Integer, Integer>> getGameSelectionPosition() {
         return this.gameSelectionPosition;
     }
 
@@ -272,35 +273,43 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public void selectGameCursorSelection() {
+    public ActionPerformed selectGameCursorSelection() {
+        final Entity selectedEntity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst().orElseThrow();
+        if (this.gameSelectionPosition.isPresent()) {
+            return ActionPerformed.ADD_TO_TEAM_ONE;
+        } else {
+            final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
+                    ? this.team1.contains(selectedEntity)
+                    : this.team2.contains(selectedEntity);
+            if (isPickable) {
+                this.setGameSelectionPosition(selectedEntity.getPosition());
+                return ActionPerformed.SELECT_ENTITY;
+            }
+        }
+        return null;
     }
 
     @Override
     public List<String> getGameSelectionInfo() {
-        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition))
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition.get()))
                 .findFirst().get().getInfo();
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionAttackCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionMovementCandidates() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public List<String> getGameCursorSelectionInfo() {
-        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE) {
-            return this.team1.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
-                    .getInfo();
-        }
-        return this.team2.stream().filter(h -> h.getPosition().equals(this.gameCursorPosition)).findFirst().get()
-                .getInfo();
+        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst()
+                .get().getInfo();
     }
 
     @Override

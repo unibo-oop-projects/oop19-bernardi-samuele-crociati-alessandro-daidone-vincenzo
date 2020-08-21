@@ -192,8 +192,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void loadBattleScene(final Map<Pair<Integer, Integer>, String> arenaMap) {
-        this.v.showGameScreen();
+    public void loadBattleScene() {
+        //this.v.showGameScreen();
     }
 
     @Override

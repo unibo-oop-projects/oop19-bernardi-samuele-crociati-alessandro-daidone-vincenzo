@@ -205,8 +205,10 @@ public final class ControllerDummy implements Controller {
     /// BATTLE
 
     @Override
-    public void loadBattleScene(final Map<Pair<Integer, Integer>, String> arenaMap) {
-        this.v.showGameScreen();
+    public void loadBattleScene() {
+        final Pair<Integer, Integer> p = this.m.getArenaMap().entrySet().stream().map(e -> e.getKey())
+                .max((p1, p2) -> p1.getKey() + p1.getValue() - p2.getKey() - p2.getValue()).get();
+        this.v.showGameScreen(p);
     }
 
     @Override

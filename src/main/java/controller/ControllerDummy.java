@@ -1,0 +1,280 @@
+package controller;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import javafx.util.Pair;
+import model.Model;
+import model.ModelImpl;
+import model.entities.AttackType;
+import model.entities.Entity;
+import model.entities.Hero;
+import model.entities.MovementType;
+import model.utilities.ActionPerformed;
+import model.utilities.TerrainType;
+import model.utilities.exceptions.MismatchedPlayerTurnException;
+import model.utilities.exceptions.TeamAlreadyFullException;
+import uicontrollers.BattleController;
+import uicontrollers.HeroPickerController;
+import view.View;
+
+public final class ControllerDummy implements Controller {
+    private static final int DUMMY_MAP_HEIGHT = 8;
+    private static final int DUMMY_MAP_WIDTH = 6;
+    private static final String DUMMY_WARRIOR_NAME = "Warrior";
+    private static final int DUMMY_WARRIOR_HP = 75;
+    private static final int DUMMY_WARRIOR_ATTACK = 6;
+    private static final int DUMMY_WARRIOR_DEFENSE = 5;
+    private static final String DUMMY_MAGE_NAME = "Mage";
+    private static final int DUMMY_MAGE_HP = 50;
+    private static final int DUMMY_MAGE_ATTACK = 10;
+    private static final int DUMMY_MAGE_DEFENSE = 5;
+    private static final int INFO_NAME_POS = 0;
+    private static final int INFO_MAXHP_POS = 1;
+    private static final int INFO_CURRENTHP_POS = 2;
+    private static final int INFO_ATTACK_POS = 3;
+    private static final int INFO_DEFENSE_POS = 4;
+    private static final int INFO_MOVEMENTTYPE_POS = 7;
+    private static final int INFO_ATTACKTYPE_POS = 8;
+
+    private static Controller controllerInstance;
+    private View v;
+    private Model m;
+
+    private ControllerDummy() {
+    }
+
+    public static synchronized Controller getInstance() {
+        if (ControllerDummy.controllerInstance == null) {
+            ControllerDummy.controllerInstance = new ControllerDummy();
+        }
+        return ControllerDummy.controllerInstance;
+    }
+
+    @Override
+    public void loadModel() {
+        this.m = new ModelImpl();
+    }
+
+    @Override
+    public void startGameLoop() {
+        this.v.startView();
+    }
+
+    @Override
+    public void setTeamSize(final int teamSize) {
+        this.m.setTeamSize(teamSize);
+    }
+
+    @Override
+    public void chooseArenaMap(final String name) {
+        final List<TerrainType> arenaMap = new ArrayList<>();
+        final int height = DUMMY_MAP_HEIGHT;
+        final int width = DUMMY_MAP_WIDTH;
+        final int cells = height * width;
+        for (int i = 0; i < cells; i++) {
+            arenaMap.add(TerrainType.EARTH);
+        }
+        this.m.generateArenaMap(arenaMap, height, width);
+    }
+
+    @Override
+    public void loadMapNames() {
+        final List<String> mapNames = new ArrayList<>();
+        mapNames.add("DUMMY");
+        mapNames.add("DUMMY2");
+        this.v.showPrePickerScreen(mapNames);
+    }
+
+    @Override
+    public void setView(final View v) {
+        this.v = v;
+    }
+
+    @Override
+    public View getView() {
+        return this.v;
+    }
+
+    @Override
+    public void loadHeroImages() {
+        final List<Hero> heroPool = new ArrayList<>();
+        heroPool.add(createDummyWarrior());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        heroPool.add(createDummyMage());
+        this.m.setHeroPool(List.copyOf(heroPool));
+        final List<String> heroImages = new ArrayList<>();
+        for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
+            heroImages.add(resourceFromName(h.getInfo().get(0)));
+        }
+        this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
+    }
+
+    @Override
+    public void changePickerPosition(final int row, final int column, final int columnCount,
+            final HeroPickerController hpc) {
+        this.m.setPickerSelection(row * columnCount + column);
+        final List<String> infos = this.m.getPickerSelectionInfo();
+        this.v.showPickerSelectionInfo(infos.get(INFO_NAME_POS), infos.get(INFO_MAXHP_POS), infos.get(INFO_ATTACK_POS),
+                infos.get(INFO_DEFENSE_POS), infos.get(INFO_MOVEMENTTYPE_POS), infos.get(INFO_ATTACKTYPE_POS), hpc);
+    }
+
+    private String resourceFromName(final String name) {
+        return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
+    }
+
+    private Hero createDummyMage() {
+        return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
+                AttackType.BOW, new Pair<>(0, 0));
+    }
+
+    private Hero createDummyWarrior() {
+        return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
+                MovementType.FEET, AttackType.SWORD, new Pair<>(0, 0));
+    }
+
+    @Override
+    public void updatePool(final HeroPickerController hpc) {
+        this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                this.m.getPickerSelectionPosition(), hpc);
+    }
+
+    @Override
+    public void pickerSelectionAction(final HeroPickerController hpc, final int identifier) {
+        try {
+            final ActionPerformed result = this.m.selectPickerSelection();
+            switch (result) {
+            case ADD_TO_TEAM_ONE:
+                this.v.addTeamOne(resourceFromName(this.m.getPickerSelectionInfo().get(0)), identifier, hpc);
+                this.m.changePickerTurn();
+                this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case ADD_TO_TEAM_TWO:
+                this.v.addTeamTwo(resourceFromName(this.m.getPickerSelectionInfo().get(0)), identifier, hpc);
+                this.m.changePickerTurn();
+                this.v.updatePickerTurn(this.m.getPickerPlayerTurn().toString(), hpc);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case REMOVE_FROM_TEAM_ONE:
+                this.v.removeTeamOne(hpc, identifier);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            case REMOVE_FROM_TEAM_TWO:
+                this.v.removeTeamTwo(hpc, identifier);
+                this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
+                        this.m.getPickerSelectionPosition(), hpc);
+                break;
+            default:
+                break;
+            }
+        } catch (TeamAlreadyFullException e) {
+            System.out.println("Team already full.");
+            e.printStackTrace();
+        } catch (MismatchedPlayerTurnException e) {
+            System.out.println("Mismatched player turn.");
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void pickerSelectionInfo(final HeroPickerController hpc) {
+        final List<String> heroInfo = this.m.getPickerSelectionInfo();
+        this.v.showPickerSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS), heroInfo.get(INFO_MOVEMENTTYPE_POS),
+                heroInfo.get(INFO_ATTACKTYPE_POS), hpc);
+    }
+
+    /// BATTLE
+
+    @Override
+    public void loadBattleScene() {
+        this.v.showGameScreen();
+    }
+
+    @Override
+    public void loadBattleMap(final BattleController bc) {
+        final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString())));
+        this.m.startGame();
+        this.v.drawArenaTerrain(arenaMap, bc);
+        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+        for (final Entity e : this.m.getAliveEntities()) {
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+        }
+        this.v.drawAliveEntities(aliveEntities, bc);
+    }
+
+    @Override
+    public void battleSelectionInfo(final BattleController bc) {
+        final List<String> heroInfo = this.m.getGameSelectionInfo();
+        this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+    }
+
+    @Override
+    public void battleCursorInfo(final BattleController bc) {
+        final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
+        this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+    }
+
+    @Override
+    public void changeGameCursorPosition(final int row, final int column, final BattleController bc) {
+        this.m.setGameCursorPosition(new Pair<>(row, column));
+        this.battleCursorInfo(bc);
+    }
+
+    @Override
+    public void pickerSelectionAction(final BattleController bc, final int identifier) {
+        final ActionPerformed result = this.m.selectGameCursorSelection();
+        switch (result) {
+        case SELECT_ENTITY:
+            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
+            final List<String> heroInfo = this.m.getGameSelectionInfo();
+            this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                    heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                    heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+            this.v.showSelectionMovementCandidates(null);
+            this.v.showSelectionAttackCandidates(null);
+            break;
+        case DESELECT_ENTITY:
+            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
+            this.v.showGameSelectionInfo(null, null, null, null, null, null, null, bc);
+            this.v.showSelectionMovementCandidates(null);
+            this.v.showSelectionAttackCandidates(null);
+            break;
+        case MOVE_ENTITY:
+            this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
+            break;
+        case ATTACKED_ENTITY:
+            final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+            for (final Entity e : this.m.getAliveEntities()) {
+                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+            }
+            this.v.drawAliveEntities(aliveEntities, bc);
+            break;
+        default:
+            break;
+        }
+    }
+}

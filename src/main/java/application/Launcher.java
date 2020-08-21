@@ -1,7 +1,7 @@
 package application;
 
 import controller.Controller;
-import controller.ControllerImpl;
+import controller.ControllerDummy;
 import view.ViewImpl;
 
 /**
@@ -18,7 +18,7 @@ public final class Launcher {
      *            unused
      */
     public static void main(final String[] args) {
-        final Controller c = ControllerImpl.getInstance();
+        final Controller c = ControllerDummy.getInstance();
         c.setView(new ViewImpl());
         c.loadModel();
         c.startGameLoop();

@@ -2,7 +2,7 @@ package uicontrollers;
 
 import java.util.Map;
 
-import controller.ControllerImpl;
+import controller.ControllerDummy;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -83,7 +83,7 @@ public class BattleController {
         if (this.bc == null) {
             this.bc = bc;
         }
-        ControllerImpl.getInstance().loadBattleMap(this.bc);
+        ControllerDummy.getInstance().loadBattleMap(this.bc);
 
     }
 
@@ -163,14 +163,14 @@ public class BattleController {
     }
 
     private void cellClick() {
-        ControllerImpl.getInstance().battleSelectionInfo(this.bc);
+        ControllerDummy.getInstance().battleSelectionInfo(this.bc);
 
     }
 
     private void cellFocusChanged(final Button btnSource) {
         if (btnSource.isFocused()) {
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerImpl.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
                     GridPane.getColumnIndex(btnSource), this.bc);
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");
@@ -184,9 +184,9 @@ public class BattleController {
     private void cellHover(final Button btnSource) {
         if (btnSource.isHover()) {
             btnSource.requestFocus();
-            ControllerImpl.getInstance().battleCursorInfo(this.bc);
+            ControllerDummy.getInstance().battleCursorInfo(this.bc);
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerImpl.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
                     GridPane.getColumnIndex(btnSource), this.bc);
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");

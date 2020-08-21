@@ -90,4 +90,30 @@ public interface Entity {
      */
     int getDefense();
 
+    /**
+     * @return the attackStatus
+     */
+    AttackStatus getAttackStatus();
+
+    /**
+     * @param attackStatus
+     *            the attackStatus to set
+     */
+    void setAttackStatus(AttackStatus attackStatus);
+
+    /**
+     * @return the movementStatus
+     */
+    MovementStatus getMovementStatus();
+
+    /**
+     * @param movementStatus
+     *            the movementStatus to set
+     */
+    void setMovementStatus(MovementStatus movementStatus);
+
+    /**
+     * Energizes an entity.
+     */
+    void energize();
 }

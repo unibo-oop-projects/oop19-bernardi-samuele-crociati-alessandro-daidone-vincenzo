@@ -22,6 +22,8 @@ public abstract class EntityAbstract implements Entity {
     private EntityStatus entityStatus;
     private final MovementType movementType;
     private final AttackType attackType;
+    private AttackStatus attackStatus = AttackStatus.IDLE;
+    private MovementStatus movementStatus = MovementStatus.IDLE;
     private Pair<Integer, Integer> position;
 
     /**
@@ -112,6 +114,32 @@ public abstract class EntityAbstract implements Entity {
     @Override
     public final Pair<Integer, Integer> getPosition() {
         return this.position;
+    }
+
+    @Override
+    public final AttackStatus getAttackStatus() {
+        return attackStatus;
+    }
+
+    @Override
+    public final void setAttackStatus(final AttackStatus attackStatus) {
+        this.attackStatus = attackStatus;
+    }
+
+    @Override
+    public final MovementStatus getMovementStatus() {
+        return movementStatus;
+    }
+
+    @Override
+    public final void setMovementStatus(final MovementStatus movementStatus) {
+        this.movementStatus = movementStatus;
+    }
+
+    @Override
+    public final void energize() {
+        this.attackStatus = AttackStatus.IDLE;
+        this.movementStatus = MovementStatus.IDLE;
     }
 
 }

@@ -111,7 +111,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerSelectionPosition(Pair<Integer, Integer> pair) {
+    public void updatePickerSelectionPosition(final Pair<Integer, Integer> pair) {
         // TODO Auto-generated method stub
     }
 
@@ -124,8 +124,6 @@ public final class ViewImpl implements View {
     public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities, final BattleController bc) {
         bc.drawAlive(aliveEntities);
     }
-
-  
 
     @Override
     public void updateSelectionPosition(final Pair<Integer, Integer> position) {
@@ -181,8 +179,9 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> pair) {
+    public void updateEntityPosition(final BattleController bc, final int identifier,
+            final Pair<Integer, Integer> pair) {
         // TODO Auto-generated method stub
-        
+
     }
 }

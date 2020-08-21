@@ -124,7 +124,8 @@ public interface View {
 
     /**
      * Updates the position of the cursor in the hero pool.
-     * @param pair 
+     * 
+     * @param pair
      */
     void updatePickerSelectionPosition(Pair<Integer, Integer> pair);
 
@@ -147,8 +148,6 @@ public interface View {
      * @param bc
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
-
-   
 
     /**
      * Update the element selected in the arena.

@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.Map;
+
+import javafx.util.Pair;
 import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
@@ -91,7 +94,7 @@ public interface Controller {
     /**
      * 
      */
-    void loadBattleScene();
+    void loadBattleScene(Map<Pair<Integer, Integer>, String> arenaMap);
 
     /**
      * 

@@ -55,7 +55,7 @@ public final class ControllerImpl implements Controller {
         mapNames.add("DUMMY2");
         this.v.showPrePickerScreen(mapNames);
     }
-    
+
     @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
@@ -79,7 +79,7 @@ public final class ControllerImpl implements Controller {
         }
         this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
     }
-    
+
     @Override
     public void setTeamSize(final int teamSize) {
         this.m.setTeamSize(teamSize);

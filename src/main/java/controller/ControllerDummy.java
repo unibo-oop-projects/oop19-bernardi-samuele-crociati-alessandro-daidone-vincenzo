@@ -205,7 +205,7 @@ public final class ControllerDummy implements Controller {
     /// BATTLE
 
     @Override
-    public void loadBattleScene() {
+    public void loadBattleScene(final Map<Pair<Integer, Integer>, String> arenaMap) {
         this.v.showGameScreen();
     }
 

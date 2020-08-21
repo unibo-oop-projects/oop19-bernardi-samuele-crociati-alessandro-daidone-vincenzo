@@ -84,10 +84,8 @@ public class BattleController {
         if (this.bc == null) {
             this.bc = bc;
         }
-        this.battlegrid.setVgap(0);
-        this.battlegrid.setHgap(0);
+       
         System.out.println(p.toString());
-        ControllerDummy.getInstance().loadBattleMap(this.bc);
         for (int i = 0; i <= p.getKey(); i++) {
             for (int j = 0; j <= p.getValue(); j++) {
                 final Button btn = new Button();
@@ -98,6 +96,7 @@ public class BattleController {
                 this.battlegrid.add(btn, i, j);
             }
         }
+        ControllerDummy.getInstance().loadBattleMap(this.bc);
     }
 
     /**
@@ -115,9 +114,7 @@ public class BattleController {
             iv.setSmooth(true);
             iv.setCache(true);
             for (final Node b : this.battlegrid.getChildren()) {
-                System.out.println(b.getId());
-                System.out.println(Integer.toString(e.getKey().getValue() + e.getKey().getKey()));
-                if (b.getId().equals(Integer.toString(e.getKey().getValue() + e.getKey().getKey()))) {
+                if (b.getId().equals(Integer.toString(e.getKey().getKey() + e.getKey().getValue()))) {
                     final Button btn = (Button) b;
                     final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
                             BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,

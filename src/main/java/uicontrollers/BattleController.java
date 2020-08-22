@@ -89,6 +89,7 @@ public class BattleController {
         for (int i = 0; i <= p.getKey(); i++) {
             for (int j = 0; j <= p.getValue(); j++) {
                 final Button btn = new Button();
+                btn.setPrefSize(60,60);
                 btn.setOnAction(a -> {
                     System.out.println(btn.getId());
                 });
@@ -104,26 +105,14 @@ public class BattleController {
      * @param arenaMap
      */
     public void drawTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
-
         for (final Map.Entry<Pair<Integer, Integer>, String> e : arenaMap.entrySet()) {
             final Image terrainImg = new Image(getClass().getResource(e.getValue().toString()).toExternalForm());
-            final ImageView iv = new ImageView();
-            iv.setImage(terrainImg);
-            iv.setFitWidth(DEFAULT_DIMENSION);
-            iv.setPreserveRatio(true);
-            iv.setSmooth(true);
-            iv.setCache(true);
-            for (final Node b : this.battlegrid.getChildren()) {
-                if (b.getId().equals(Integer.toString(e.getKey().getKey() + e.getKey().getValue()))) {
-                    final Button btn = (Button) b;
-                    final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
-                            BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                            new BackgroundSize(btn.getWidth(), btn.getHeight(), false, false, false, true));
-                    final Background backGround = new Background(bImage);
-                    btn.setGraphic(iv);
-                    btn.setBackground(backGround);
-                }
-            }
+            final Button btn = getButton(battlegrid, e.getKey().getKey(), e.getKey().getValue());
+            final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                    new BackgroundSize(btn.getWidth(), btn.getHeight(), true, true, true, false));
+            final Background backGround = new Background(bImage);
+            btn.setBackground(backGround);
         }
     }
 
@@ -132,31 +121,29 @@ public class BattleController {
      * @param aliveEntities
      */
     public void drawAlive(final Map<Pair<Integer, Integer>, String> aliveEntities) {
-        /*
-         * for (final Map.Entry<Pair<Integer, Integer>, String> a :
-         * aliveEntities.entrySet()) { final Node node = getButton(battlegrid,
-         * a.getKey().getValue(), a.getKey().getKey()); final Image heroImage = new
-         * Image(a.getValue()); final ImageView iv = new ImageView();
-         * iv.setImage(heroImage); iv.setFitWidth(DEFAULT_DIMENSION);
-         * iv.setPreserveRatio(true); iv.setSmooth(true); iv.setCache(true);
-         * this.battlegrid.getChildren().remove(node); final Button btn = (Button) node;
-         * btn.setOnAction(x -> { //this.cellClick(); });
-         * btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
-         * //this.cellHover(btn); }); btn.focusedProperty().addListener((obs, oldVal,
-         * newVal) -> { //this.cellFocusChanged(btn); }); btn.setGraphic(iv);
-         * //this.battlegrid.add(btn, a.getKey().getValue(), a.getKey().getKey());
-         * 
-         * }
-         */
+        for (final Map.Entry<Pair<Integer, Integer>, String> a : aliveEntities.entrySet()) {
+            final Button btn = getButton(battlegrid, a.getKey().getKey(), a.getKey().getValue());
+            final Image heroImage = new Image(a.getValue());
+            final ImageView iv = new ImageView();
+            iv.setImage(heroImage);
+            iv.setFitWidth(DEFAULT_DIMENSION);
+            iv.setPreserveRatio(true);
+            iv.setSmooth(true);
+            iv.setCache(true);
+            btn.setGraphic(iv);
+        }
 
     }
 
-    /*
-     * private Button getButton(final GridPane battlegrid, final int col, final int
-     * row) { // NOPMD for (final Node node : battlegrid.getChildren()) { if
-     * (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
-     * return (Button) node; } } return null; }
-     */
+    private Button getButton(final GridPane battlegrid, final int col, final int row) { // NOPMD
+        for (final Node node : battlegrid.getChildren()) {
+            if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
+                return (Button) node;
+            }
+        }
+        return null;
+    }
+
     /*
      * private void cellClick() { // NOPMD //
      * ControllerDummy.getInstance().battleSelectionInfo(this.bc);
@@ -207,5 +194,4 @@ public class BattleController {
         this.srcMov.setText(movementType);
         this.srcAtkType.setText(attackType);
     }
-
 }

@@ -77,7 +77,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void showEndgameScreen() {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void updatePickerSelectionPosition(final Pair<Integer, Integer> pair) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -127,32 +127,32 @@ public final class ViewImpl implements View {
 
     @Override
     public void updateSelectionPosition(final Pair<Integer, Integer> position) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void updateCursorSelectedPosition(final Pair<Integer, Integer> position) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void showSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
     public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -174,14 +174,12 @@ public final class ViewImpl implements View {
     public void showGameCursorInfo(final String string, final String string2, final String string3,
             final String string4, final String string5, final String string6, final String string7,
             final BattleController bc) {
-        // TODO Auto-generated method stub
 
     }
 
     @Override
     public void updateEntityPosition(final BattleController bc, final int identifier,
             final Pair<Integer, Integer> pair) {
-        // TODO Auto-generated method stub
 
     }
 }

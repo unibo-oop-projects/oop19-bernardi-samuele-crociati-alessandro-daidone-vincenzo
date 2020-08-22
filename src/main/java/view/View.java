@@ -42,7 +42,7 @@ public interface View {
     /**
      * Show the game screen.
      */
-    void showGameScreen();
+    void showGameScreen(Pair<Integer, Integer> p);
 
     /**
      * Show the editor screen.

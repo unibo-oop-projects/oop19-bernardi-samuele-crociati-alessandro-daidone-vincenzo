@@ -14,9 +14,12 @@ import java.util.stream.Stream;
 import com.google.common.collect.ImmutableList;
 
 import javafx.util.Pair;
+import model.entities.AttackStatus;
 import model.entities.AttackType;
 import model.entities.Entity;
 import model.entities.Hero;
+import model.entities.MovementStatus;
+import model.entities.Teams;
 import model.utilities.ActionPerformed;
 import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
@@ -177,6 +180,7 @@ public final class ModelImpl implements Model {
     public void changeGameTurn() {
         this.gamePlayerTurn = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
                 : PlayerTurn.PLAYER_ONE;
+        Teams.energizeAllTeam(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2);
     }
 
     @Override
@@ -283,6 +287,10 @@ public final class ModelImpl implements Model {
                             .loseHP(this.getAliveEntities().stream()
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
                                     .get().getAttack());
+                    selectedEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
+                    if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
+                        this.changeGameTurn();
+                    }
                     return ActionPerformed.ATTACKED_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
@@ -303,6 +311,10 @@ public final class ModelImpl implements Model {
                     this.getAliveEntities().stream()
                             .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                             .move(this.gameCursorPosition);
+                    selectedEntity.get().setMovementStatus(MovementStatus.EXHAUSTED);
+                    if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
+                        this.changeGameTurn();
+                    }
                     return ActionPerformed.MOVE_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
@@ -387,4 +399,5 @@ public final class ModelImpl implements Model {
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
         return pos != null ? true : true;
     }
+
 }

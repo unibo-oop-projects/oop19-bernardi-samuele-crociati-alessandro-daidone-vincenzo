@@ -78,13 +78,25 @@ public class BattleController {
     /**
      * 
      * @param bc
+     * @param p
      */
-    public void initData(final BattleController bc) {
+    public void initData(final BattleController bc, Pair<Integer, Integer> p) {
         if (this.bc == null) {
             this.bc = bc;
         }
+       
+        System.out.println(p.toString());
+        for (int i = 0; i <= p.getKey(); i++) {
+            for (int j = 0; j <= p.getValue(); j++) {
+                final Button btn = new Button();
+                btn.setOnAction(a -> {
+                    System.out.println(btn.getId());
+                });
+                btn.setId(Integer.toString(i) + Integer.toString(j));
+                this.battlegrid.add(btn, i, j);
+            }
+        }
         ControllerDummy.getInstance().loadBattleMap(this.bc);
-
     }
 
     /**
@@ -92,6 +104,7 @@ public class BattleController {
      * @param arenaMap
      */
     public void drawTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
+
         for (final Map.Entry<Pair<Integer, Integer>, String> e : arenaMap.entrySet()) {
             final Image terrainImg = new Image(getClass().getResource(e.getValue().toString()).toExternalForm());
             final ImageView iv = new ImageView();
@@ -100,24 +113,17 @@ public class BattleController {
             iv.setPreserveRatio(true);
             iv.setSmooth(true);
             iv.setCache(true);
-            final Button btn = new Button();
-            btn.setOnAction(x -> {
-                this.cellClick();
-            });
-            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
-                this.cellHover(btn);
-            });
-            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
-                this.cellFocusChanged(btn);
-            });
-
-            final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
-                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                    new BackgroundSize(btn.getWidth(), btn.getHeight(), false, false, false, true));
-            final Background backGround = new Background(bImage);
-            btn.setBackground(backGround);
-            btn.setGraphic(iv);
-            this.battlegrid.add(btn, e.getKey().getValue(), e.getKey().getKey());
+            for (final Node b : this.battlegrid.getChildren()) {
+                if (b.getId().equals(Integer.toString(e.getKey().getKey() + e.getKey().getValue()))) {
+                    final Button btn = (Button) b;
+                    final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
+                            BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+                            new BackgroundSize(btn.getWidth(), btn.getHeight(), false, false, false, true));
+                    final Background backGround = new Background(bImage);
+                    btn.setGraphic(iv);
+                    btn.setBackground(backGround);
+                }
+            }
         }
     }
 
@@ -126,44 +132,36 @@ public class BattleController {
      * @param aliveEntities
      */
     public void drawAlive(final Map<Pair<Integer, Integer>, String> aliveEntities) {
-        for (final Map.Entry<Pair<Integer, Integer>, String> a : aliveEntities.entrySet()) {
-            final Node node = getButton(battlegrid, a.getKey().getValue(), a.getKey().getKey());
-            final Image heroImage = new Image(a.getValue());
-            final ImageView iv = new ImageView();
-            iv.setImage(heroImage);
-            iv.setFitWidth(DEFAULT_DIMENSION);
-            iv.setPreserveRatio(true);
-            iv.setSmooth(true);
-            iv.setCache(true);
-            this.battlegrid.getChildren().remove(node);
-            final Button btn = (Button) node;
-            btn.setOnAction(x -> {
-                this.cellClick();
-            });
-            btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
-                this.cellHover(btn);
-            });
-            btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
-                this.cellFocusChanged(btn);
-            });
-            btn.setGraphic(iv);
-            this.battlegrid.add(btn, a.getKey().getValue(), a.getKey().getKey());
-
-        }
+        /*
+         * for (final Map.Entry<Pair<Integer, Integer>, String> a :
+         * aliveEntities.entrySet()) { final Node node = getButton(battlegrid,
+         * a.getKey().getValue(), a.getKey().getKey()); final Image heroImage = new
+         * Image(a.getValue()); final ImageView iv = new ImageView();
+         * iv.setImage(heroImage); iv.setFitWidth(DEFAULT_DIMENSION);
+         * iv.setPreserveRatio(true); iv.setSmooth(true); iv.setCache(true);
+         * this.battlegrid.getChildren().remove(node); final Button btn = (Button) node;
+         * btn.setOnAction(x -> { //this.cellClick(); });
+         * btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+         * //this.cellHover(btn); }); btn.focusedProperty().addListener((obs, oldVal,
+         * newVal) -> { //this.cellFocusChanged(btn); }); btn.setGraphic(iv);
+         * //this.battlegrid.add(btn, a.getKey().getValue(), a.getKey().getKey());
+         * 
+         * }
+         */
 
     }
 
-    private Node getButton(final GridPane battlegrid, final int col, final int row) {
+    private Button getButton(final GridPane battlegrid, final int col, final int row) {
         for (final Node node : battlegrid.getChildren()) {
             if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
-                return node;
+                return (Button) node;
             }
         }
         return null;
     }
 
     private void cellClick() {
-        ControllerDummy.getInstance().battleSelectionInfo(this.bc);
+        // ControllerDummy.getInstance().battleSelectionInfo(this.bc);
 
     }
 

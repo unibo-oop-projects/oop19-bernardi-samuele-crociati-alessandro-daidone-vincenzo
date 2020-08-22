@@ -93,8 +93,9 @@ public interface Controller {
 
     /**
      * 
+     * @param arenaMap
      */
-    void loadBattleScene(Map<Pair<Integer, Integer>, String> arenaMap);
+    void loadBattleScene();
 
     /**
      * 

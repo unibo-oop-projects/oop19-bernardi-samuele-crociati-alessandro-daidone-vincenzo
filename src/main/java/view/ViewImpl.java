@@ -52,11 +52,11 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showGameScreen() {
+    public void showGameScreen(Pair<Integer, Integer> p) {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/battlewindow.fxml"));
             final Parent root = loader.load();
-            final Scene battleScene = new BattleScene(root, loader.getController());
+            final Scene battleScene = new BattleScene(root, loader.getController(),p);
             MainWindow.getStage().setScene(battleScene);
         } catch (IOException e) {
             e.printStackTrace();

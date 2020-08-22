@@ -151,45 +151,41 @@ public class BattleController {
 
     }
 
-    private Button getButton(final GridPane battlegrid, final int col, final int row) { // NOPMD
-        for (final Node node : battlegrid.getChildren()) {
-            if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
-                return (Button) node;
-            }
-        }
-        return null;
-    }
+    /*
+     * private Button getButton(final GridPane battlegrid, final int col, final int
+     * row) { // NOPMD for (final Node node : battlegrid.getChildren()) { if
+     * (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
+     * return (Button) node; } } return null; }
+     */
+    /*
+     * private void cellClick() { // NOPMD //
+     * ControllerDummy.getInstance().battleSelectionInfo(this.bc);
+     * 
+     * }
+     */
 
-    private void cellClick() { // NOPMD
-        // ControllerDummy.getInstance().battleSelectionInfo(this.bc);
-
-    }
-
-    private void cellFocusChanged(final Button btnSource) { // NOPMD
-        if (btnSource.isFocused()) {
-            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
-                    GridPane.getColumnIndex(btnSource), this.bc);
-        } else {
-            btnSource.setStyle("-fx-border-color: transparent;");
-        }
-    }
+    /*
+     * private void cellFocusChanged(final Button btnSource) { // NOPMD if
+     * (btnSource.isFocused()) { btnSource.setStyle("-fx-border-color: #ff0000;
+     * -fx-border-width: 1px;");
+     * ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(
+     * btnSource), GridPane.getColumnIndex(btnSource), this.bc); } else {
+     * btnSource.setStyle("-fx-border-color: transparent;"); } }
+     */
 
     /**
      * 
      * @param btnSource
      */
-    private void cellHover(final Button btnSource) { // NOPMD
-        if (btnSource.isHover()) {
-            btnSource.requestFocus();
-            ControllerDummy.getInstance().battleCursorInfo(this.bc);
-            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
-                    GridPane.getColumnIndex(btnSource), this.bc);
-        } else {
-            btnSource.setStyle("-fx-border-color: transparent;");
-        }
-    }
+    /*
+     * private void cellHover(final Button btnSource) { // NOPMD if
+     * (btnSource.isHover()) { btnSource.requestFocus();
+     * ControllerDummy.getInstance().battleCursorInfo(this.bc);
+     * btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
+     * ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(
+     * btnSource), GridPane.getColumnIndex(btnSource), this.bc); } else {
+     * btnSource.setStyle("-fx-border-color: transparent;"); } }
+     */
 
     /**
      * 

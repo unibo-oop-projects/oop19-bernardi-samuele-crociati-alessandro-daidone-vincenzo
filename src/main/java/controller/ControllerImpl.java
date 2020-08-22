@@ -11,8 +11,8 @@ import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.AttackType;
-import model.entities.Entity;
 import model.entities.Entities;
+import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.utilities.ActionPerformed;
@@ -45,7 +45,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
-        /*Leggere Tutti i Nomi delle Mappe da resources/maps/definitions*/
+        /* Leggere Tutti i Nomi delle Mappe da resources/maps/definitions */
         mapNames.add("DUMMY");
         mapNames.add("DUMMY2");
         this.v.showPrePickerScreen(mapNames);
@@ -113,8 +113,9 @@ public final class ControllerImpl implements Controller {
             final HeroPickerController hpc) {
         this.m.setPickerSelection(row * columnCount + column);
         final List<String> infos = this.m.getPickerSelectionInfo();
-        this.v.showPickerSelectionInfo(infos.get(Entities.INFO_NAME_POS), infos.get(Entities.INFO_MAXHP_POS), infos.get(Entities.INFO_ATTACK_POS),
-                infos.get(Entities.INFO_DEFENSE_POS), infos.get(Entities.INFO_MOVEMENTTYPE_POS), infos.get(Entities.INFO_ATTACKTYPE_POS), hpc);
+        this.v.showPickerSelectionInfo(infos.get(Entities.INFO_NAME_POS), infos.get(Entities.INFO_MAXHP_POS),
+                infos.get(Entities.INFO_ATTACK_POS), infos.get(Entities.INFO_DEFENSE_POS),
+                infos.get(Entities.INFO_MOVEMENTTYPE_POS), infos.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
     private String resourceFromName(final String name) {
@@ -182,13 +183,13 @@ public final class ControllerImpl implements Controller {
     public void pickerSelectionInfo(final HeroPickerController hpc) {
         final List<String> heroInfo = this.m.getPickerSelectionInfo();
         this.v.showPickerSelectionInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
-                heroInfo.get(Entities.INFO_ATTACK_POS), heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
-                heroInfo.get(Entities.INFO_ATTACKTYPE_POS), hpc);
+                heroInfo.get(Entities.INFO_ATTACK_POS), heroInfo.get(Entities.INFO_DEFENSE_POS),
+                heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
     @Override
     public void loadBattleScene() {
-        //this.v.showGameScreen();
+        // this.v.showGameScreen();
     }
 
     @Override
@@ -208,16 +209,18 @@ public final class ControllerImpl implements Controller {
     public void battleSelectionInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameSelectionInfo();
         this.v.showGameSelectionInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
-                heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS), heroInfo.get(Entities.INFO_DEFENSE_POS),
-                heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS),
+                heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                heroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
     }
 
     @Override
     public void battleCursorInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
         this.v.showGameCursorInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
-                heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS), heroInfo.get(Entities.INFO_DEFENSE_POS),
-                heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS),
+                heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                heroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
     }
 
     @Override
@@ -233,18 +236,22 @@ public final class ControllerImpl implements Controller {
         case SELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
             final List<String> heroInfoSelect = this.m.getGameSelectionInfo();
-            this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS), heroInfoSelect.get(Entities.INFO_MAXHP_POS),
-                    heroInfoSelect.get(Entities.INFO_CURRENTHP_POS), heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
-                    heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+            this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS),
+                    heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
+                    heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
             break;
         case DESELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
             final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
-            this.v.showGameSelectionInfo(heroInfoDeselect.get(Entities.INFO_NAME_POS), heroInfoDeselect.get(Entities.INFO_MAXHP_POS),
-                    heroInfoDeselect.get(Entities.INFO_CURRENTHP_POS), heroInfoDeselect.get(Entities.INFO_ATTACK_POS), heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
-                    heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+            this.v.showGameSelectionInfo(heroInfoDeselect.get(Entities.INFO_NAME_POS),
+                    heroInfoDeselect.get(Entities.INFO_MAXHP_POS), heroInfoDeselect.get(Entities.INFO_CURRENTHP_POS),
+                    heroInfoDeselect.get(Entities.INFO_ATTACK_POS), heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
+                    heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
+                    heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
             break;

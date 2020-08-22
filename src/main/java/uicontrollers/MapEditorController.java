@@ -206,8 +206,8 @@ public class MapEditorController {
                     int fileRows = 0;
                     int fileColumns = 0;
                     // DA RIVEDERE
-                    fileline = read.lines().collect(Collectors.joining("|"));
-                    List<String> lines = Stream.of(fileline.split("|")).collect(Collectors.toList());
+                    fileline = read.lines().collect(Collectors.joining("\n"));
+                    final List<String> lines = Stream.of(fileline.split("\n")).collect(Collectors.toList());
                     for (final String s : lines) {
                         line.addAll(Arrays.asList(s.split(" ")));
                         fileColumns = s.split(" ").length;

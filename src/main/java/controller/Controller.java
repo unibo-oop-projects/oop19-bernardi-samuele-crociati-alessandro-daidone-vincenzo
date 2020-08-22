@@ -124,6 +124,6 @@ public interface Controller {
      * @param bc
      * @param identifier
      */
-    void pickerSelectionAction(BattleController bc, int identifier);
+    void gameSelectionAction(BattleController bc, int identifier);
 
 }

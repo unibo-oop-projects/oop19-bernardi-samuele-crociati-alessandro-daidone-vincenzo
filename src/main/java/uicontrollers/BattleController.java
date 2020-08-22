@@ -80,11 +80,11 @@ public class BattleController {
      * @param bc
      * @param p
      */
-    public void initData(final BattleController bc, Pair<Integer, Integer> p) {
+    public void initData(final BattleController bc, final Pair<Integer, Integer> p) {
         if (this.bc == null) {
             this.bc = bc;
         }
-       
+
         System.out.println(p.toString());
         for (int i = 0; i <= p.getKey(); i++) {
             for (int j = 0; j <= p.getValue(); j++) {
@@ -151,7 +151,7 @@ public class BattleController {
 
     }
 
-    private Button getButton(final GridPane battlegrid, final int col, final int row) {
+    private Button getButton(final GridPane battlegrid, final int col, final int row) { // NOPMD
         for (final Node node : battlegrid.getChildren()) {
             if (GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row) {
                 return (Button) node;
@@ -160,12 +160,12 @@ public class BattleController {
         return null;
     }
 
-    private void cellClick() {
+    private void cellClick() { // NOPMD
         // ControllerDummy.getInstance().battleSelectionInfo(this.bc);
 
     }
 
-    private void cellFocusChanged(final Button btnSource) {
+    private void cellFocusChanged(final Button btnSource) { // NOPMD
         if (btnSource.isFocused()) {
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
             ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
@@ -179,7 +179,7 @@ public class BattleController {
      * 
      * @param btnSource
      */
-    private void cellHover(final Button btnSource) {
+    private void cellHover(final Button btnSource) { // NOPMD
         if (btnSource.isHover()) {
             btnSource.requestFocus();
             ControllerDummy.getInstance().battleCursorInfo(this.bc);

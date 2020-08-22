@@ -51,6 +51,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
+        /*Leggere Tutti i Nomi delle Mappe da resources/maps/definitions*/
         mapNames.add("DUMMY");
         mapNames.add("DUMMY2");
         this.v.showPrePickerScreen(mapNames);

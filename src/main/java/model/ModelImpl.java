@@ -343,8 +343,9 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getGameCursorSelectionInfo() {
-        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst()
-                .get().getInfo();
+        final Optional<Entity> entity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
+        return entity.isPresent() ? entity.get().getInfo() : null;
     }
 
     @Override

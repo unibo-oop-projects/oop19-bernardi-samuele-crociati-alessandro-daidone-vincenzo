@@ -7,6 +7,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -111,25 +114,28 @@ public class MapEditorController {
         int fileNo = 0;
         boolean delete = false;
         // Se viene cliccato il tasto Salva
-        if (e.getTarget() == btnSave) {
-            try {
-                int portalNo = 0;
-                // Creo il file dove scrivere la mappa da salvare
-                File myObj = new File("resources/maps/map.txt");
-                // Controllo che il file non esista già
-                if (myObj.exists() && !myObj.isDirectory()) {
-                    // Se esiste incremento la variabile "FileNo" e rinizializzo myObj con il nuovo
-                    // nome file
-                    while (myObj.exists()) {
-                        fileNo++;
-                        myObj = new File("resources/maps/map(" + fileNo + ").txt");
-                    }
-                    // Se il file non esiste allora semplicemente creo il nuovo file
-                } else if (!myObj.createNewFile()) {
-                    System.out.println("Il file esisteva già");
+        // Creo il file dove scrivere la mappa da salvare
+        File myObj = new File("resources/maps/map.txt");
+        try {
+            // Controllo che il file non esista già
+            if (myObj.exists() && !myObj.isDirectory()) {
+                // Se esiste incremento la variabile "FileNo" e rinizializzo myObj con il nuovo
+                // nome file
+                while (myObj.exists()) {
+                    fileNo++;
+                    myObj = new File("resources/maps/map(" + fileNo + ").txt");
                 }
-                // Creo il writer assegnando il nome file di myObj
-                final FileWriter myWriter = new FileWriter(myObj);
+                // Se il file non esiste allora semplicemente creo il nuovo file
+            } else if (!myObj.createNewFile()) {
+                System.out.println("Il file esisteva già");
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        if (e.getTarget() == btnSave) {
+            // Creo il writer assegnando il nome file di myObj
+            try (FileWriter myWriter = new FileWriter(myObj)) {
+                int portalNo = 0;
                 // Debug Message
                 System.out.println("Saving...");
                 final int columnsNo = grid.getColumnCount();
@@ -167,11 +173,10 @@ public class MapEditorController {
                     alert.setContentText("Un portale sembra non essere stato assegnato!");
                     alert.showAndWait();
                 }
-                myWriter.close();
                 // Controllo che il file non sia da eliminare perchè incompleto
                 // In caso affermativo elimino la mappa creata
                 if (delete) {
-                    if(!myObj.delete()) {
+                    if (!myObj.delete()) {
                         final Alert alert = new Alert(AlertType.ERROR);
                         alert.setTitle("Error Dialog");
                         alert.setHeaderText("ATTENZIONE!!!");
@@ -194,19 +199,20 @@ public class MapEditorController {
             fileChooser.setCurrentDirectory(new File("./resources/maps"));
             final int returnVal = fileChooser.showOpenDialog(null);
             if (returnVal == JFileChooser.APPROVE_OPTION) {
-                try {
-                    final File file = fileChooser.getSelectedFile();
-                    final BufferedReader read = new BufferedReader(new FileReader(file));
-                    final ArrayList<String> line = new ArrayList<>();
+                final File file = fileChooser.getSelectedFile();
+                try (BufferedReader read = new BufferedReader(new FileReader(file))) {
+                    final List<String> line = new ArrayList<>();
                     String fileline;
                     int fileRows = 0;
                     int fileColumns = 0;
-                    while ((fileline = read.readLine()) != null) {
-                        line.addAll(Arrays.asList(fileline.split(" ")));
-                        fileColumns = fileline.split(" ").length;
+                    // DA RIVEDERE
+                    fileline = read.lines().collect(Collectors.joining("|"));
+                    List<String> lines = Stream.of(fileline.split("|")).collect(Collectors.toList());
+                    for (final String s : lines) {
+                        line.addAll(Arrays.asList(s.split(" ")));
+                        fileColumns = s.split(" ").length;
                         fileRows++;
                     }
-                    read.close();
                     onLoad(fileColumns, fileRows);
                     creatingImportGrid(line);
                 } catch (IOException e1) {
@@ -214,7 +220,6 @@ public class MapEditorController {
                     System.out.println("Errore nella lettura del file");
                 }
             }
-
         }
         if (e.getTarget() == btnQuit) {
             System.out.println("Quitting...");
@@ -299,7 +304,7 @@ public class MapEditorController {
             imageTile(WATER_PATH, tmp);
             tmp.setId("W");
         }
-        //Ostacolo che si riferisce al muro orizzontale
+        // Ostacolo che si riferisce al muro orizzontale
         if (rbObstacles.isSelected()) {
             imageTile(OBST_PATH, tmp);
             tmp.setId("W");
@@ -320,13 +325,13 @@ public class MapEditorController {
             imageTile(PORTAL_PATH, tmp);
             tmp.setId("P");
         }
-        //DA SISTEMARE
-        //OSTACOLO CHE SI RIFERISCE AL MURO VERTICALE???
+        // DA SISTEMARE
+        // OSTACOLO CHE SI RIFERISCE AL MURO VERTICALE???
         if (rbObsacle2.isSelected()) {
             imageTile(OBST2_PATH, tmp);
             tmp.setId("T");
         }
-        //AGGIUNGERE VOCE PER ANGOLO MURO
+        // AGGIUNGERE VOCE PER ANGOLO MURO
     }
 
     private void imageTile(final String imagepath, final Button modifiedbutton) {
@@ -346,10 +351,9 @@ public class MapEditorController {
                 break;
             }
         }
-
     }
 
-    private void creatingImportGrid(final ArrayList<String> file) { // NOPMD
+    private void creatingImportGrid(final List<String> file) {
         int index = 0;
         String idnode;
         for (final Node b : grid.getChildren()) {

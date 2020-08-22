@@ -223,7 +223,7 @@ public interface Model {
     /**
      * Gives the selection command to the cursor at its current position.
      * 
-     * @return TODO
+     * @return the action performed
      */
     ActionPerformed selectGameCursorSelection();
 

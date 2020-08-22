@@ -230,7 +230,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void pickerSelectionAction(final BattleController bc, final int identifier) {
+    public void gameSelectionAction(final BattleController bc, final int identifier) {
         final ActionPerformed result = this.m.selectGameCursorSelection();
         switch (result) {
         case SELECT_ENTITY:

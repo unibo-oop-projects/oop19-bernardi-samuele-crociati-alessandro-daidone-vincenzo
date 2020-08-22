@@ -235,9 +235,13 @@ public final class ControllerDummy implements Controller {
     @Override
     public void battleCursorInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
-        this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
-                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+        if (heroInfo.isEmpty()) {
+            this.v.showGameCursorInfo("", "", "", "", "", "", "", bc);
+        } else {
+            this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                    heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                    heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+        }
     }
 
     @Override

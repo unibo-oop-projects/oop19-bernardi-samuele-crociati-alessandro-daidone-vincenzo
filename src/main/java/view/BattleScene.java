@@ -14,7 +14,7 @@ public class BattleScene extends Scene {
 
     public BattleScene(final Parent root, final BattleController bc, final Pair<Integer, Integer> p) {
         super(root);
-        bc.initData(bc,p);
+        bc.initData(bc, p);
     }
 
 }

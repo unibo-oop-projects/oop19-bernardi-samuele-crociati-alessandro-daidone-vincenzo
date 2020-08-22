@@ -41,6 +41,8 @@ public interface View {
 
     /**
      * Show the game screen.
+     * 
+     * @param p
      */
     void showGameScreen(Pair<Integer, Integer> p);
 

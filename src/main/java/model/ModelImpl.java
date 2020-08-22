@@ -307,7 +307,7 @@ public final class ModelImpl implements Model {
             }
         } else {
             if (this.gameSelectionPosition.isPresent()) {
-                if (this.canBeMovedTo(this.gameSelectionPosition.get())) {
+                if (this.canBeMovedTo(this.gameCursorPosition)) {
                     this.getAliveEntities().stream()
                             .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                             .move(this.gameCursorPosition);
@@ -327,8 +327,9 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getGameSelectionInfo() {
-        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition.get()))
-                .findFirst().get().getInfo();
+        final Optional<Entity> entity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameSelectionPosition.orElse(null))).findFirst();
+        return entity.isPresent() ? entity.get().getInfo() : null;
     }
 
     @Override
@@ -394,11 +395,11 @@ public final class ModelImpl implements Model {
     }
 
     private boolean canBeFought(final Pair<Integer, Integer> pos) {
-        return pos != null ? true : true;
+        return pos != null ? false : false;
     }
 
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
-        return pos != null ? true : true;
+        return pos != null ? false : false;
     }
 
 }

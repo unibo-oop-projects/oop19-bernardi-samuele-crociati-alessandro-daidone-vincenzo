@@ -19,12 +19,12 @@ import model.entities.AttackType;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.MovementStatus;
+import model.entities.Teams;
 import model.utilities.ActionPerformed;
 import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
-import utilities.EntityStatus;
 
 public final class ModelImpl implements Model {
     private static final int DEFAULT_MAP_HEIGTH = 8;
@@ -180,7 +180,7 @@ public final class ModelImpl implements Model {
     public void changeGameTurn() {
         this.gamePlayerTurn = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
                 : PlayerTurn.PLAYER_ONE;
-        this.energizeAllTeam(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2);
+        Teams.energizeAllTeam(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2);
     }
 
     @Override
@@ -288,7 +288,7 @@ public final class ModelImpl implements Model {
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
                                     .get().getAttack());
                     selectedEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
-                    if (this.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
+                    if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
                     return ActionPerformed.ATTACKED_ENTITY;
@@ -312,7 +312,7 @@ public final class ModelImpl implements Model {
                             .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                             .move(this.gameCursorPosition);
                     selectedEntity.get().setMovementStatus(MovementStatus.EXHAUSTED);
-                    if (this.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
+                    if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
                     return ActionPerformed.MOVE_ENTITY;
@@ -400,19 +400,4 @@ public final class ModelImpl implements Model {
         return pos != null ? true : true;
     }
 
-    private List<Hero> getAliveMembersInTeam(final List<Hero> team) {
-        return team.stream().filter(h -> h.getStatus().equals(EntityStatus.ALIVE)).collect(Collectors.toList());
-    }
-
-    private boolean isTeamExhausted(final List<Hero> team) {
-        final List<Hero> aliveMembers = this.getAliveMembersInTeam(team);
-        return aliveMembers.stream()
-                .filter(h -> h.getAttackStatus().equals(AttackStatus.EXHAUSTED)
-                        && h.getMovementStatus().equals(MovementStatus.EXHAUSTED))
-                .count() == getAliveMembersInTeam(team).size();
-    }
-
-    private void energizeAllTeam(final List<Hero> team) {
-        getAliveMembersInTeam(team).stream().forEach(Entity::energize);
-    }
 }

@@ -10,6 +10,36 @@ import java.util.stream.Stream;
  *
  */
 public final class Entities {
+
+    /**
+     * 
+     */
+    public static final int INFO_NAME_POS = 0;
+    /**
+     * 
+     */
+    public static final int INFO_MAXHP_POS = 1;
+    /**
+     * 
+     */
+    public static final int INFO_CURRENTHP_POS = 2;
+    /**
+     * 
+     */
+    public static final int INFO_ATTACK_POS = 3;
+    /**
+     * 
+     */
+    public static final int INFO_DEFENSE_POS = 4;
+    /**
+     * 
+     */
+    public static final int INFO_MOVEMENTTYPE_POS = 7;
+    /**
+     * 
+     */
+    public static final int INFO_ATTACKTYPE_POS = 8;
+
     private Entities() {
     }
 

@@ -103,7 +103,7 @@
                   <Label text="Current Health" GridPane.rowIndex="2" />
                   <Label text="Attack Points" GridPane.rowIndex="3" />
                   <Label fx:id="trgtMaxHp" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label fx:id="tgrtHp" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label fx:id="trgtHp" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <Label fx:id="trgtAtk" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <Label text="Attack Type" GridPane.rowIndex="4" />
                   <Label fx:id="trgtAtkType" GridPane.columnIndex="1" GridPane.rowIndex="4" />

@@ -171,10 +171,10 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showGameCursorInfo(final String string, final String string2, final String string3,
-            final String string4, final String string5, final String string6, final String string7,
+    public void showGameCursorInfo(final String name, final String maxHP, final String currentHP,
+            final String attack, final String defence, final String movementType, final String attackType,
             final BattleController bc) {
-
+        bc.showCursorInfo(name, maxHP, currentHP, attack, defence, movementType, attackType);
     }
 
     @Override

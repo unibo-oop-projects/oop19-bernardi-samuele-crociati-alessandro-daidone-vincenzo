@@ -52,7 +52,7 @@ public class BattleController {
     private Label trgtDef;
 
     @FXML
-    private Label tgrtHp;
+    private Label trgtHp;
 
     @FXML
     private Label trgtName;
@@ -86,15 +86,22 @@ public class BattleController {
         }
 
         System.out.println(p.toString());
-        for (int i = 0; i <= p.getKey(); i++) {
-            for (int j = 0; j <= p.getValue(); j++) {
+        for (int irows = 0; irows <= p.getKey(); irows++) {
+            for (int icols = 0; icols <= p.getValue(); icols++) {
                 final Button btn = new Button();
-                btn.setPrefSize(60,60);
+                btn.setPrefSize(60, 60);
                 btn.setOnAction(a -> {
                     System.out.println(btn.getId());
+                    this.cellClick();
                 });
-                btn.setId(Integer.toString(i) + Integer.toString(j));
-                this.battlegrid.add(btn, i, j);
+                btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
+                    this.cellHover(btn);
+                });
+                btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
+                    this.cellFocusChanged(btn);
+                });
+                btn.setId(Integer.toString(irows) + Integer.toString(icols));
+                this.battlegrid.add(btn, icols, irows);
             }
         }
         ControllerDummy.getInstance().loadBattleMap(this.bc);
@@ -107,7 +114,7 @@ public class BattleController {
     public void drawTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
         for (final Map.Entry<Pair<Integer, Integer>, String> e : arenaMap.entrySet()) {
             final Image terrainImg = new Image(getClass().getResource(e.getValue().toString()).toExternalForm());
-            final Button btn = getButton(battlegrid, e.getKey().getKey(), e.getKey().getValue());
+            final Button btn = getButton(battlegrid, e.getKey().getValue(), e.getKey().getKey());
             final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     new BackgroundSize(btn.getWidth(), btn.getHeight(), true, true, true, false));
@@ -122,7 +129,7 @@ public class BattleController {
      */
     public void drawAlive(final Map<Pair<Integer, Integer>, String> aliveEntities) {
         for (final Map.Entry<Pair<Integer, Integer>, String> a : aliveEntities.entrySet()) {
-            final Button btn = getButton(battlegrid, a.getKey().getKey(), a.getKey().getValue());
+            final Button btn = getButton(battlegrid, a.getKey().getValue(), a.getKey().getKey());
             final Image heroImage = new Image(a.getValue());
             final ImageView iv = new ImageView();
             iv.setImage(heroImage);
@@ -144,35 +151,36 @@ public class BattleController {
         return null;
     }
 
-    /*
-     * private void cellClick() { // NOPMD //
-     * ControllerDummy.getInstance().battleSelectionInfo(this.bc);
-     * 
-     * }
-     */
+    private void cellClick() {
+        ControllerDummy.getInstance().gameSelectionAction(bc, 0);
+    }
 
-    /*
-     * private void cellFocusChanged(final Button btnSource) { // NOPMD if
-     * (btnSource.isFocused()) { btnSource.setStyle("-fx-border-color: #ff0000;
-     * -fx-border-width: 1px;");
-     * ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(
-     * btnSource), GridPane.getColumnIndex(btnSource), this.bc); } else {
-     * btnSource.setStyle("-fx-border-color: transparent;"); } }
-     */
+    private void cellFocusChanged(final Button btnSource) {
+        if (btnSource.isFocused()) {
+            btnSource.setStyle("-fx-border-color: #ff0000;-fx-border-width: 1px;");
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), this.bc);
+        } else {
+            btnSource.setStyle("-fx-border-color: transparent;");
+        }
+    }
 
     /**
      * 
      * @param btnSource
      */
-    /*
-     * private void cellHover(final Button btnSource) { // NOPMD if
-     * (btnSource.isHover()) { btnSource.requestFocus();
-     * ControllerDummy.getInstance().battleCursorInfo(this.bc);
-     * btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-     * ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(
-     * btnSource), GridPane.getColumnIndex(btnSource), this.bc); } else {
-     * btnSource.setStyle("-fx-border-color: transparent;"); } }
-     */
+
+    private void cellHover(final Button btnSource) { // NOPMD
+        if (btnSource.isHover()) {
+            btnSource.requestFocus();
+            ControllerDummy.getInstance().battleCursorInfo(this.bc);
+            btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
+            ControllerDummy.getInstance().changeGameCursorPosition(GridPane.getRowIndex(btnSource),
+                    GridPane.getColumnIndex(btnSource), this.bc);
+        } else {
+            btnSource.setStyle("-fx-border-color: transparent;");
+        }
+    }
 
     /**
      * 
@@ -193,5 +201,16 @@ public class BattleController {
         this.srcDef.setText(defence);
         this.srcMov.setText(movementType);
         this.srcAtkType.setText(attackType);
+    }
+
+    public void showCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
+            final String defence, final String movementType, final String attackType) {
+        this.trgtName.setText(name);
+        this.trgtMaxHp.setText(maxHP);
+        this.trgtHp.setText(currentHP);
+        this.trgtAtk.setText(attack);
+        this.trgtDef.setText(defence);
+        this.trgtMov.setText(movementType);
+        this.trgtAtkType.setText(attackType);
     }
 }

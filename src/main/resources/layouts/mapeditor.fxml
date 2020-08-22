@@ -55,11 +55,10 @@
                         <ToggleGroup fx:id="GroupTiletype" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="rbSand" mnemonicParsing="false" text="Sabbia" toggleGroup="$GroupTiletype"/>
+                  <RadioButton fx:id="rbMountain" mnemonicParsing="false" text="Montagna" toggleGroup="$GroupTiletype"/>
                   <RadioButton fx:id="rbWater" mnemonicParsing="false" text="Acqua" toggleGroup="$GroupTiletype"/>
                   <RadioButton fx:id="rbObstacles" mnemonicParsing="false" text="Ostacolo" toggleGroup="$GroupTiletype"/>
                   <RadioButton fx:id="rbSpawnT1" mnemonicParsing="false" text="Spawn T1" toggleGroup="$GroupTiletype"/>
-                  <RadioButton fx:id="Mountain" mnemonicParsing="false" text="Spawn T2" toggleGroup="$GroupTiletype"/>
                   <RadioButton fx:id="rbObsacle2" mnemonicParsing="false" text="Ostacolo 2" toggleGroup="$GroupTiletype"/>
                </children>
                <BorderPane.margin>

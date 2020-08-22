@@ -45,7 +45,17 @@ public class MapEditorController {
     @FXML
     private Button btnHighSize;
     @FXML
-    private RadioButton rbGrass, rbSand, rbWater, rbObstacles, rbSpawnT1, rbSpawnT2, rbObsacle2;
+    private RadioButton rbGrass;
+    @FXML
+    private RadioButton rbWater;
+    @FXML
+    private RadioButton rbObstacles;
+    @FXML
+    private RadioButton rbSpawnT1;
+    @FXML
+    private RadioButton rbMountain;
+    @FXML
+    private RadioButton rbObsacle2;
     @FXML
     private FlowPane southflowpane;
 
@@ -57,11 +67,10 @@ public class MapEditorController {
 
     private static final String WATER_PATH = "/images/water.png";
     private static final String GRASS_PATH = "/images/earth.png";
-    private static final String SAND_PATH = "/images/sand.jpg";
     private static final String PORTAL_PATH = "/images/portalstone.jpg";
-    private static final String OBST_PATH = "/images/spikefloor.png"; // Da definire
-    private static final String OBST2_PATH = "/images/obstacle.png"; // Da definire
-    private static final String MOUNTAIN_PATH = "/images/mounain.png";
+    private static final String OBST_PATH = "/images/Hwall.png"; // Da definire
+    private static final String OBST2_PATH = "/images/Vwall.png"; // Da definire
+    private static final String MOUNTAIN_PATH = "/images/mountain.png";
 
     private static final int ROWS_MIN_MAP = 6;
     private static final int COL_MIN_MAP = 6;
@@ -162,13 +171,15 @@ public class MapEditorController {
                 // Controllo che il file non sia da eliminare perchè incompleto
                 // In caso affermativo elimino la mappa creata
                 if (delete) {
-                    myObj.delete();
+                    if(!myObj.delete()) {
+                        final Alert alert = new Alert(AlertType.ERROR);
+                        alert.setTitle("Error Dialog");
+                        alert.setHeaderText("ATTENZIONE!!!");
+                        alert.setContentText("Errore nell'eliminazione del file!");
+                        alert.showAndWait();
+                    }
                 } else {
-                    final Alert alert = new Alert(AlertType.ERROR);
-                    alert.setTitle("Error Dialog");
-                    alert.setHeaderText("ATTENZIONE!!!");
-                    alert.setContentText("Errore nell'eliminazione del file!");
-                    alert.showAndWait();
+                    System.out.println("Saved Successfully");
                 }
             } catch (IOException e1) {
                 e1.printStackTrace();
@@ -280,18 +291,18 @@ public class MapEditorController {
             imageTile(GRASS_PATH, tmp);
             tmp.setId("G");
         }
-        if (rbSand.isSelected()) {
-            // set the size for image
-            imageTile(SAND_PATH, tmp);
-            tmp.setId("S");
+        if (rbMountain.isSelected()) {
+            imageTile(MOUNTAIN_PATH, tmp);
+            tmp.setId("M");
         }
         if (rbWater.isSelected()) {
             imageTile(WATER_PATH, tmp);
             tmp.setId("W");
         }
+        //Ostacolo che si riferisce al muro orizzontale
         if (rbObstacles.isSelected()) {
             imageTile(OBST_PATH, tmp);
-            tmp.setId("O");
+            tmp.setId("W");
         }
         if (rbSpawnT1.isSelected()) {
             if (portals > 1) {
@@ -309,15 +320,13 @@ public class MapEditorController {
             imageTile(PORTAL_PATH, tmp);
             tmp.setId("P");
         }
-        /*
-         * if (rbSpawnT2.isSelected()) {
-         * 
-         * }
-         */
+        //DA SISTEMARE
+        //OSTACOLO CHE SI RIFERISCE AL MURO VERTICALE???
         if (rbObsacle2.isSelected()) {
             imageTile(OBST2_PATH, tmp);
             tmp.setId("T");
         }
+        //AGGIUNGERE VOCE PER ANGOLO MURO
     }
 
     private void imageTile(final String imagepath, final Button modifiedbutton) {
@@ -349,8 +358,8 @@ public class MapEditorController {
             if ("G".equals(idnode)) {
                 imageTile(GRASS_PATH, (Button) b);
             }
-            if ("S".equals(idnode)) {
-                imageTile(SAND_PATH, (Button) b);
+            if ("M".equals(idnode)) {
+                imageTile(MOUNTAIN_PATH, (Button) b);
             }
             if ("W".equals(idnode)) {
                 imageTile(WATER_PATH, (Button) b);
@@ -358,7 +367,7 @@ public class MapEditorController {
             if ("P".equals(idnode)) {
                 imageTile(PORTAL_PATH, (Button) b);
             }
-            if ("O".equals(idnode)) {
+            if ("W".equals(idnode)) {
                 imageTile(OBST_PATH, (Button) b);
             }
             if ("T".equals(idnode)) {

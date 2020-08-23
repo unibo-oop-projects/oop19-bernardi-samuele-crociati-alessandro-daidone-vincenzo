@@ -23,7 +23,6 @@ public class PrePickerController {
     @FXML
     private void confirmButtonAction() { // NOPMD
         ControllerDummy.getInstance().setTeamSize(Integer.parseInt(this.teamSizeBox.getText()));
-        ControllerDummy.getInstance().chooseArenaMap(this.arenaList.getSelectionModel().getSelectedItem().toString());
         ControllerDummy.getInstance().loadHeroImages();
     }
 }

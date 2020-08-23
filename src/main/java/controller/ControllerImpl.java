@@ -1,12 +1,19 @@
 package controller;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
+import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
@@ -21,6 +28,7 @@ import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
 import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
+import uicontrollers.MapEditorController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
@@ -83,13 +91,48 @@ public final class ControllerImpl implements Controller {
     @Override
     public void chooseArenaMap(final String name) {
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final int height = DUMMY_MAP_HEIGHT;
-        final int width = DUMMY_MAP_WIDTH;
+        File file = new File("/src/main/resources/" + name + ".txt");
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            while (reader.readLine() == null) {
+                final int height = (int) (reader.lines()).count();
+                final int width = (int) (reader.readLine().split(" ")).length;
+                final int elements = height * width;
+                this.m.generateArenaMap(arenaMap, height, width);
+            }
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+       /* final List<String> file = new ArrayList<>();
+        final Node b = new Node();
+        String idnode;
+        for (int index = 0; index < elements; index++) {
+            b.setId(file.get(index));
+            idnode = b.getId();
+            if ("G".equals(idnode)) { 
+                arenaMap.add(TerrainType.EARTH);
+            }
+            if ("M".equals(idnode)) {
+                arenaMap.add(TerrainType.MOUNTAIN);
+            }
+            if ("W".equals(idnode)) {
+                arenaMap.add(TerrainType.WATER);
+            }
+            if ("P".equals(idnode)) {
+                arenaMap.add(TerrainType.EARTH);
+            }
+            if ("W".equals(idnode)) {
+                arenaMap.add(TerrainType.EARTH);
+            }
+            if ("T".equals(idnode)) {
+                arenaMap.add(TerrainType.EARTH);
+            }
+        }
         final int cells = height * width;
         for (int i = 0; i < cells; i++) {
             arenaMap.add(TerrainType.EARTH);
         }
-        this.m.generateArenaMap(arenaMap, height, width);
+        */
     }
 
     @Override

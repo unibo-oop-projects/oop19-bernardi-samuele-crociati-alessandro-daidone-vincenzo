@@ -127,6 +127,8 @@ public class CharacterEditorController {
     private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "heroes";
 
+    private static final String ERRORTITLE = "ATTENZIONE";
+
     public final void initData(final CharacterEditorController cec) {
         if (this.cec == null) {
             this.cec = cec;
@@ -163,7 +165,7 @@ public class CharacterEditorController {
         // CASO IN CUI VENGA PREMUTO IL TASTO SAVE/SALVA
         if (event.getTarget() == btnSave) {
 
-            if (txtFPgName.getText().trim().isEmpty() && pgImage.getImage() != null) {
+            if (txtFPgName.getText().isEmpty() && pgImage.getImage() != null) {
                 final File myObj = new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".txt");
                 System.out.println("File Created");
                 System.out.println("Immagine e': " + pgImage.getImage().toString());
@@ -185,7 +187,7 @@ public class CharacterEditorController {
 
                 } catch (IOException e) {
                     final Alert alert = new Alert(AlertType.INFORMATION);
-                    alert.setTitle("Information Dialog");
+                    alert.setTitle(ERRORTITLE);
                     alert.setHeaderText(null);
                     alert.setContentText("OPS, qualcosa e' andato storto nel salvataggio del tuo eroe!");
 
@@ -193,7 +195,7 @@ public class CharacterEditorController {
                 }
             } else {
                 final Alert alertName = new Alert(AlertType.WARNING);
-                alertName.setTitle("Information Dialog");
+                alertName.setTitle(ERRORTITLE);
                 alertName.setHeaderText(null);
                 alertName.setContentText("OPS, sembra che al tuo eroe manchi il nome o l'immagine!");
 
@@ -227,14 +229,14 @@ public class CharacterEditorController {
                     // utilizzer� uno stringBuffer per poter aggiungere e rimuovere elementi String
                     // quando pi� mi pare e piace
                     final StringBuffer sb = new StringBuffer(); // constructs a string buffer with no characters
-                    String line;
 
                     // Per ogni linea letta dal BufferedReader aggiungila nello string buffer
                     // Delimitando ogni linea dal new line.separator ovvero "%n" che aggiungo io
-                    while ((line = br.readLine()) != null) {
-                        sb.append(line); // appends line to string buffer
+
+                    br.lines().forEach(line -> {
+                        sb.append(line);
                         sb.append("\n");
-                    }
+                    });
 
                     // A questo punto trasformiamo lo stringBuffer in un unica String : Oneline
                     final String oneline = sb.toString();
@@ -301,23 +303,34 @@ public class CharacterEditorController {
                     // Questo metodo non è infallibile!
 
                     final File directoryname = new File(SAVING_PATH);
+                    Image imageFounded = new Image("");
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
                         for (final File fil : list) {
                             System.out.println("Searching on " + directoryname.toString());
                             if ((arrayString[1] + ".png").equalsIgnoreCase(fil.getName())) {
                                 System.out.println("Image Founded correctly in: " + directoryname.toString());
-                                final Image imageFounded = new Image(fil.toURI().toString());
+                                imageFounded = new Image(fil.toURI().toString());
                                 pgImage.setImage(imageFounded);
                                 System.out.println(fil.getParentFile());
                             }
                         }
+                        //DA CONTROLLARE PER CONTROLLO IMPORT SENZA IMMAGINE
+                        /*
+                        if (imageFounded.toString().equals("")) {
+                            final Alert alert = new Alert(AlertType.WARNING);
+                            alert.setTitle(ERRORTITLE);
+                            alert.setHeaderText(null);
+                            alert.setContentText("Ops, non è stato possibile trovare l'immagine del tuo eroe!");
+
+                            alert.showAndWait();
+                        }*/ 
                     }
                 }
 
             } catch (IOException exc) {
                 final Alert alert = new Alert(AlertType.WARNING);
-                alert.setTitle("WARNING");
+                alert.setTitle(ERRORTITLE);
                 alert.setHeaderText(null);
                 alert.setContentText("OPS, qualcosa e' andato storto nell'import del tuo eroe!");
 
@@ -387,7 +400,7 @@ public class CharacterEditorController {
 
     private void alarmLaunch(final String errorType) {
         final Alert alert = new Alert(AlertType.WARNING);
-        alert.setTitle("WARNING");
+        alert.setTitle(ERRORTITLE);
         alert.setHeaderText(null);
         alert.setContentText("OPS, sembrerebbe che i tuoi punti " + errorType + " siano un po sbilanciati");
 

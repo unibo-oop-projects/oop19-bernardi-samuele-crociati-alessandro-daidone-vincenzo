@@ -80,12 +80,30 @@ public enum MovementType {
         return this.range;
     }
 
-    private static class Constants {
+    public static class Constants {
+        /**
+         * 
+         */
         public static final int DEFAULT_NONE_VALUE = 0;
+        /**
+         * 
+         */
         public static final int DEFAULT_FLYING_VALUE = 2;
+        /**
+         * 
+         */
         public static final int DEFAULT_FEET_VALUE = 4;
+        /**
+         * 
+         */
         public static final String DEFAULT_NONE_TEXT = "None";
+        /**
+         * 
+         */
         public static final String DEFAULT_FLYING_TEXT = "Flying";
+        /**
+         * 
+         */
         public static final String DEFAULT_FEET_TEXT = "Feet";
     }
 }

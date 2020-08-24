@@ -66,14 +66,38 @@ public enum AttackType {
         return this.text + "(" + Integer.toString(this.range) + ")";
     }
 
-    private static class Constants {
+    public static class Constants {
+        /**
+         * 
+         */
         public static final int DEFAULT_NONE_VALUE = 0;
+        /**
+         * 
+         */
         public static final int DEFAULT_SWORD_VALUE = 1;
+        /**
+         * 
+         */
         public static final int DEFAULT_POLEARM_VALUE = 2;
+        /**
+         * 
+         */
         public static final int DEFAULT_BOW_VALUE = 3;
+        /**
+         * 
+         */
         public static final String DEFAULT_NONE_TEXT = "None";
+        /**
+         * 
+         */
         public static final String DEFAULT_SWORD_TEXT = "Sword";
+        /**
+         * 
+         */
         public static final String DEFAULT_POLEARM_TEXT = "Polearm";
+        /**
+         * 
+         */
         public static final String DEFAULT_BOW_TEXT = "Bow";
     }
 }

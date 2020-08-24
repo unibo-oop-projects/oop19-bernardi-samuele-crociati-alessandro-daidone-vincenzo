@@ -295,7 +295,6 @@ public final class ControllerImpl implements Controller {
         final ActionPerformed result = this.m.selectGameCursorSelection();
         switch (result) {
         case SELECT_ENTITY:
-            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
             final List<String> heroInfoSelect = this.m.getGameSelectionInfo();
             this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS),
                     heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),

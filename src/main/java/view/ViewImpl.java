@@ -123,11 +123,6 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updatePickerSelectionPosition(final Pair<Integer, Integer> pair) {
-
-    }
-
-    @Override
     public void drawArenaTerrain(final Map<Pair<Integer, Integer>, String> arenaMap, final BattleController bc) {
         bc.drawTerrain(arenaMap);
     }
@@ -135,16 +130,6 @@ public final class ViewImpl implements View {
     @Override
     public void drawAliveEntities(final Map<Pair<Integer, Integer>, String> aliveEntities, final BattleController bc) {
         bc.drawAlive(aliveEntities);
-    }
-
-    @Override
-    public void updateSelectionPosition(final Pair<Integer, Integer> position) {
-
-    }
-
-    @Override
-    public void updateCursorSelectedPosition(final Pair<Integer, Integer> position) {
-
     }
 
     @Override

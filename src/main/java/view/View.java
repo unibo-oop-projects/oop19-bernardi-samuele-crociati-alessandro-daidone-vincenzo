@@ -130,13 +130,6 @@ public interface View {
     void updatePickerTurn(String playerTurn, HeroPickerController hpc);
 
     /**
-     * Updates the position of the cursor in the hero pool.
-     * 
-     * @param pair
-     */
-    void updatePickerSelectionPosition(Pair<Integer, Integer> pair);
-
-    /**
      * Draw the terrain blocks of the arena.
      * 
      * @param arenaMap
@@ -155,22 +148,6 @@ public interface View {
      * @param bc
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
-
-    /**
-     * Update the element selected in the arena.
-     * 
-     * @param position
-     *            the new position wich the cursor must be located
-     */
-    void updateSelectionPosition(Pair<Integer, Integer> position);
-
-    /**
-     * Update the position of the cursor in the arena.
-     * 
-     * @param position
-     *            the new position wich the cursor must be located
-     */
-    void updateCursorSelectedPosition(Pair<Integer, Integer> position);
 
     /**
      * Shows in the arena grid the cells candidates where the selected hero can

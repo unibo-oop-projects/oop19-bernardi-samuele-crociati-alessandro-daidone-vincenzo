@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="770.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.BattleController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.BattleController">
    <center>
       <GridPane fx:id="battlegrid" alignment="CENTER" prefHeight="360.0" prefWidth="470.0">
         <columnConstraints>
@@ -39,7 +39,7 @@
          <children>
             <Button fx:id="endTurn" mnemonicParsing="false" onMouseClicked="#changeTurn" prefHeight="50.0" prefWidth="110.0" text="End Turn">
                <HBox.margin>
-                  <Insets bottom="40.0" left="40.0" right="40.0" />
+                  <Insets bottom="40.0" left="15.0" right="40.0" />
                </HBox.margin>
             </Button>
          </children></HBox>

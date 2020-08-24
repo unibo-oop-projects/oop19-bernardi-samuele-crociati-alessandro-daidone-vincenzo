@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="422.0" prefWidth="729.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.HeroPickerController">
+<BorderPane fx:id="heroPickerScreen" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="960.0" stylesheets="@../style/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.HeroPickerController">
    <left>
       <VBox id="player1pool" fx:id="team1" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
@@ -108,10 +108,7 @@
                   <Font size="19.0" />
                </font>
             </Label>
-            <Button fx:id="endPick" mnemonicParsing="false"
-					prefHeight="57.0" prefWidth="230.0"
-					text="end pick" GridPane.columnIndex="4" GridPane.rowIndex="4" 
-					onMouseClicked="#openGame">
+            <Button fx:id="endPick" mnemonicParsing="false" onMouseClicked="#openGame" prefHeight="57.0" prefWidth="230.0" text="end pick" GridPane.columnIndex="4" GridPane.rowIndex="4">
 				</Button>
          </children>
          <columnConstraints>

@@ -342,7 +342,7 @@ public final class ModelImpl implements Model {
                 .getRange();
         final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
         attackCandidates.add(this.gameSelectionPosition.get());
-        for (int i = attackRange; i < 0; i--) {
+        for (int i = attackRange; i > 0; i--) {
             for (final Pair<Integer, Integer> oldCandidate : attackCandidates) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
@@ -371,7 +371,7 @@ public final class ModelImpl implements Model {
                 .getMovementType().getRange();
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameSelectionPosition.get());
-        for (int i = movementRange; i < 0; i--) {
+        for (int i = movementRange; i > 0; i--) {
             for (final Pair<Integer, Integer> oldCandidate : movementCandidates) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
@@ -407,7 +407,7 @@ public final class ModelImpl implements Model {
         final int attackRange = ent.get().getAttackType().getRange();
         final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
         attackCandidates.add(this.gameCursorPosition);
-        for (int i = attackRange; i < 0; i--) {
+        for (int i = attackRange; i > 0; i--) {
             for (final Pair<Integer, Integer> oldCandidate : attackCandidates) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
@@ -436,7 +436,7 @@ public final class ModelImpl implements Model {
         final int movementRange = ent.get().getMovementType().getRange();
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameCursorPosition);
-        for (int i = movementRange; i < 0; i--) {
+        for (int i = movementRange; i > 0; i--) {
             for (final Pair<Integer, Integer> oldCandidate : movementCandidates) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())

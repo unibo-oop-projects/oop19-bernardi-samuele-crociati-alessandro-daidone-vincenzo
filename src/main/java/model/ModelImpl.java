@@ -283,7 +283,9 @@ public final class ModelImpl implements Model {
                 .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
         if (cursorEntity.isPresent()) {
             if (this.gameSelectionPosition.isPresent()) {
-                if (this.canBeFought(cursorEntity.get().getPosition())) {
+                final Entity selectionEntity = this.getAliveEntities().stream()
+                        .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
+                if (!selectionEntity.isAttackExhausted() && this.canBeFought(cursorEntity.get().getPosition())) {
                     cursorEntity.get()
                             .loseHP(this.getAliveEntities().stream()
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
@@ -308,9 +310,9 @@ public final class ModelImpl implements Model {
             }
         } else {
             if (this.gameSelectionPosition.isPresent()) {
-                if (this.canBeMovedTo(this.gameCursorPosition)) {
-                    final Entity selectionEntity = this.getAliveEntities().stream()
-                            .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
+                final Entity selectionEntity = this.getAliveEntities().stream()
+                        .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
+                if (!selectionEntity.isMovementExhausted() && this.canBeMovedTo(this.gameCursorPosition)) {
                     selectionEntity.move(this.gameCursorPosition);
                     selectionEntity.setMovementStatus(MovementStatus.EXHAUSTED);
                     this.gameSelectionPosition = Optional.empty();

@@ -142,4 +142,14 @@ public abstract class EntityAbstract implements Entity {
         this.movementStatus = MovementStatus.IDLE;
     }
 
+    @Override
+    public final boolean isMovementExhausted() {
+        return this.movementStatus.equals(MovementStatus.EXHAUSTED);
+    }
+
+    @Override
+    public final boolean isAttackExhausted() {
+        return this.attackStatus.equals(AttackStatus.EXHAUSTED);
+    }
+
 }

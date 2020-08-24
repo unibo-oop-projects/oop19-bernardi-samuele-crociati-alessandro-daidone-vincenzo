@@ -113,6 +113,18 @@ public interface Entity {
     void setMovementStatus(MovementStatus movementStatus);
 
     /**
+     * 
+     * @return wether movement is exhausted or not.
+     */
+    boolean isMovementExhausted();
+
+    /**
+     * 
+     * @return wether attack is exhausted or not
+     */
+    boolean isAttackExhausted();
+
+    /**
      * Energizes an entity.
      */
     void energize();

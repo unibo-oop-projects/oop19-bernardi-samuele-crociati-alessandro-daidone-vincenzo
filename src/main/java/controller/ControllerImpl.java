@@ -134,6 +134,9 @@ public final class ControllerImpl implements Controller {
             if ("O".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH); 
             }
+            if ("T".equals(charArray[i])) {
+                arenaMap.add(TerrainType.EARTH); 
+            }
         }
         this.m.generateArenaMap(arenaMap, height, width);
     }

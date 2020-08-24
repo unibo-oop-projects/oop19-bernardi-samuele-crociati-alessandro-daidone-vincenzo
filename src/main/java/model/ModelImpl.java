@@ -343,7 +343,8 @@ public final class ModelImpl implements Model {
         final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
         attackCandidates.add(this.gameSelectionPosition.get());
         for (int i = attackRange; i > 0; i--) {
-            for (final Pair<Integer, Integer> oldCandidate : attackCandidates) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(attackCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
                         .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
@@ -372,7 +373,8 @@ public final class ModelImpl implements Model {
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameSelectionPosition.get());
         for (int i = movementRange; i > 0; i--) {
-            for (final Pair<Integer, Integer> oldCandidate : movementCandidates) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
                         .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
@@ -408,7 +410,8 @@ public final class ModelImpl implements Model {
         final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
         attackCandidates.add(this.gameCursorPosition);
         for (int i = attackRange; i > 0; i--) {
-            for (final Pair<Integer, Integer> oldCandidate : attackCandidates) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(attackCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
                         .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
@@ -437,7 +440,8 @@ public final class ModelImpl implements Model {
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameCursorPosition);
         for (int i = movementRange; i > 0; i--) {
-            for (final Pair<Integer, Integer> oldCandidate : movementCandidates) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
                         .filter(p -> (p.getKey() == oldCandidate.getKey() - 1

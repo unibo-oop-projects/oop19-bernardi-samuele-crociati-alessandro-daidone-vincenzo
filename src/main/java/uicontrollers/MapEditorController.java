@@ -129,7 +129,7 @@ public class MapEditorController {
         int fileNo = 0;
         boolean delete = false;
         if (e.getTarget() == btnSave) {
-            String s = txtMapName.getText();
+            final String s = txtMapName.getText();
             if (!s.trim().isEmpty()) {
                 // Se viene cliccato il tasto Salva
                 // Creo il file dove scrivere la mappa da salvare

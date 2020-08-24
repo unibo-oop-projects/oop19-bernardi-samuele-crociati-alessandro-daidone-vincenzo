@@ -77,10 +77,10 @@ public class BattleController {
 
     @FXML
     private Label trgtAtkType;
-    
+
     @FXML
     private Label trgtMovStats;
-    
+
     @FXML
     private Label trgtAtkStats;
 

@@ -19,6 +19,7 @@ import model.entities.AttackType;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.MovementStatus;
+import model.entities.MovementType;
 import model.entities.Teams;
 import model.utilities.ActionPerformed;
 import model.utilities.ModelStatus;
@@ -360,6 +361,7 @@ public final class ModelImpl implements Model {
                 });
             }
         }
+        attackCandidates.remove(this.gameSelectionPosition.get());
         return attackCandidates;
     }
 
@@ -368,16 +370,16 @@ public final class ModelImpl implements Model {
         if (this.gameSelectionPosition.isEmpty()) {
             return Collections.emptyList();
         }
-        final int movementRange = this.getAliveEntities().stream()
+        final MovementType movementType = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
-                .getMovementType().getRange();
+                .getMovementType();
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameSelectionPosition.get());
-        for (int i = movementRange; i > 0; i--) {
+        for (int i = movementType.getRange(); i > 0; i--) {
             final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
-                        .map(e -> e.getKey())
+                        .filter(e -> movementType.canStepOn(e.getValue())).map(e -> e.getKey())
                         .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
                                         || p.getValue() == oldCandidate.getValue() + 1)
@@ -391,6 +393,7 @@ public final class ModelImpl implements Model {
                 });
             }
         }
+        movementCandidates.remove(this.gameSelectionPosition.get());
         return movementCandidates;
     }
 
@@ -429,6 +432,7 @@ public final class ModelImpl implements Model {
                 });
             }
         }
+        attackCandidates.remove(this.gameCursorPosition);
         return attackCandidates;
     }
 
@@ -439,14 +443,14 @@ public final class ModelImpl implements Model {
         if (ent.isEmpty()) {
             return Collections.emptyList();
         }
-        final int movementRange = ent.get().getMovementType().getRange();
+        final MovementType movementType = ent.get().getMovementType();
         final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
         movementCandidates.add(this.gameCursorPosition);
-        for (int i = movementRange; i > 0; i--) {
+        for (int i = movementType.getRange(); i > 0; i--) {
             final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
-                        .map(e -> e.getKey())
+                        .filter(e -> movementType.canStepOn(e.getValue())).map(e -> e.getKey())
                         .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
                                         || p.getValue() == oldCandidate.getValue() + 1)
@@ -460,6 +464,7 @@ public final class ModelImpl implements Model {
                 });
             }
         }
+        movementCandidates.remove(this.gameCursorPosition);
         return movementCandidates;
     }
 

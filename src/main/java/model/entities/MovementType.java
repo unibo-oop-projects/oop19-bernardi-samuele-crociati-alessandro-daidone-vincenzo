@@ -3,16 +3,18 @@
  */
 package model.entities;
 
+import model.utilities.TerrainType;
+
 /**
  * Enumeration that represents how the hero moves.
  */
 public enum MovementType {
     /**
-     * Represent an Entity that cannot move.
+     * Represents an Entity that cannot move.
      */
     NONE(0),
     /**
-     * Represent a hero that walks by feet.
+     * Represents a hero that walks by feet.
      */
     FEET(4),
     /**
@@ -44,6 +46,22 @@ public enum MovementType {
         default:
             return MovementType.FEET;
         }
+    }
+
+    /**
+     * 
+     * @param terrainType
+     *            the terrain type
+     * @return can step on terrain type
+     */
+    public boolean canStepOn(final TerrainType terrainType) {
+        if (this.equals(MovementType.FLYING)) {
+            return true;
+        } else if (this.equals(MovementType.FEET)) {
+            return terrainType.equals(TerrainType.EARTH);
+        }
+        return false;
+
     }
 
     /**

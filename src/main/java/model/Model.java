@@ -294,4 +294,10 @@ public interface Model {
      * @param newPosition
      */
     void setGameSelectionPosition(Pair<Integer, Integer> newPosition);
+
+    /**
+     * 
+     * @return the old game selection coordinates
+     */
+    Pair<Integer, Integer> getOldGameSelection();
 }

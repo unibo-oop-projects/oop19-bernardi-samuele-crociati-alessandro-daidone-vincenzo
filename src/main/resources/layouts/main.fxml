@@ -48,7 +48,7 @@
 					</VBox.margin>
 				</Button>
 				<Button fx:id="btnPgEditor" mnemonicParsing="false"
-					prefHeight="57.0" prefWidth="230.0" text="Pg Editor"
+					prefHeight="57.0" prefWidth="230.0" text="Hero Editor"
 					onMouseClicked="#openCharacterEditor">
 					<VBox.margin>
 						<Insets bottom="10.0" />

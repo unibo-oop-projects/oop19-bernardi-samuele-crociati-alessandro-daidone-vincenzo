@@ -4,22 +4,22 @@ public enum TerrainType {
     /**
      * Defines EARTH.
      */
-    EARTH(0, "Earth"),
+    EARTH(Constants.DEFAULT_EARTH_TEXT, Constants.DEFAULT_EARTH_VALUE),
     /**
      * Defines MOUNTAIN.
      */
-    MOUNTAIN(1, "Mountain"),
+    MOUNTAIN(Constants.DEFAULT_MOUNTAIN_TEXT, Constants.DEFAULT_MOUNTAIN_VALUE),
     /**
      * Defines WATER.
      */
-    WATER(2, "Water");
+    WATER(Constants.DEFAULT_WATER_TEXT, Constants.DEFAULT_WATER_VALUE);
 
     private final int terrainCode;
     private final String text;
 
-    TerrainType(final int i, final String text) {
-        this.terrainCode = i;
+    TerrainType(final String text, final int i) {
         this.text = text;
+        this.terrainCode = i;
     }
 
     /**
@@ -31,11 +31,11 @@ public enum TerrainType {
      */
     public static TerrainType fromInteger(final int x) {
         switch (x) {
-        case 0:
+        case Constants.DEFAULT_EARTH_VALUE:
             return TerrainType.EARTH;
-        case 1:
+        case Constants.DEFAULT_MOUNTAIN_VALUE:
             return TerrainType.MOUNTAIN;
-        case 2:
+        case Constants.DEFAULT_WATER_VALUE:
             return TerrainType.WATER;
         default:
             return TerrainType.EARTH;
@@ -59,4 +59,12 @@ public enum TerrainType {
         return this.text;
     }
 
+    private static class Constants {
+        public static final int DEFAULT_EARTH_VALUE = 0;
+        public static final int DEFAULT_MOUNTAIN_VALUE = 1;
+        public static final int DEFAULT_WATER_VALUE = 2;
+        public static final String DEFAULT_EARTH_TEXT = "Earth";
+        public static final String DEFAULT_MOUNTAIN_TEXT = "Mountain";
+        public static final String DEFAULT_WATER_TEXT = "Water";
+    }
 }

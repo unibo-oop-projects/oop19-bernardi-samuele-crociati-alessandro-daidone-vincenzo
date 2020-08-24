@@ -1,7 +1,7 @@
 /**
  * 
  */
-package utilities;
+package model.entities;
 
 /**
  * Enumeration to define the status of an {@link model.entities.Entity}.

@@ -259,7 +259,7 @@ public final class ControllerDummy implements Controller {
     }
 
     @Override
-    public void gameSelectionAction(final BattleController bc, final int identifier) {
+    public void gameSelectionAction(final BattleController bc, final String identifier) {
         final ActionPerformed result = this.m.selectGameCursorSelection();
         switch (result) {
         case SELECT_ENTITY:
@@ -273,7 +273,7 @@ public final class ControllerDummy implements Controller {
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
-        case DESELECT_ENTITY:
+        case UNSELECT_ENTITY:
             // this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
             final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
             if (!Objects.isNull(heroInfoDeselect)) {
@@ -294,7 +294,7 @@ public final class ControllerDummy implements Controller {
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
-            this.v.updateEntityPosition(bc, identifier, this.m.getGameCursorSelectionPosition());
+            this.v.updateEntityPosition(bc, this.m.getGameCursorSelectionPosition(), this.m.getOldGameSelection());
             final List<String> movedHeroInfo = this.m.getGameSelectionInfo();
             if (!Objects.isNull(movedHeroInfo)) {
                 if (!movedHeroInfo.isEmpty()) {

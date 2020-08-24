@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import javafx.util.Pair;
-import utilities.EntityStatus;
 
 /**
  * Abstract entity.
@@ -22,8 +21,8 @@ public abstract class EntityAbstract implements Entity {
     private EntityStatus entityStatus;
     private final MovementType movementType;
     private final AttackType attackType;
-    private AttackStatus attackStatus = AttackStatus.IDLE;
-    private MovementStatus movementStatus = MovementStatus.IDLE;
+    private AttackStatus attackStatus = AttackStatus.AVAILABLE;
+    private MovementStatus movementStatus = MovementStatus.AVAILABLE;
     private Pair<Integer, Integer> position;
 
     /**
@@ -138,8 +137,8 @@ public abstract class EntityAbstract implements Entity {
 
     @Override
     public final void energize() {
-        this.attackStatus = AttackStatus.IDLE;
-        this.movementStatus = MovementStatus.IDLE;
+        this.attackStatus = AttackStatus.AVAILABLE;
+        this.movementStatus = MovementStatus.AVAILABLE;
     }
 
     @Override

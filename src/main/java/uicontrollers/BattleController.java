@@ -90,7 +90,6 @@ public class BattleController {
         if (this.bc == null) {
             this.bc = bc;
         }
-
         System.out.println(p.toString());
         for (int irows = 0; irows <= p.getKey(); irows++) {
             for (int icols = 0; icols <= p.getValue(); icols++) {
@@ -159,7 +158,7 @@ public class BattleController {
 
     private void cellClick(final ActionEvent e) {
         final Button btnSource = (Button) e.getSource();
-        ControllerDummy.getInstance().gameSelectionAction(bc, Integer.parseInt(btnSource.getId()));
+        ControllerDummy.getInstance().gameSelectionAction(bc, btnSource.getId());
     }
 
     private void cellFocusChanged(final Button btnSource) {
@@ -261,11 +260,33 @@ public class BattleController {
         }
     }
 
+    /**
+     * 
+     * @param positions
+     */
     public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #990000");
+        }
 
     }
 
+    /**
+     * 
+     * @param positions
+     */
     public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #990000");
+        }
 
     }
 
@@ -274,27 +295,30 @@ public class BattleController {
             node.setStyle(null);
         }
     }
+
     /**
      * 
      * @param positions
      */
     public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
         for (final Pair<Integer, Integer> p : positions) {
             final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
             btn.setStyle("-fx-color : #0099cc");
         }
     }
 
-    public void updatePosition(final Pair<Integer, Integer> newPos, final int identifier) {
-        // the new button
-        final Button btn = getButton(battlegrid, newPos.getValue(), newPos.getKey());
-        for (final Node node : battlegrid.getChildren()) {
-            if (Integer.parseInt(node.getId()) == identifier) {
-                // the old button
-                final Button oldBtn = (Button) node;
-                btn.setGraphic(oldBtn.getGraphic());
-                oldBtn.setGraphic(null);
-            }
-        }
+    /**
+     * 
+     * @param newPos
+     * @param oldPos
+     */
+    public void updatePosition(final Pair<Integer, Integer> newPos, final Pair<Integer, Integer> oldPos) {
+        final Button newBtn = getButton(battlegrid, newPos.getValue(), newPos.getKey());
+        final Button oldBtn = getButton(battlegrid, oldPos.getValue(), oldPos.getKey());
+        newBtn.setGraphic(oldBtn.getGraphic());
+        oldBtn.setGraphic(null);
     }
 }

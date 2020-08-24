@@ -212,16 +212,59 @@ public interface View {
      */
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
+    /**
+     * 
+     * @param name
+     * @param maxHp
+     * @param attack
+     * @param defence
+     * @param movementRange
+     * @param attackRange
+     * @param hpc
+     */
     void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
             String attackRange, HeroPickerController hpc);
 
+    /**
+     * 
+     * @param string
+     * @param string2
+     * @param string3
+     * @param string4
+     * @param string5
+     * @param string6
+     * @param string7
+     * @param bc
+     */
     void showGameSelectionInfo(String string, String string2, String string3, String string4, String string5,
             String string6, String string7, BattleController bc);
 
+    /**
+     * 
+     * @param string
+     * @param string2
+     * @param string3
+     * @param string4
+     * @param string5
+     * @param string6
+     * @param string7
+     * @param bc
+     */
     void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
             String string6, String string7, BattleController bc);
 
-    void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> newPos);
+    /**
+     * 
+     * @param bc
+     * @param newPos
+     * @param oldPos
+     */
+    void updateEntityPosition(BattleController bc, Pair<Integer, Integer> newPos, Pair<Integer, Integer> oldPos);
 
+    /**
+     * 
+     * @param bc
+     * @param turn
+     */
     void updateGameTurn(BattleController bc, String turn);
 }

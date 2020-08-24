@@ -1,5 +1,6 @@
 package uicontrollers;
 
+import java.util.List;
 import java.util.Map;
 
 import controller.ControllerDummy;
@@ -223,5 +224,19 @@ public class BattleController {
     
     public void updateTurn(final String turn) {
         this.playerTurn.setText(turn);
+    }
+    
+    public void cursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        
+    }
+    
+    public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        
+    }
+    public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        
+    }
+    public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        
     }
 }

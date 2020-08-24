@@ -136,23 +136,23 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-
+    public void showSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+        bc.selectionAttackCandidates(positions);
     }
 
     @Override
-    public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-
+    public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+        bc.selectionMovementCandidates(positions);
     }
 
     @Override
-    public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-
+    public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+        bc.cursorSelectionAttackCandidates(positions);
     }
 
     @Override
-    public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-
+    public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+        bc.cursorSelectionMovementCandidates(positions);
     }
 
     @Override

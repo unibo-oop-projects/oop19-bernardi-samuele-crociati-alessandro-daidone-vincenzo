@@ -174,7 +174,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hero can attack
      */
-    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the selected hero can
@@ -183,7 +183,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hero can move
      */
-    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the hero hovered by the
@@ -192,7 +192,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hovered hero can attack
      */
-    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the hero hovered by the
@@ -201,7 +201,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hovered hero can move
      */
-    void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+    void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
             String attackRange, HeroPickerController hpc);

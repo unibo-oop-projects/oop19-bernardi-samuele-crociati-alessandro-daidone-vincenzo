@@ -308,17 +308,17 @@ public final class ControllerDummy implements Controller {
                 }
             } else {
                 this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
-
             }
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             break;
-        case ATTACKED_ENTITY:
+        case ATACK_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
             for (final Entity e : this.m.getAliveEntities()) {
                 aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
             }
+            this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             this.v.drawAliveEntities(aliveEntities, bc);
             break;
         default:

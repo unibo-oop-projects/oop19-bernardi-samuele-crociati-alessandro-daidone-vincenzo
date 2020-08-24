@@ -8,6 +8,7 @@ import java.util.Optional;
 import javafx.util.Pair;
 import model.entities.Entity;
 import model.entities.Hero;
+import model.entities.Obstacle;
 import model.utilities.ActionPerformed;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
@@ -45,6 +46,13 @@ public interface Model {
     List<Hero> getTeamTwo();
 
     /**
+     * Returns obstacles in the game.
+     *
+     * @return List of obstacles
+     */
+    List<Obstacle> getObstacles();
+
+    /**
      *
      * @return true if team one is full
      */
@@ -75,6 +83,14 @@ public interface Model {
      * @throws TeamAlreadyFullException
      */
     void addToTeamTwo(Hero hero) throws TeamAlreadyFullException, MismatchedPlayerTurnException;
+
+    /**
+     * Adds an obstacle to the list of obstacles.
+     * 
+     * @param obstacle
+     *            the obstacle to add
+     */
+    void addObstacle(Obstacle obstacle);
 
     /**
      * Removes the specified hero from team one if it's present.

@@ -17,11 +17,14 @@ public final class Teams {
     }
 
     public static boolean isTeamExhausted(final List<Hero> team) {
-        final List<Hero> aliveMembers = getAliveMembersInTeam(team);
-        return aliveMembers.stream()
+        return getAliveMembersInTeam(team).stream()
                 .filter(h -> h.getAttackStatus().equals(AttackStatus.EXHAUSTED)
                         && h.getMovementStatus().equals(MovementStatus.EXHAUSTED))
                 .count() == getAliveMembersInTeam(team).size();
+    }
+
+    public static boolean isTeamDead(final List<Hero> team) {
+        return getAliveMembersInTeam(team).stream().count() == 0;
     }
 
     public static void energizeAllTeam(final List<Hero> team) {

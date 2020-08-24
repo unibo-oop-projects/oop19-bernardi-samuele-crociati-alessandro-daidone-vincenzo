@@ -105,6 +105,9 @@ public class MapEditorController {
     private static final String SAVINGPATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "maps" + SEPARATOR;
 
+    private static final String ERRORMESSAGE = "ATTENZIONE!!!";
+    private static final String ERRORTITLE = "ERRORE";
+
     // Variabili locali ai fini del programma
     private int portals;
     private int indexR;
@@ -130,7 +133,7 @@ public class MapEditorController {
         boolean delete = false;
         if (e.getTarget() == btnSave) {
             final String s = txtMapName.getText();
-            if (!s.trim().isEmpty()) {
+            if (!s.isEmpty()) {
                 // Se viene cliccato il tasto Salva
                 // Creo il file dove scrivere la mappa da salvare
                 File myObj = new File(SAVINGPATH + txtMapName.getText() + ".txt");
@@ -168,8 +171,8 @@ public class MapEditorController {
                         // nel caso affermativo termino il ciclo
                         if (bottone.getId() == null) {
                             final Alert alert = new Alert(AlertType.ERROR);
-                            alert.setTitle("Error Dialog");
-                            alert.setHeaderText("ATTENZIONE!!!");
+                            alert.setTitle(ERRORTITLE);
+                            alert.setHeaderText(ERRORMESSAGE);
                             alert.setContentText("Alcune caselle risultano essere vuote o non assegnate!");
                             alert.showAndWait();
                             delete = true;
@@ -186,8 +189,8 @@ public class MapEditorController {
                     if (portalNo < 2) {
                         delete = true;
                         final Alert alert = new Alert(AlertType.ERROR);
-                        alert.setTitle("Error Dialog");
-                        alert.setHeaderText("ATTENZIONE!!!");
+                        alert.setTitle(ERRORTITLE);
+                        alert.setHeaderText(ERRORMESSAGE);
                         alert.setContentText("Un portale sembra non essere stato assegnato!");
                         alert.showAndWait();
                     }
@@ -197,8 +200,8 @@ public class MapEditorController {
                         myWriter.close();
                         if (!myObj.delete()) {
                             final Alert alert = new Alert(AlertType.ERROR);
-                            alert.setTitle("Error Dialog");
-                            alert.setHeaderText("ATTENZIONE!!!");
+                            alert.setTitle(ERRORTITLE);
+                            alert.setHeaderText(ERRORMESSAGE);
                             alert.setContentText("Errore nell'eliminazione del file!");
                             alert.showAndWait();
                         }
@@ -210,8 +213,8 @@ public class MapEditorController {
                 }
             } else {
                 final Alert alert = new Alert(AlertType.ERROR);
-                alert.setTitle("Error Dialog");
-                alert.setHeaderText("ATTENZIONE!!!");
+                alert.setTitle(ERRORTITLE);
+                alert.setHeaderText(ERRORMESSAGE);
                 alert.setContentText("Sembrerebbe che la tua mappa non abbia un nome!");
                 alert.showAndWait();
             }

@@ -19,7 +19,7 @@ public final class Hero extends EntityAbstract {
 
     @Override
     protected int calculateDamage(final int incomingDamage) {
-        return incomingDamage;
+        return incomingDamage - this.getDefense();
     }
 
 }

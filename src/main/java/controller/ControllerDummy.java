@@ -224,6 +224,7 @@ public final class ControllerDummy implements Controller {
             aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
         }
         this.v.drawAliveEntities(aliveEntities, bc);
+        this.v.changeGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 
     @Override

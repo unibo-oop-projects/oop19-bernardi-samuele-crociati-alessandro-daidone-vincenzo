@@ -30,7 +30,7 @@ public class BattleController {
     private GridPane battlegrid;
 
     private BattleController bc;
-    
+
     @FXML
     private Button endTurn;
 
@@ -217,26 +217,32 @@ public class BattleController {
         this.trgtMov.setText(movementType);
         this.trgtAtkType.setText(attackType);
     }
-    
+
     public void changeTurn() {
         ControllerDummy.getInstance().changeGameTurn(bc);
     }
-    
+
     public void updateTurn(final String turn) {
         this.playerTurn.setText(turn);
     }
-    
+
     public void cursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-border-color: #0099cc; -fx-border-width: 2px;");
+        }
         
     }
-    
+
     public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-        
+
     }
+
     public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
-        
+
     }
+
     public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-        
+
     }
 }

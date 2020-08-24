@@ -34,11 +34,31 @@ public final class Entities {
     /**
      * 
      */
+    public static final int INFO_ENTITYTYPE_POS = 5;
+    /**
+     * 
+     */
+    public static final int INFO_ENTITYSTATUS_POS = 6;
+    /**
+     * 
+     */
     public static final int INFO_MOVEMENTTYPE_POS = 7;
     /**
      * 
      */
     public static final int INFO_ATTACKTYPE_POS = 8;
+    /**
+     * 
+     */
+    public static final int INFO_ATTACKSTATUS_POS = 9;
+    /**
+     * 
+     */
+    public static final int INFO_MOVEMENTSTATUS_POS = 10;
+    /**
+     * 
+     */
+    public static final int INFO_POSITION_POS = 11;
 
     private Entities() {
     }

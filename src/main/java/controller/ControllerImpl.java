@@ -2,6 +2,7 @@ package controller;
 
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -84,31 +85,52 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void chooseArenaMap(final String name) {
+        int width = 0;
+        int height = 0;
+        int cells = 0;
+        String[] charArray = null;
         final List<TerrainType> arenaMap = new ArrayList<>();
         final File file = new File("/src/main/resources/" + name + ".txt");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while (reader.readLine() == null) {
-                final int height = (int) (reader.lines()).count();
-                final int width = (int) (reader.readLine().split(" ")).length;
-                final int elements = height * width;
-                this.m.generateArenaMap(arenaMap, height, width);
+                height = (int) (reader.lines()).count();
+                width = (int) (reader.readLine().split(" ")).length;
+                cells = height * width;
             }
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        /*
-         * final List<String> file = new ArrayList<>(); final Node b = new Node();
-         * String idnode; for (int index = 0; index < elements; index++) {
-         * b.setId(file.get(index)); idnode = b.getId(); if ("G".equals(idnode)) {
-         * arenaMap.add(TerrainType.EARTH); } if ("M".equals(idnode)) {
-         * arenaMap.add(TerrainType.MOUNTAIN); } if ("W".equals(idnode)) {
-         * arenaMap.add(TerrainType.WATER); } if ("P".equals(idnode)) {
-         * arenaMap.add(TerrainType.EARTH); } if ("W".equals(idnode)) {
-         * arenaMap.add(TerrainType.EARTH); } if ("T".equals(idnode)) {
-         * arenaMap.add(TerrainType.EARTH); } } final int cells = height * width; for
-         * (int i = 0; i < cells; i++) { arenaMap.add(TerrainType.EARTH); }
-         */
+        try (BufferedReader reader2 = new BufferedReader(new FileReader(file))) {
+            StringBuffer arrayModificabile = new StringBuffer();
+            String line;
+            while ((line = reader2.readLine()) != null) {
+                arrayModificabile.append(line);
+                // E E E E E\n M M M M M
+            }
+            line = arrayModificabile.toString();
+            //line.replace("\n", "");
+            charArray = line.split(" ");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        for (int i = 0; i < cells; i++) {
+            arenaMap.add(TerrainType.EARTH);
+            if ("E".equals(charArray[i])) {
+                arenaMap.add(TerrainType.EARTH); 
+            }
+            if ("M".equals(charArray[i])) {
+                arenaMap.add(TerrainType.MOUNTAIN); 
+            }
+            if ("W".equals(charArray[i])) {
+                arenaMap.add(TerrainType.WATER); 
+            }
+            if ("O".equals(charArray[i])) {
+                arenaMap.add(TerrainType.EARTH); 
+            }
+        }
+        this.m.generateArenaMap(arenaMap, height, width);
     }
 
     @Override

@@ -224,7 +224,7 @@ public final class ControllerDummy implements Controller {
             aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
         }
         this.v.drawAliveEntities(aliveEntities, bc);
-        this.v.changeGameTurn(bc, this.m.getGamePlayerTurn().toString());
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 
     @Override
@@ -310,6 +310,6 @@ public final class ControllerDummy implements Controller {
     @Override
     public void changeGameTurn(final BattleController bc) {
         this.m.changeGameTurn();
-        this.v.changeGameTurn(bc, this.m.getGamePlayerTurn().toString());
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 }

@@ -213,4 +213,6 @@ public interface View {
             String string6, String string7, BattleController bc);
 
     void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> pair);
+
+    void updateGameTurn(BattleController bc, String turn);
 }

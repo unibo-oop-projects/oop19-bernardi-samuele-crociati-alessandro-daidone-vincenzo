@@ -29,6 +29,9 @@ public class BattleController {
     private GridPane battlegrid;
 
     private BattleController bc;
+    
+    @FXML
+    private Button endTurn;
 
     @FXML
     private Label srcMaxHp;
@@ -212,5 +215,13 @@ public class BattleController {
         this.trgtDef.setText(defence);
         this.trgtMov.setText(movementType);
         this.trgtAtkType.setText(attackType);
+    }
+    
+    public void changeTurn() {
+        ControllerDummy.getInstance().changeGameTurn(bc);
+    }
+    
+    public void updateTurn(final String turn) {
+        this.playerTurn.setText(turn);
     }
 }

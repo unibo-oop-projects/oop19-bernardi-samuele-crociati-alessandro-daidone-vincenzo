@@ -182,4 +182,9 @@ public final class ViewImpl implements View {
             final Pair<Integer, Integer> pair) {
 
     }
+
+    @Override
+    public void updateGameTurn(BattleController bc,String turn) {
+       bc.updateTurn(turn); 
+    }
 }

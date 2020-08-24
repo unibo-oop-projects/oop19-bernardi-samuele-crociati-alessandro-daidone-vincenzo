@@ -347,10 +347,11 @@ public final class ModelImpl implements Model {
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
-                        .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
-                                || p.getKey() == oldCandidate.getKey() + 1)
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1))
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
                         .distinct().collect(Collectors.toList());
                 newCandidates.forEach((candidate) -> {
                     if (!attackCandidates.contains(candidate)) {
@@ -377,10 +378,11 @@ public final class ModelImpl implements Model {
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
-                        .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
-                                || p.getKey() == oldCandidate.getKey() + 1)
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1))
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
                         .distinct().collect(Collectors.toList());
                 newCandidates.forEach((candidate) -> {
                     if (!movementCandidates.contains(candidate)) {
@@ -414,10 +416,11 @@ public final class ModelImpl implements Model {
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
-                        .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
-                                || p.getKey() == oldCandidate.getKey() + 1)
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1))
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
                         .distinct().collect(Collectors.toList());
                 newCandidates.forEach((candidate) -> {
                     if (!attackCandidates.contains(candidate)) {
@@ -444,10 +447,11 @@ public final class ModelImpl implements Model {
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
-                        .filter(p -> (p.getKey() == oldCandidate.getKey() - 1
-                                || p.getKey() == oldCandidate.getKey() + 1)
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1))
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
                         .distinct().collect(Collectors.toList());
                 newCandidates.forEach((candidate) -> {
                     if (!movementCandidates.contains(candidate)) {

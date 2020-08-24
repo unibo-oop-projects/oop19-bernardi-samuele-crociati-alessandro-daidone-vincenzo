@@ -59,10 +59,11 @@ public abstract class EntityAbstract implements Entity {
 
     @Override
     public final List<String> getInfo() {
-        return new ArrayList<String>(Arrays.asList(new String[] { this.name, String.valueOf(this.maxHP),
-                String.valueOf(this.currentHP), String.valueOf(this.attack), String.valueOf(this.defense),
-                this.entityType.toString(), this.entityStatus.toString(), this.movementType.toString(),
-                this.attackType.toString(), this.position.toString() }));
+        return new ArrayList<String>(
+                Arrays.asList(new String[] { this.name, String.valueOf(this.maxHP), String.valueOf(this.currentHP),
+                        String.valueOf(this.attack), String.valueOf(this.defense), this.entityType.toString(),
+                        this.entityStatus.toString(), this.movementType.toString(), this.attackType.toString(),
+                        this.attackStatus.toString(), this.movementStatus.toString(), this.position.toString() }));
     }
 
     @Override

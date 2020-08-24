@@ -10,10 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
@@ -28,12 +25,9 @@ import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
 import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
-import uicontrollers.MapEditorController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
-    private static final int DUMMY_MAP_HEIGHT = 8;
-    private static final int DUMMY_MAP_WIDTH = 6;
     private static final String DUMMY_WARRIOR_NAME = "Warrior";
     private static final int DUMMY_WARRIOR_HP = 75;
     private static final int DUMMY_WARRIOR_ATTACK = 6;
@@ -91,7 +85,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void chooseArenaMap(final String name) {
         final List<TerrainType> arenaMap = new ArrayList<>();
-        File file = new File("/src/main/resources/" + name + ".txt");
+        final File file = new File("/src/main/resources/" + name + ".txt");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while (reader.readLine() == null) {
                 final int height = (int) (reader.lines()).count();
@@ -103,36 +97,18 @@ public final class ControllerImpl implements Controller {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-       /* final List<String> file = new ArrayList<>();
-        final Node b = new Node();
-        String idnode;
-        for (int index = 0; index < elements; index++) {
-            b.setId(file.get(index));
-            idnode = b.getId();
-            if ("G".equals(idnode)) { 
-                arenaMap.add(TerrainType.EARTH);
-            }
-            if ("M".equals(idnode)) {
-                arenaMap.add(TerrainType.MOUNTAIN);
-            }
-            if ("W".equals(idnode)) {
-                arenaMap.add(TerrainType.WATER);
-            }
-            if ("P".equals(idnode)) {
-                arenaMap.add(TerrainType.EARTH);
-            }
-            if ("W".equals(idnode)) {
-                arenaMap.add(TerrainType.EARTH);
-            }
-            if ("T".equals(idnode)) {
-                arenaMap.add(TerrainType.EARTH);
-            }
-        }
-        final int cells = height * width;
-        for (int i = 0; i < cells; i++) {
-            arenaMap.add(TerrainType.EARTH);
-        }
-        */
+        /*
+         * final List<String> file = new ArrayList<>(); final Node b = new Node();
+         * String idnode; for (int index = 0; index < elements; index++) {
+         * b.setId(file.get(index)); idnode = b.getId(); if ("G".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("M".equals(idnode)) {
+         * arenaMap.add(TerrainType.MOUNTAIN); } if ("W".equals(idnode)) {
+         * arenaMap.add(TerrainType.WATER); } if ("P".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("W".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("T".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } } final int cells = height * width; for
+         * (int i = 0; i < cells; i++) { arenaMap.add(TerrainType.EARTH); }
+         */
     }
 
     @Override
@@ -311,5 +287,11 @@ public final class ControllerImpl implements Controller {
         default:
             break;
         }
+    }
+
+    @Override
+    public void changeGameTurn(BattleController bc) {
+        // TODO Auto-generated method stub
+
     }
 }

@@ -71,8 +71,13 @@ public class HeroPickerController {
     /**
      * 
      * @param heroImages
+     *            List containing the name of the images for each hero pickable in
+     *            game
      * @param hpc
+     *            Controller of the scene
+     * 
      * @param initialPlayerTurn
+     *            String rappresenting the first player to pick
      */
     public void initData(final List<String> heroImages, final HeroPickerController hpc,
             final String initialPlayerTurn) {
@@ -118,6 +123,7 @@ public class HeroPickerController {
     /**
      * 
      * @param e
+     *            event of the button clicked
      */
     public void heroClick(final ActionEvent e) {
         final HeroButton btnSource = (HeroButton) e.getSource();
@@ -127,7 +133,9 @@ public class HeroPickerController {
     /**
      * 
      * @param btnSource
+     *            the button used to check if it's focused or not
      * @param newVal
+     * 
      * @param columns
      */
     public void heroFocusChanged(final Button btnSource, final Boolean newVal, final int columns) {
@@ -143,6 +151,7 @@ public class HeroPickerController {
     /**
      * 
      * @param btnSource
+     *            button used to check if it's hovered by the cursor
      * @param columns
      */
     public void heroHover(final Button btnSource, final int columns) {

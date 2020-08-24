@@ -19,7 +19,7 @@ public class HeroPickerScene extends Scene {
      * @param heroPool
      *            the list of the paths of the hero images
      * @param hpc
-     *            the controller
+     *            the controller of the scene
      * @param initialPlayerTurn
      *            the initial player turn
      */

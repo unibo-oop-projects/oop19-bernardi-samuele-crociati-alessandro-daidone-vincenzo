@@ -8,13 +8,9 @@ import javafx.fxml.FXML;
  * 
  */
 public class MainMenuController {
-    @FXML
-    private void start1PGame() { // NOPMD
-        // ControllerDummy.getInstance().getView().showPickerScreen();
-    }
 
     @FXML
-    private void start2PGame() { // NOPMD
+    private void startGame() { // NOPMD
         ControllerDummy.getInstance().loadMapNames();
     }
 

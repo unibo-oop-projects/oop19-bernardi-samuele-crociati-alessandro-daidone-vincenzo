@@ -294,7 +294,7 @@ public final class ControllerDummy implements Controller {
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
-            this.v.updateEntityPosition(bc, identifier, this.m.getGameCursorSelectionPosition());
+            this.v.updateEntityPosition(bc, this.m.getGameCursorSelectionPosition(), this.m.getOldGameSelection());
             final List<String> movedHeroInfo = this.m.getGameSelectionInfo();
             if (!Objects.isNull(movedHeroInfo)) {
                 if (!movedHeroInfo.isEmpty()) {

@@ -52,9 +52,9 @@ public final class ControllerImpl implements Controller {
         File folder = new File("src/resources/maps/definitions");
         File[] listOfFiles = folder.listFiles();
         for (int i = 0; i < listOfFiles.length; i++) {
-          if (listOfFiles[i].isFile()) {
-            mapNames.add(listOfFiles[i].getName());
-          }
+            if (listOfFiles[i].isFile()) {
+                mapNames.add(listOfFiles[i].getName());
+            }
         }
         this.v.showPrePickerScreen(mapNames);
     }
@@ -113,7 +113,7 @@ public final class ControllerImpl implements Controller {
                 // E E E E E\n M M M M M
             }
             line = arrayModificabile.toString();
-            //line.replace("\n", "");
+            // line.replace("\n", "");
             charArray = line.split(" ");
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -123,16 +123,16 @@ public final class ControllerImpl implements Controller {
         for (int i = 0; i < cells; i++) {
             arenaMap.add(TerrainType.EARTH);
             if ("E".equals(charArray[i])) {
-                arenaMap.add(TerrainType.EARTH); 
+                arenaMap.add(TerrainType.EARTH);
             }
             if ("M".equals(charArray[i])) {
-                arenaMap.add(TerrainType.MOUNTAIN); 
+                arenaMap.add(TerrainType.MOUNTAIN);
             }
             if ("W".equals(charArray[i])) {
-                arenaMap.add(TerrainType.WATER); 
+                arenaMap.add(TerrainType.WATER);
             }
             if ("O".equals(charArray[i])) {
-                arenaMap.add(TerrainType.EARTH); 
+                arenaMap.add(TerrainType.EARTH);
             }
         }
         this.m.generateArenaMap(arenaMap, height, width);
@@ -302,7 +302,7 @@ public final class ControllerImpl implements Controller {
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
-            this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
+            this.v.updateEntityPosition(bc, this.m.getGameSelectionPosition().get(), this.m.getOldGameSelection());
             break;
         case ATTACKED_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();

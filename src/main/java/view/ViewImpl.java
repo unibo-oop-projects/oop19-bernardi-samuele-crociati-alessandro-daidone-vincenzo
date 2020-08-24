@@ -184,7 +184,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updateGameTurn(BattleController bc,String turn) {
+    public void updateGameTurn(BattleController bc, String turn) {
        bc.updateTurn(turn); 
     }
 }

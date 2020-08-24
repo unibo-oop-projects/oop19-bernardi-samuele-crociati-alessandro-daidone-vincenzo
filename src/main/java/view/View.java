@@ -227,31 +227,33 @@ public interface View {
 
     /**
      * 
-     * @param string
-     * @param string2
-     * @param string3
-     * @param string4
-     * @param string5
-     * @param string6
-     * @param string7
+     * @param name
+     * @param maxHP
+     * @param currentHP
+     * @param attack
+     * @param defence
+     * @param movementType
+     * @param attackType
+     * @param attackStatus
      * @param bc
      */
-    void showGameSelectionInfo(String string, String string2, String string3, String string4, String string5,
-            String string6, String string7, BattleController bc);
+    void showGameSelectionInfo(String name, String maxHP, String currentHP, String attack, String defence,
+            String movementType, String attackType, final String attackStatus, final String movementStatus, BattleController bc);
 
     /**
      * 
-     * @param string
-     * @param string2
-     * @param string3
-     * @param string4
-     * @param string5
-     * @param string6
-     * @param string7
+     * @param name
+     * @param maxHP
+     * @param currentHP
+     * @param attack
+     * @param defence
+     * @param movementType
+     * @param attackType
+     * @param attackStatus
      * @param bc
      */
-    void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
-            String string6, String string7, BattleController bc);
+    void showGameCursorInfo(String name, String maxHP, String currentHP, String attack, String defence,
+            String movementType, String attackType, final String attackStatus, final String movementStatus, BattleController bc);
 
     /**
      * 

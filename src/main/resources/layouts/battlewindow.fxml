@@ -35,7 +35,7 @@
       </GridPane>
    </center>
    <bottom>
-      <HBox BorderPane.alignment="CENTER">
+      <HBox BorderPane.alignment="BOTTOM_RIGHT">
          <children>
             <Button fx:id="endTurn" mnemonicParsing="false" onMouseClicked="#changeTurn" prefHeight="50.0" prefWidth="110.0" text="End Turn">
                <HBox.margin>
@@ -47,12 +47,14 @@
    <left>
       <VBox prefWidth="180.0" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Source" />
-            <Button mnemonicParsing="false" text="Button" />
+            <Label text="Source">
+               <font>
+                  <Font size="30.0" />
+               </font></Label>
             <GridPane>
               <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="113.0" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="85.0" minWidth="10.0" prefWidth="80.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="134.0" minWidth="10.0" prefWidth="99.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="85.0" minWidth="10.0" prefWidth="66.0" />
               </columnConstraints>
               <rowConstraints>
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -81,18 +83,23 @@
                   <Label text="Hero Name" />
                   <Label fx:id="srcName" GridPane.columnIndex="1" />
                   <Label text="Attack Status" GridPane.rowIndex="7" />
-                  <Label prefHeight="17.0" prefWidth="112.0" text="Movement Status" GridPane.rowIndex="8" />
+                  <Label prefHeight="17.0" prefWidth="107.0" text="Movement Status" GridPane.rowIndex="8" />
                   <Label fx:id="srcAtkStats" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                   <Label fx:id="srcMovStats" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                </children>
             </GridPane>
-         </children></VBox>
+         </children>
+         <padding>
+            <Insets left="15.0" />
+         </padding></VBox>
    </left>
    <right>
-      <VBox prefWidth="180.0" BorderPane.alignment="CENTER">
+      <VBox prefWidth="180.0">
          <children>
-            <Label text="Target" />
-            <Button mnemonicParsing="false" text="Button" />
+            <Label text="Target">
+               <font>
+                  <Font size="29.0" />
+               </font></Label>
             <GridPane>
                <children>
                   <Label text="Max Health" GridPane.rowIndex="1" />
@@ -130,7 +137,13 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
             </GridPane>
-         </children></VBox>
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets left="15.0" />
+         </padding></VBox>
    </right>
    <top>
       <Label fx:id="playerTurn" BorderPane.alignment="CENTER">

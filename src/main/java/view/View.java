@@ -47,10 +47,15 @@ public interface View {
     void showGameScreen(Pair<Integer, Integer> p);
 
     /**
-     * Show the editor screen.
+     * Show the Map editor screen.
      */
     void showEditorScreen();
 
+    /**
+     * Show the Character editor screen.
+     */
+    void showCharacterEditorScreen();
+    
     /**
      * Show the screen of the endgame.
      */

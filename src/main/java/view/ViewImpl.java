@@ -76,6 +76,18 @@ public final class ViewImpl implements View {
     }
 
     @Override
+    public void showCharacterEditorScreen() {
+        try {
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/pgeditor.fxml"));
+            final Parent root = loader.load();
+            final Scene pgEditorScene = new CharacterEditorScene(root, loader.getController());
+            MainWindow.getStage().setScene(pgEditorScene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
     public void showEndgameScreen() {
 
     }

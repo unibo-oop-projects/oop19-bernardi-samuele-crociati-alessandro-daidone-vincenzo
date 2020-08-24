@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.swing.JFileChooser;
-import javax.swing.filechooser.FileNameExtensionFilter;
-
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -30,6 +27,8 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
 
 public class MapEditorController {
 
@@ -98,6 +97,8 @@ public class MapEditorController {
     private int prevC;
 
     private MapEditorController mec;
+
+    private String separator = System.getProperty("file.separator");
 
     /**
      * 
@@ -191,15 +192,15 @@ public class MapEditorController {
             }
         }
         if (e.getTarget() == btnImport) {
-            final JFileChooser fileChooser = new JFileChooser();
-            fileChooser.setDialogTitle("Seleziona mappa");
-            // fileChooser.setInitialDirectory("/maps");
-            final FileNameExtensionFilter filter = new FileNameExtensionFilter("TEXT FILES", "txt", "text");
-            fileChooser.setFileFilter(filter);
-            fileChooser.setCurrentDirectory(new File("./resources/maps"));
-            final int returnVal = fileChooser.showOpenDialog(null);
-            if (returnVal == JFileChooser.APPROVE_OPTION) {
-                final File file = fileChooser.getSelectedFile();
+            final FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Seleziona mappa");
+            fileChooser.setInitialDirectory(
+                    new File("." + separator + "src" + separator + "main" + separator + "resources" + separator + "maps"));
+            fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
+
+            File file = fileChooser.showOpenDialog(null);
+            if (file != null) {
+
                 try (BufferedReader read = new BufferedReader(new FileReader(file))) {
                     final List<String> line = new ArrayList<>();
                     String fileline;
@@ -219,6 +220,8 @@ public class MapEditorController {
                     e1.printStackTrace();
                     System.out.println("Errore nella lettura del file");
                 }
+            } else {
+                System.out.println("Nessun file di import selezionato");
             }
         }
         if (e.getTarget() == btnQuit) {

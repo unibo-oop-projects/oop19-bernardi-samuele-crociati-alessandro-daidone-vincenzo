@@ -29,6 +29,11 @@ public class MainMenuController {
     }
 
     @FXML
+    private void openCharacterEditor() { // NOPMD
+        ControllerDummy.getInstance().getView().showCharacterEditorScreen();
+    }
+
+    @FXML
     private void exitGame() { // NOPMD
         Runtime.getRuntime().exit(0);
     }

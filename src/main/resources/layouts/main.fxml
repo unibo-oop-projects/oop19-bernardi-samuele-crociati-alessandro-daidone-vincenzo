@@ -47,6 +47,13 @@
 						<Insets bottom="10.0" />
 					</VBox.margin>
 				</Button>
+				<Button fx:id="btnPgEditor" mnemonicParsing="false"
+					prefHeight="57.0" prefWidth="230.0" text="Pg Editor"
+					onMouseClicked="#openCharacterEditor">
+					<VBox.margin>
+						<Insets bottom="10.0" />
+					</VBox.margin>
+				</Button>
 				<Button fx:id="btnSettings" mnemonicParsing="false"
 					onMouseClicked="#openSettings" prefHeight="57.0" prefWidth="230.0"
 					text="Settings">

@@ -1,0 +1,6 @@
+Nome: PROVA
+Forza: 25
+Salute: 25
+Difesa: 20
+MovementType: FEET
+AttackType: SWORD

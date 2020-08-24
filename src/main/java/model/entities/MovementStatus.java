@@ -10,11 +10,11 @@ public enum MovementStatus {
     /**
      * Hero can move.
      */
-    IDLE("IDLE"),
+    AVAILABLE(Constants.DEFAULT_AVAILABLE_TEXT),
     /**
      * Hero is exhausted from moving.
      */
-    EXHAUSTED("EXHAUSTED");
+    EXHAUSTED(Constants.DEFAULT_EXHAUSTED_TEXT);
 
     private String text;
 
@@ -22,13 +22,13 @@ public enum MovementStatus {
         this.text = text;
     }
 
-    /**
-     * Returns a string representation of the enumerator.
-     * 
-     * @return the string representing the enumerator status
-     */
     @Override
     public String toString() {
         return this.text;
+    }
+
+    private static class Constants {
+        public static final String DEFAULT_AVAILABLE_TEXT = "Available";
+        public static final String DEFAULT_EXHAUSTED_TEXT = "Exhausted";
     }
 }

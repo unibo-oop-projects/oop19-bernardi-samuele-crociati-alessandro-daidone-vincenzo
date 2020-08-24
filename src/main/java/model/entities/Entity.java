@@ -6,7 +6,6 @@ package model.entities;
 import java.util.List;
 
 import javafx.util.Pair;
-import utilities.EntityStatus;
 
 /**
  * This is an Entity.
@@ -26,7 +25,7 @@ public interface Entity {
     /**
      * Returns the info of this entity.
      * 
-     * @return a list of infos about the entity
+     * @return a list of information about the entity
      */
 
     List<String> getInfo();
@@ -114,13 +113,13 @@ public interface Entity {
 
     /**
      * 
-     * @return wether movement is exhausted or not.
+     * @return whether movement is exhausted or not.
      */
     boolean isMovementExhausted();
 
     /**
      * 
-     * @return wether attack is exhausted or not
+     * @return whether attack is exhausted or not
      */
     boolean isAttackExhausted();
 

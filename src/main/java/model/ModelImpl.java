@@ -17,16 +17,15 @@ import javafx.util.Pair;
 import model.entities.AttackStatus;
 import model.entities.AttackType;
 import model.entities.Entity;
+import model.entities.EntityStatus;
 import model.entities.Hero;
 import model.entities.MovementStatus;
 import model.entities.MovementType;
 import model.entities.Teams;
 import model.utilities.ActionPerformed;
-import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
-import utilities.EntityStatus;
 
 public final class ModelImpl implements Model {
     private static final int DEFAULT_MAP_HEIGTH = 8;
@@ -47,7 +46,6 @@ public final class ModelImpl implements Model {
     private Optional<Pair<Integer, Integer>> gameSelectionPosition;
     private Pair<Integer, Integer> oldGameSelection;
     private Pair<Integer, Integer> gameCursorPosition;
-    private ModelStatus modelStatus;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
 
     public ModelImpl() {
@@ -71,7 +69,6 @@ public final class ModelImpl implements Model {
         this.oldGameSelection = new Pair<>(0, 0);
         this.gameCursorPosition = new Pair<>(0, 0);
         this.gameSelectionPosition = Optional.empty();
-        this.modelStatus = ModelStatus.ACTIVE;
         this.arenaMap = new HashMap<>();
     }
 
@@ -193,11 +190,6 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public ModelStatus getModelStatus() {
-        return this.modelStatus;
-    }
-
-    @Override
     public Map<Pair<Integer, Integer>, TerrainType> getArenaMap() {
         return new HashMap<>(this.arenaMap);
     }
@@ -303,7 +295,7 @@ public final class ModelImpl implements Model {
                     return ActionPerformed.ATTACKED_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
-                    return ActionPerformed.DESELECT_ENTITY;
+                    return ActionPerformed.UNSELECT_ENTITY;
                 }
             } else {
                 final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
@@ -329,7 +321,7 @@ public final class ModelImpl implements Model {
                     return ActionPerformed.MOVE_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
-                    return ActionPerformed.DESELECT_ENTITY;
+                    return ActionPerformed.UNSELECT_ENTITY;
                 }
             }
         }

@@ -279,16 +279,16 @@ public final class ModelImpl implements Model {
 
     @Override
     public ActionPerformed selectGameCursorSelection() {
-        final Optional<Entity> selectedEntity = this.getAliveEntities().stream()
+        final Optional<Entity> cursorEntity = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
-        if (selectedEntity.isPresent()) {
+        if (cursorEntity.isPresent()) {
             if (this.gameSelectionPosition.isPresent()) {
-                if (this.canBeFought(selectedEntity.get().getPosition())) {
-                    selectedEntity.get()
+                if (this.canBeFought(cursorEntity.get().getPosition())) {
+                    cursorEntity.get()
                             .loseHP(this.getAliveEntities().stream()
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
                                     .get().getAttack());
-                    selectedEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
+                    cursorEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
@@ -299,20 +299,20 @@ public final class ModelImpl implements Model {
                 }
             } else {
                 final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
-                        ? this.team1.contains(selectedEntity.get())
-                        : this.team2.contains(selectedEntity.get());
+                        ? this.team1.contains(cursorEntity.get())
+                        : this.team2.contains(cursorEntity.get());
                 if (isPickable) {
-                    this.setGameSelectionPosition(selectedEntity.get().getPosition());
+                    this.setGameSelectionPosition(cursorEntity.get().getPosition());
                     return ActionPerformed.SELECT_ENTITY;
                 }
             }
         } else {
             if (this.gameSelectionPosition.isPresent()) {
                 if (this.canBeMovedTo(this.gameCursorPosition)) {
-                    this.getAliveEntities().stream()
-                            .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
-                            .move(this.gameCursorPosition);
-                    selectedEntity.get().setMovementStatus(MovementStatus.EXHAUSTED);
+                    final Entity selectionEntity = this.getAliveEntities().stream()
+                            .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
+                    selectionEntity.move(this.gameCursorPosition);
+                    selectionEntity.setMovementStatus(MovementStatus.EXHAUSTED);
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }

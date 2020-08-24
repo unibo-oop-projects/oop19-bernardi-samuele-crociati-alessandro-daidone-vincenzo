@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  * 
  */
 public final class MainWindow extends Application {
-    private static final int PROPORTION = 3;
+    private static final int PROPORTION = 2;
     private static Stage pStage;
     private static Scene pScene;
 

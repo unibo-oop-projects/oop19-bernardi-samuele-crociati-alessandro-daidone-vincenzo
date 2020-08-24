@@ -49,8 +49,8 @@ public final class ControllerImpl implements Controller {
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
         /* Leggo Tutti i Nomi delle Mappe da resources/maps/definitions */
-        File folder = new File("src/resources/maps/definitions");
-        File[] listOfFiles = folder.listFiles();
+        final File folder = new File("src/resources/maps/definitions");
+        final File[] listOfFiles = folder.listFiles();
         for (int i = 0; i < listOfFiles.length; i++) {
             if (listOfFiles[i].isFile()) {
                 mapNames.add(listOfFiles[i].getName());
@@ -106,7 +106,7 @@ public final class ControllerImpl implements Controller {
             e.printStackTrace();
         }
         try (BufferedReader reader2 = new BufferedReader(new FileReader(file))) {
-            StringBuffer arrayModificabile = new StringBuffer();
+            final StringBuffer arrayModificabile = new StringBuffer();
             String line;
             while ((line = reader2.readLine()) != null) {
                 arrayModificabile.append(line);
@@ -135,7 +135,7 @@ public final class ControllerImpl implements Controller {
                 arenaMap.add(TerrainType.EARTH);
             }
             if ("T".equals(charArray[i])) {
-                arenaMap.add(TerrainType.EARTH); 
+                arenaMap.add(TerrainType.EARTH);
             }
         }
         this.m.generateArenaMap(arenaMap, height, width);

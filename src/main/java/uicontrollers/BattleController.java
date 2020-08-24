@@ -79,6 +79,18 @@ public class BattleController {
     private Label trgtAtkType;
 
     @FXML
+    private Label trgtMovStats;
+
+    @FXML
+    private Label trgtAtkStats;
+
+    @FXML
+    private Label srcMovStats;
+
+    @FXML
+    private Label srcAtkStats;
+
+    @FXML
     private Label playerTurn;
 
     /**

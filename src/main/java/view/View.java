@@ -173,6 +173,7 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hero can attack
+     * @param bc
      */
     void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -182,6 +183,7 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hero can move
+     * @param bc
      */
     void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -191,6 +193,7 @@ public interface View {
      *
      * @param positions
      *            list of position of the cells where the hovered hero can attack
+     * @param bc
      */
     void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -200,6 +203,7 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hovered hero can move
+     * @param bc
      */
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 

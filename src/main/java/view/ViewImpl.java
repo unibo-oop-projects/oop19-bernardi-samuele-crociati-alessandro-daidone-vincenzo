@@ -141,17 +141,20 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+    public void showSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions,
+            final BattleController bc) {
         bc.selectionMovementCandidates(positions);
     }
 
     @Override
-    public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+    public void showCursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions,
+            final BattleController bc) {
         bc.cursorSelectionAttackCandidates(positions);
     }
 
     @Override
-    public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions, final BattleController bc) {
+    public void showCursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions,
+            final BattleController bc) {
         bc.cursorSelectionMovementCandidates(positions);
     }
 
@@ -171,9 +174,8 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showGameCursorInfo(final String name, final String maxHP, final String currentHP,
-            final String attack, final String defence, final String movementType, final String attackType,
-            final BattleController bc) {
+    public void showGameCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
+            final String defence, final String movementType, final String attackType, final BattleController bc) {
         bc.showCursorInfo(name, maxHP, currentHP, attack, defence, movementType, attackType);
     }
 
@@ -184,7 +186,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updateGameTurn(BattleController bc, String turn) {
-       bc.updateTurn(turn); 
+    public void updateGameTurn(final BattleController bc, final String turn) {
+        bc.updateTurn(turn);
     }
 }

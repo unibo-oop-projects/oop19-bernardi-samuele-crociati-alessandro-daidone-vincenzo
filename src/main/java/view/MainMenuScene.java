@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 
 public class MainMenuScene extends Scene {
 
-    public MainMenuScene(Parent root) {
+    public MainMenuScene(final Parent root) {
         super(root);
     }
 

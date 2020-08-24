@@ -8,11 +8,11 @@ package model;
  */
 public enum PlayerTurn {
     /**
-     * .
+     * Represent player one's turn.
      */
     PLAYER_ONE(Constants.DEFAULT_PLAYER_ONE_TEXT),
     /**
-     * .
+     * Represent player two's turn.
      */
     PLAYER_TWO(Constants.DEFAULT_PLAYER_TWO_TEXT);
 

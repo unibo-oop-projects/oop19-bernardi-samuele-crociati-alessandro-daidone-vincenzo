@@ -243,6 +243,8 @@ public final class ControllerDummy implements Controller {
                 this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
                         heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
                         heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+                this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates());
+                this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates());
             }
 
         } else {

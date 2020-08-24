@@ -229,9 +229,9 @@ public class BattleController {
     public void cursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         for (final Pair<Integer, Integer> p : positions) {
             final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
-            btn.setStyle("-fx-border-color: #0099cc; -fx-border-width: 2px;");
+            btn.setStyle("-fx-color : #0099cc");
+            
         }
-        
     }
 
     public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
@@ -243,6 +243,9 @@ public class BattleController {
     }
 
     public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
-
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #0099cc");
+        }
     }
 }

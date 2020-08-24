@@ -55,7 +55,7 @@ public interface View {
      * Show the Character editor screen.
      */
     void showCharacterEditorScreen();
-    
+
     /**
      * Show the screen of the endgame.
      */

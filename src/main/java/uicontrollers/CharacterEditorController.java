@@ -1,9 +1,5 @@
 package uicontrollers;
 
-import model.entities.AttackType;
-import model.entities.Entities;
-import model.entities.MovementType;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -37,6 +33,9 @@ import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 //import model.CharacterModel;
+import model.entities.AttackType;
+import model.entities.Entities;
+import model.entities.MovementType;
 
 public class CharacterEditorController implements Initializable {
 
@@ -125,10 +124,10 @@ public class CharacterEditorController implements Initializable {
     private static final MovementType ARCH_MOVTYPE = MovementType.FEET;
     private static final AttackType ARCH_ATKTYPE = AttackType.BOW;
 
-    private List<MovementType> movTypes = Entities.getAllMovementTypes();
-    private List<AttackType> atkTypes = Entities.getAllAttackTypes();
+    private final List<MovementType> movTypes = Entities.getAllMovementTypes();
+    private final List<AttackType> atkTypes = Entities.getAllAttackTypes();
 
-    private String separator = System.getProperty("file.separator");
+    private final String separator = System.getProperty("file.separator");
 
     // private Main main;
 
@@ -163,6 +162,7 @@ public class CharacterEditorController implements Initializable {
         }
     }
 
+    @Override
     public final void initialize(final URL arg0, final ResourceBundle arg1) {
         /*
          * addClass("Warrior", WarriorDescription); addClass("Mage", MageDescription);
@@ -189,7 +189,7 @@ public class CharacterEditorController implements Initializable {
     // }
 
     @FXML
-    private void handleButtonAction(final ActionEvent event) {
+    private void handleButtonAction(final ActionEvent event) { // NOPMD
         System.out.println("ButtonPushed received");
         if (event.getTarget() == btnMinusStrenght) {
             decreaseStat(txtForza);
@@ -219,19 +219,18 @@ public class CharacterEditorController implements Initializable {
         if (event.getTarget() == btnSave) {
 
             try {
-                if (!txtFPgName.getText().equals("") || txtFPgName.getText().isEmpty() || pgImage.getImage() != null) {
-                    File myObj = new File("src" 
-                                            + separator + "main" 
-                                                + separator + "resources" 
-                                                    + separator + "heroes" 
-                                                        + separator + txtFPgName.getText() + ".txt");
+                if (!"".equals(txtFPgName.getText()) || txtFPgName.getText().isEmpty() || pgImage.getImage() != null) {
+                    final File myObj = new File("src" + separator + "main" + separator + "resources" + separator
+                            + "heroes" + separator + txtFPgName.getText() + ".txt");
                     // String newFileName = "";
                     System.out.println("ho creato il file");
 
                     final FileWriter myWriter = new FileWriter(myObj);
                     System.out.println("Creato il filewriter");
 
-                    ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png", new File("." + separator + "src" + separator + "main" + separator + "resources" + separator + "heroes" + separator + txtFPgName.getText() + ".png"));
+                    ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png",
+                            new File("." + separator + "src" + separator + "main" + separator + "resources" + separator
+                                    + "heroes" + separator + txtFPgName.getText() + ".png"));
 
                     System.out.println("Immagine salvata correttamente");
                     // DA RIVEDERE PER RISOLVERE FATTO DELLA CLASSE
@@ -254,7 +253,7 @@ public class CharacterEditorController implements Initializable {
                     System.out.println("File closed");
 
                 } else {
-                    Alert alertName = new Alert(AlertType.WARNING);
+                    final Alert alertName = new Alert(AlertType.WARNING);
                     alertName.setTitle("Information Dialog");
                     alertName.setHeaderText(null);
                     alertName.setContentText("OPS, sembra che al tuo eroe manchi il nome o l'immagine!");
@@ -262,7 +261,7 @@ public class CharacterEditorController implements Initializable {
                     alertName.showAndWait();
                 }
             } catch (IOException e) {
-                Alert alert = new Alert(AlertType.INFORMATION);
+                final Alert alert = new Alert(AlertType.INFORMATION);
                 alert.setTitle("Information Dialog");
                 alert.setHeaderText(null);
                 alert.setContentText("OPS, qualcosa e' andato storto nel salvataggio del tuo eroe!");
@@ -282,48 +281,49 @@ public class CharacterEditorController implements Initializable {
             try {
 
                 // Inizializzo il FileChooser
-                FileChooser fileChooser = new FileChooser();
-                fileChooser.setInitialDirectory(new File("." + separator + "src" + separator + "main" + separator + "resources"));
+                final FileChooser fileChooser = new FileChooser();
+                fileChooser.setInitialDirectory(
+                        new File("." + separator + "src" + separator + "main" + separator + "resources"));
                 fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
-                //int returnVal = fileChooser.showOpenDialog(null);
-                File f = fileChooser.showOpenDialog(null);
+                // int returnVal = fileChooser.showOpenDialog(null);
+                final File f = fileChooser.showOpenDialog(null);
 
                 // se il file chooser ritorna un valore di approvazione posso lavorare al file
                 if (f != null) {
 
-                    BufferedReader br = new BufferedReader(new FileReader(f));
+                    final BufferedReader br = new BufferedReader(new FileReader(f));
                     // String words = line.replaceAll("\\s", "");
 
                     // Inizializzo quello che sar� il mio array di stringhe, ma non potendo sapere
                     // la lunghezza
                     // utilizzer� uno stringBuffer per poter aggiungere e rimuovere elementi String
                     // quando pi� mi pare e piace
-                    StringBuffer sb = new StringBuffer(); // constructs a string buffer with no characters
+                    final StringBuffer sb = new StringBuffer(); // constructs a string buffer with no characters
                     String line;
 
                     // Per ogni linea letta dal BufferedReader aggiungila nello string buffer
                     // Delimitando ogni linea dal new line.separator ovvero "%n" che aggiungo io
                     while ((line = br.readLine()) != null) {
                         sb.append(line); // appends line to string buffer
-                        sb.append(System.getProperty("line.separator"));
+                        sb.append(System.getProperty(separator));
                     }
                     br.close();
 
                     // A questo punto trasformiamo lo stringBuffer in un unica String : Oneline
-                    String oneline = sb.toString();
+                    final String oneline = sb.toString();
 
                     // Facciamo lo split su "\\s+" ovvero ogni carattere di white space come
                     // delimitatore
                     // E creiamo l'array stat dove inseriremo le statistiche del nostro personaggio
-                    String[] arrayString = oneline.split("\\s+");
+                    final String[] arrayString = oneline.split("\\s+");
                     String[] stat = new String[3];
                     int i = 0;
 
                     // Per ogni stringa all'interno dell'arrayString controlliamo se sia composta da
                     // numeri
                     // In caso affermativo lo inseriamo nell'array stat
-                    for (String s : arrayString) {
+                    for (final String s : arrayString) {
                         if (s.matches(".*\\d.*")) {
                             stat[i] = s;
                             i++;
@@ -356,38 +356,38 @@ public class CharacterEditorController implements Initializable {
                             alarmLaunch("Difesa");
                         }
                         /*
-                        if (Integer.parseInt(stat[3]) < MAXRANGE || Integer.parseInt(stat[3]) > MIN) {
-                            txtRange.setText(stat[3]);
-                        } else {
-                            alarmLaunch("Range");
-                        }*/
+                         * if (Integer.parseInt(stat[3]) < MAXRANGE || Integer.parseInt(stat[3]) > MIN)
+                         * { txtRange.setText(stat[3]); } else { alarmLaunch("Range"); }
+                         */
                     }
 
-                    //Vado ad assegnare il tipo di movimento
-                    for (MovementType mt : movTypes) {
-                        if ((arrayString[arrayString.length - 3]).equals(mt.toString())) {
+                    // Vado ad assegnare il tipo di movimento
+                    for (final MovementType mt : movTypes) {
+                        if (arrayString[arrayString.length - 3].equals(mt.toString())) {
                             cbMovType.setValue(mt);
                         }
                     }
-                    //Vado ad assegnare il tipo di attacco
-                    for (AttackType at : atkTypes) {
-                        if ((arrayString[arrayString.length - 1]).equals(at.toString())) {
+                    // Vado ad assegnare il tipo di attacco
+                    for (final AttackType at : atkTypes) {
+                        if (arrayString[arrayString.length - 1].equals(at.toString())) {
                             cbAtkType.setValue(at);
                         }
                     }
-                    //N.B. Ovviamente si presuppone che il file dato in input non sia stato modificato e/o creato da zero
-                    //     Nonostante alcuni controlli vengano comunque fatti per eventuali mal formattazioni del testo.
-                    //     Questo metodo non è infallibile!
+                    // N.B. Ovviamente si presuppone che il file dato in input non sia stato
+                    // modificato e/o creato da zero
+                    // Nonostante alcuni controlli vengano comunque fatti per eventuali mal
+                    // formattazioni del testo.
+                    // Questo metodo non è infallibile!
 
-
-                    File directoryname = new File("." + separator + "src" + separator + "main" + separator + "resources" + separator + "heroes");
-                    File[] list = directoryname.listFiles();
+                    final File directoryname = new File("." + separator + "src" + separator + "main" + separator
+                            + "resources" + separator + "heroes");
+                    final File[] list = directoryname.listFiles();
                     if (list != null) {
-                        for (File fil : list) {
+                        for (final File fil : list) {
                             System.out.println("Searching on " + directoryname.toString());
                             if ((arrayString[1] + ".png").equalsIgnoreCase(fil.getName())) {
                                 System.out.println("Image Founded correctly in: " + directoryname.toString());
-                                Image imageFounded = new Image(fil.toURI().toString());
+                                final Image imageFounded = new Image(fil.toURI().toString());
                                 pgImage.setImage(imageFounded);
                                 System.out.println(fil.getParentFile());
                             }
@@ -395,8 +395,8 @@ public class CharacterEditorController implements Initializable {
                     }
                 }
 
-            } catch (IOException E) {
-                Alert alert = new Alert(AlertType.WARNING);
+            } catch (IOException exc) {
+                final Alert alert = new Alert(AlertType.WARNING);
                 alert.setTitle("WARNING");
                 alert.setHeaderText(null);
                 alert.setContentText("OPS, qualcosa e' andato storto nell'import del tuo eroe!");
@@ -407,15 +407,15 @@ public class CharacterEditorController implements Initializable {
 
         if (event.getTarget() == btnLoad) {
 
-            FileChooser fileChooser = new FileChooser();
+            final FileChooser fileChooser = new FileChooser();
 
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Png files", "*.png"));
 
-            File f = fileChooser.showOpenDialog(null);
+            final File f = fileChooser.showOpenDialog(null);
 
             if (f != null) {
 
-                Image imageLoaded = new Image(f.toURI().toString());
+                final Image imageLoaded = new Image(f.toURI().toString());
 
                 pgImage.setImage(imageLoaded);
 
@@ -428,7 +428,7 @@ public class CharacterEditorController implements Initializable {
     }
 
     @FXML
-    private void radioButtonListener(final ActionEvent e) {
+    private void radioButtonListener(final ActionEvent e) { // NOPMD
         if (rbuttonWarrior.isSelected()) {
             this.setWarriorStat();
         }
@@ -465,7 +465,7 @@ public class CharacterEditorController implements Initializable {
     }
 
     private void alarmLaunch(final String errorType) {
-        Alert alert = new Alert(AlertType.WARNING);
+        final Alert alert = new Alert(AlertType.WARNING);
         alert.setTitle("WARNING");
         alert.setHeaderText(null);
         alert.setContentText("OPS, sembrerebbe che i tuoi punti " + errorType + " siano un po sbilanciati");
@@ -486,12 +486,10 @@ public class CharacterEditorController implements Initializable {
      * } }
      */
     private String getCharacterToString() {
-        return ("Nome: " + txtFPgName.getText() + System.getProperty("line.separator")
-                    + "Forza: " + txtForza.getText() + System.getProperty("line.separator")
-                          + "Salute: " + txtHP.getText() + System.getProperty("line.separator")
-                              + "Difesa: " + txtDefense.getText() + System.getProperty("line.separator")
-                                      + "MovementType: " + cbMovType.getValue() + System.getProperty("line.separator")
-                                             + "AttackType: " + cbAtkType.getValue());
+        return "Nome: " + txtFPgName.getText() + System.getProperty(separator) + "Forza: " + txtForza.getText()
+                + System.getProperty(separator) + "Salute: " + txtHP.getText() + System.getProperty(separator)
+                + "Difesa: " + txtDefense.getText() + System.getProperty(separator) + "MovementType: "
+                + cbMovType.getValue() + System.getProperty(separator) + "AttackType: " + cbAtkType.getValue();
 
     }
 

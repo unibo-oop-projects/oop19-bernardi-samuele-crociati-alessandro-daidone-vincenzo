@@ -10,4 +10,3 @@ public class CharacterEditorScene extends Scene {
         cec.initData(cec);
     }
 }
-

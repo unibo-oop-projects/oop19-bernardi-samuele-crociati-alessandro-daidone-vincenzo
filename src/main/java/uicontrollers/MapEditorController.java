@@ -98,7 +98,7 @@ public class MapEditorController {
 
     private MapEditorController mec;
 
-    private String separator = System.getProperty("file.separator");
+    private final String separator = System.getProperty("file.separator");
 
     /**
      * 
@@ -194,11 +194,11 @@ public class MapEditorController {
         if (e.getTarget() == btnImport) {
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Seleziona mappa");
-            fileChooser.setInitialDirectory(
-                    new File("." + separator + "src" + separator + "main" + separator + "resources" + separator + "maps"));
+            fileChooser.setInitialDirectory(new File(
+                    "." + separator + "src" + separator + "main" + separator + "resources" + separator + "maps"));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
-            File file = fileChooser.showOpenDialog(null);
+            final File file = fileChooser.showOpenDialog(null);
             if (file != null) {
 
                 try (BufferedReader read = new BufferedReader(new FileReader(file))) {

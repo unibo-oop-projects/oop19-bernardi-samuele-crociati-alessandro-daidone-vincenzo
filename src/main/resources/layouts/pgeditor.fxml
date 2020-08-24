@@ -137,7 +137,7 @@
                <children>
                   <TextField fx:id="txtFPgName" onAction="#handleButtonAction" promptText="INSERISCI QUI IL NOME">
                      <VBox.margin>
-                        <Insets bottom="10.0" right="30.0"/>
+                        <Insets bottom="10.0" right="10.0"/>
                      </VBox.margin></TextField>
                   <ImageView fx:id="pgImage" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
                   <Button fx:id="btnLoad" alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#handleButtonAction" text="LOAD" textAlignment="CENTER">

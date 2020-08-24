@@ -4,14 +4,13 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="720.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.MapEditorController">
@@ -45,6 +44,11 @@
          <left>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="150.0" spacing="20.0" BorderPane.alignment="CENTER">
                <children>
+                  <TextField fx:id="txtMapName" promptText="Nome Mappa">
+                     <VBox.margin>
+                        <Insets bottom="20.0" />
+                     </VBox.margin>
+                  </TextField>
                   <Label alignment="TOP_CENTER" contentDisplay="CENTER" text="BIOMI" textFill="#2a02ab">
                      <VBox.margin>
                         <Insets />
@@ -55,11 +59,11 @@
                         <ToggleGroup fx:id="GroupTiletype" />
                      </toggleGroup>
                   </RadioButton>
-                  <RadioButton fx:id="rbMountain" mnemonicParsing="false" text="Montagna" toggleGroup="$GroupTiletype"/>
-                  <RadioButton fx:id="rbWater" mnemonicParsing="false" text="Acqua" toggleGroup="$GroupTiletype"/>
-                  <RadioButton fx:id="rbObstacles" mnemonicParsing="false" text="Ostacolo" toggleGroup="$GroupTiletype"/>
-                  <RadioButton fx:id="rbSpawnT1" mnemonicParsing="false" text="Spawn T1" toggleGroup="$GroupTiletype"/>
-                  <RadioButton fx:id="rbObsacle2" mnemonicParsing="false" text="Ostacolo 2" toggleGroup="$GroupTiletype"/>
+                  <RadioButton fx:id="rbMountain" mnemonicParsing="false" text="Montagna" toggleGroup="$GroupTiletype" />
+                  <RadioButton fx:id="rbWater" mnemonicParsing="false" text="Acqua" toggleGroup="$GroupTiletype" />
+                  <RadioButton fx:id="rbObstacles" mnemonicParsing="false" text="Muro Orizzontale" toggleGroup="$GroupTiletype" />
+                  <RadioButton fx:id="rbSpawnT1" mnemonicParsing="false" text="Spawner" toggleGroup="$GroupTiletype" />
+                  <RadioButton fx:id="rbObsacle2" mnemonicParsing="false" text="Muro Verticale" toggleGroup="$GroupTiletype" />
                </children>
                <BorderPane.margin>
                   <Insets bottom="30.0" left="10.0" />
@@ -69,9 +73,9 @@
          <top>
             <HBox alignment="CENTER" prefHeight="70.0" prefWidth="200.0" spacing="100.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="btnSmallSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="Small"/>
-                  <Button fx:id="btnMediumSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="Medium"/>
-                  <Button fx:id="btnHighSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="High"/>
+                  <Button fx:id="btnSmallSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="Small" />
+                  <Button fx:id="btnMediumSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="Medium" />
+                  <Button fx:id="btnHighSize" mnemonicParsing="false" onAction="#eventButtonMapSize" text="High" />
                </children>
             </HBox>
          </top>

@@ -235,10 +235,11 @@ public interface View {
      * @param movementType
      * @param attackType
      * @param attackStatus
+     * @param movementStatus
      * @param bc
      */
     void showGameSelectionInfo(String name, String maxHP, String currentHP, String attack, String defence,
-            String movementType, String attackType, final String attackStatus, final String movementStatus, BattleController bc);
+            String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
 
     /**
      * 
@@ -250,10 +251,11 @@ public interface View {
      * @param movementType
      * @param attackType
      * @param attackStatus
+     * @param movementStatus
      * @param bc
      */
     void showGameCursorInfo(String name, String maxHP, String currentHP, String attack, String defence,
-            String movementType, String attackType, final String attackStatus, final String movementStatus, BattleController bc);
+            String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
 
     /**
      * 

@@ -246,7 +246,7 @@ public final class ControllerDummy implements Controller {
             }
 
         } else {
-            this.v.showGameCursorInfo("", "", "", "", "", "", "", bc);
+            this.v.showGameCursorInfo("", "", "", "", "", "", "", "", "", bc);
         }
     }
 
@@ -267,9 +267,8 @@ public final class ControllerDummy implements Controller {
                     heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
-                    heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
-                    heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
+                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
@@ -304,10 +303,12 @@ public final class ControllerDummy implements Controller {
                             movedHeroInfo.get(Entities.INFO_MAXHP_POS), movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
                             movedHeroInfo.get(Entities.INFO_ATTACK_POS), movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
                             movedHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                            movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS),
+                            movedHeroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
+                            movedHeroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
                 }
             } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
+                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
 
             }
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);

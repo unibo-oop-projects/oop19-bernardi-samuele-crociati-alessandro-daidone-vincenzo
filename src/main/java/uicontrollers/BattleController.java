@@ -210,9 +210,12 @@ public class BattleController {
      * @param defence
      * @param movementType
      * @param attackType
+     * @param attackStatus
+     * @param movementStatus
      */
     public void showSelectionInfo(final String name, final String maxHP, final String currentHP, final String attack,
-            final String defence, final String movementType, final String attackType, final String attackStatus, final String movementStatus) {
+            final String defence, final String movementType, final String attackType, final String attackStatus,
+            final String movementStatus) {
         this.srcName.setText(name);
         this.srcMaxHp.setText(maxHP);
         this.srcHp.setText(currentHP);
@@ -233,9 +236,12 @@ public class BattleController {
      * @param defence
      * @param movementType
      * @param attackType
+     * @param attackStatus
+     * @param movementStatus
      */
     public void showCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
-            final String defence, final String movementType, final String attackType, final String attackStatus, final String movementStatus) {
+            final String defence, final String movementType, final String attackType, final String attackStatus,
+            final String movementStatus) {
         this.trgtName.setText(name);
         this.trgtMaxHp.setText(maxHP);
         this.trgtHp.setText(currentHP);

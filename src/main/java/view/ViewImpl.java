@@ -181,7 +181,8 @@ public final class ViewImpl implements View {
     public void showGameSelectionInfo(final String name, final String maxHP, final String currentHP,
             final String attack, final String defence, final String movementType, final String attackType,
             final String attackStatus, final String movementStatus, final BattleController bc) {
-        bc.showSelectionInfo(name, maxHP, currentHP, attack, defence, movementType, attackType, attackStatus, movementStatus);
+        bc.showSelectionInfo(name, maxHP, currentHP, attack, defence, movementType, attackType, attackStatus,
+                movementStatus);
 
     }
 
@@ -189,7 +190,8 @@ public final class ViewImpl implements View {
     public void showGameCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
             final String defence, final String movementType, final String attackType, final String attackStatus,
             final String movementStatus, final BattleController bc) {
-        bc.showCursorInfo(name, maxHP, currentHP, attack, defence, movementType, attackType, attackStatus, movementStatus);
+        bc.showCursorInfo(name, maxHP, currentHP, attack, defence, movementType, attackType, attackStatus,
+                movementStatus);
     }
 
     @Override

@@ -239,8 +239,8 @@ public final class ControllerDummy implements Controller {
                 this.v.showGameCursorInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
                         heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS),
                         heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
-                        heroInfo.get(Entities.INFO_ATTACKTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS),
-                        heroInfo.get(Entities.INFO_ATTACKSTATUS_POS), bc);
+                        heroInfo.get(Entities.INFO_ATTACKTYPE_POS), heroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
+                        heroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
                 this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
                 this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
             }
@@ -267,13 +267,13 @@ public final class ControllerDummy implements Controller {
                     heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
+                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACKSTATUS_POS),
+                    heroInfoSelect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case UNSELECT_ENTITY:
-            // this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
             final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
             if (!Objects.isNull(heroInfoDeselect)) {
                 if (!heroInfoDeselect.isEmpty()) {
@@ -284,8 +284,8 @@ public final class ControllerDummy implements Controller {
                             heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
                             heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
                             heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
+                            heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS),
+                            heroInfoDeselect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
                 }
             } else {
                 this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);

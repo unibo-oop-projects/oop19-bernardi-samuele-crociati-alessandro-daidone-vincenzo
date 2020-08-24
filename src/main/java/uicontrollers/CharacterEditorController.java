@@ -29,7 +29,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
-//import model.CharacterModel;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
@@ -303,7 +302,7 @@ public class CharacterEditorController {
                     // Questo metodo non è infallibile!
 
                     final File directoryname = new File(SAVING_PATH);
-                    Image imageFounded = new Image("");
+                    Image imageFounded;
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
                         for (final File fil : list) {
@@ -315,16 +314,16 @@ public class CharacterEditorController {
                                 System.out.println(fil.getParentFile());
                             }
                         }
-                        //DA CONTROLLARE PER CONTROLLO IMPORT SENZA IMMAGINE
+                        // DA CONTROLLARE PER CONTROLLO IMPORT SENZA IMMAGINE
                         /*
-                        if (imageFounded.toString().equals("")) {
-                            final Alert alert = new Alert(AlertType.WARNING);
-                            alert.setTitle(ERRORTITLE);
-                            alert.setHeaderText(null);
-                            alert.setContentText("Ops, non è stato possibile trovare l'immagine del tuo eroe!");
-
-                            alert.showAndWait();
-                        }*/ 
+                         * if (imageFounded.toString().equals("")) { final Alert alert = new
+                         * Alert(AlertType.WARNING); alert.setTitle(ERRORTITLE);
+                         * alert.setHeaderText(null); alert.
+                         * setContentText("Ops, non è stato possibile trovare l'immagine del tuo eroe!"
+                         * );
+                         * 
+                         * alert.showAndWait(); }
+                         */
                     }
                 }
 
@@ -407,13 +406,13 @@ public class CharacterEditorController {
         alert.showAndWait();
     }
 
-    private void decreaseStat(final Text textstat) { // NOPMD
+    private void decreaseStat(final Text textstat) {
         if (MIN < Integer.parseInt(textstat.getText())) {
             textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) - 1));
         }
     }
 
-    private void increaseStat(final Text textstat) { // NOPMD
+    private void increaseStat(final Text textstat) {
         if (Integer.parseInt(textstat.getText()) < MAX) {
             textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) + 1));
         }

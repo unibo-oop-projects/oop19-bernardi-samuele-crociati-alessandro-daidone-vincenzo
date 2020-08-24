@@ -129,4 +129,10 @@ public interface Controller {
      */
     void gameSelectionAction(BattleController bc, int identifier);
 
+    /**
+     * 
+     * @param bc
+     */
+    void changeGameTurn(BattleController bc);
+
 }

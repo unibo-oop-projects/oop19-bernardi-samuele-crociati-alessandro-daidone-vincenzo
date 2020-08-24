@@ -305,4 +305,10 @@ public final class ControllerDummy implements Controller {
             break;
         }
     }
+
+    @Override
+    public void changeGameTurn(final BattleController bc) {
+        this.m.changeGameTurn();
+        this.v.changeGameTurn(bc);
+    }
 }

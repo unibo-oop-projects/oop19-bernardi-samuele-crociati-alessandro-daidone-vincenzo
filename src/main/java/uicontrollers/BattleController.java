@@ -260,11 +260,33 @@ public class BattleController {
         }
     }
 
+    /**
+     * 
+     * @param positions
+     */
     public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #990000");
+        }
 
     }
 
+    /**
+     * 
+     * @param positions
+     */
     public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #990000");
+        }
 
     }
 
@@ -279,6 +301,9 @@ public class BattleController {
      * @param positions
      */
     public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        if (positions.isEmpty()) {
+            this.resetSelectionMovementCandidates();
+        }
         for (final Pair<Integer, Integer> p : positions) {
             final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
             btn.setStyle("-fx-color : #0099cc");

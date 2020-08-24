@@ -1,5 +1,6 @@
 package uicontrollers;
 
+import java.util.List;
 import java.util.Map;
 
 import controller.ControllerDummy;
@@ -24,11 +25,15 @@ import javafx.util.Pair;
  */
 public class BattleController {
     private static final int DEFAULT_DIMENSION = 40;
+    private static final int DEFAULT_PREFERRED_SIZE = 60;
 
     @FXML
     private GridPane battlegrid;
 
     private BattleController bc;
+
+    @FXML
+    private Button endTurn;
 
     @FXML
     private Label srcMaxHp;
@@ -89,7 +94,7 @@ public class BattleController {
         for (int irows = 0; irows <= p.getKey(); irows++) {
             for (int icols = 0; icols <= p.getValue(); icols++) {
                 final Button btn = new Button();
-                btn.setPrefSize(60, 60);
+                btn.setPrefSize(DEFAULT_PREFERRED_SIZE, DEFAULT_PREFERRED_SIZE);
                 btn.setOnAction(a -> {
                     System.out.println(btn.getId());
                     this.cellClick();
@@ -203,6 +208,16 @@ public class BattleController {
         this.srcAtkType.setText(attackType);
     }
 
+    /**
+     * 
+     * @param name
+     * @param maxHP
+     * @param currentHP
+     * @param attack
+     * @param defence
+     * @param movementType
+     * @param attackType
+     */
     public void showCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
             final String defence, final String movementType, final String attackType) {
         this.trgtName.setText(name);
@@ -212,5 +227,51 @@ public class BattleController {
         this.trgtDef.setText(defence);
         this.trgtMov.setText(movementType);
         this.trgtAtkType.setText(attackType);
+    }
+
+    /**
+     * 
+     */
+    public void changeTurn() {
+        ControllerDummy.getInstance().changeGameTurn(bc);
+    }
+
+    /**
+     * 
+     * @param turn
+     */
+    public void updateTurn(final String turn) {
+        this.playerTurn.setText(turn);
+    }
+
+    /**
+     * 
+     * @param positions
+     */
+    public void cursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #0099cc");
+
+        }
+    }
+
+    public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+
+    }
+
+    public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
+
+    }
+
+    /**
+     * 
+     * @param positions
+     */
+    public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
+        for (final Pair<Integer, Integer> p : positions) {
+            final Button btn = getButton(battlegrid, p.getValue(), p.getKey());
+            btn.setStyle("-fx-color : #0099cc");
+        }
     }
 }

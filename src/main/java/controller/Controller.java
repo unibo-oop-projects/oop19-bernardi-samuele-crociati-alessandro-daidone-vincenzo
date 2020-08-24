@@ -1,5 +1,8 @@
 package controller;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
@@ -38,7 +41,7 @@ public interface Controller {
      * @param name
      *            the name of the arena map chosen
      */
-    void chooseArenaMap(String name);
+    void chooseArenaMap(String name) throws FileNotFoundException, IOException;
 
     /**
      * Starts the game loop.
@@ -125,5 +128,11 @@ public interface Controller {
      * @param identifier
      */
     void gameSelectionAction(BattleController bc, int identifier);
+
+    /**
+     * 
+     * @param bc
+     */
+    void changeGameTurn(BattleController bc);
 
 }

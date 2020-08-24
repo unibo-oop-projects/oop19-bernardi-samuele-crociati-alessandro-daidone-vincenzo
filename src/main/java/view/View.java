@@ -178,8 +178,9 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hero can attack
+     * @param bc
      */
-    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+    void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the selected hero can
@@ -187,8 +188,9 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hero can move
+     * @param bc
      */
-    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+    void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the hero hovered by the
@@ -196,8 +198,9 @@ public interface View {
      *
      * @param positions
      *            list of position of the cells where the hovered hero can attack
+     * @param bc
      */
-    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions);
+    void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * Shows in the arena grid the cells candidates where the hero hovered by the
@@ -205,8 +208,9 @@ public interface View {
      * 
      * @param positions
      *            list of position of the cells where the hovered hero can move
+     * @param bc
      */
-    void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions);
+    void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
             String attackRange, HeroPickerController hpc);
@@ -218,4 +222,6 @@ public interface View {
             String string6, String string7, BattleController bc);
 
     void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> pair);
+
+    void updateGameTurn(BattleController bc, String turn);
 }

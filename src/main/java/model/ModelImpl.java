@@ -307,7 +307,7 @@ public final class ModelImpl implements Model {
             }
         } else {
             if (this.gameSelectionPosition.isPresent()) {
-                if (this.canBeMovedTo(this.gameSelectionPosition.get())) {
+                if (this.canBeMovedTo(this.gameCursorPosition)) {
                     this.getAliveEntities().stream()
                             .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                             .move(this.gameCursorPosition);
@@ -327,18 +327,71 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<String> getGameSelectionInfo() {
-        return this.getAliveEntities().stream().filter(e -> e.getPosition().equals(this.gameSelectionPosition.get()))
-                .findFirst().get().getInfo();
+        final Optional<Entity> entity = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameSelectionPosition.orElse(null))).findFirst();
+        return entity.isPresent() ? entity.get().getInfo() : null;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionAttackCandidates() {
-        return null;
+        if (this.gameSelectionPosition.isEmpty()) {
+            return Collections.emptyList();
+        }
+        final int attackRange = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get().getAttackType()
+                .getRange();
+        final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
+        attackCandidates.add(this.gameSelectionPosition.get());
+        for (int i = attackRange; i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(attackCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!attackCandidates.contains(candidate)) {
+                        attackCandidates.add(candidate);
+                    }
+                });
+            }
+        }
+        return attackCandidates;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionMovementCandidates() {
-        return null;
+        if (this.gameSelectionPosition.isEmpty()) {
+            return Collections.emptyList();
+        }
+        final int movementRange = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
+                .getMovementType().getRange();
+        final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
+        movementCandidates.add(this.gameSelectionPosition.get());
+        for (int i = movementRange; i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!movementCandidates.contains(candidate)) {
+                        movementCandidates.add(candidate);
+                    }
+                });
+            }
+        }
+        return movementCandidates;
     }
 
     @Override
@@ -350,12 +403,64 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionAttackCandidates() {
-        return null;
+        final Optional<Entity> ent = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
+        if (ent.isEmpty()) {
+            return Collections.emptyList();
+        }
+        final int attackRange = ent.get().getAttackType().getRange();
+        final List<Pair<Integer, Integer>> attackCandidates = new ArrayList<>();
+        attackCandidates.add(this.gameCursorPosition);
+        for (int i = attackRange; i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(attackCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!attackCandidates.contains(candidate)) {
+                        attackCandidates.add(candidate);
+                    }
+                });
+            }
+        }
+        return attackCandidates;
     }
 
     @Override
     public List<Pair<Integer, Integer>> getGameCursorSelectionMovementCandidates() {
-        return null;
+        final Optional<Entity> ent = this.getAliveEntities().stream()
+                .filter(e -> e.getPosition().equals(this.gameCursorPosition)).findFirst();
+        if (ent.isEmpty()) {
+            return Collections.emptyList();
+        }
+        final int movementRange = ent.get().getMovementType().getRange();
+        final List<Pair<Integer, Integer>> movementCandidates = new ArrayList<>();
+        movementCandidates.add(this.gameCursorPosition);
+        for (int i = movementRange; i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(movementCandidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!movementCandidates.contains(candidate)) {
+                        movementCandidates.add(candidate);
+                    }
+                });
+            }
+        }
+        return movementCandidates;
     }
 
     @Override
@@ -394,11 +499,11 @@ public final class ModelImpl implements Model {
     }
 
     private boolean canBeFought(final Pair<Integer, Integer> pos) {
-        return pos != null ? true : true;
+        return this.getGameSelectionAttackCandidates().contains(pos) ? true : false;
     }
 
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
-        return pos != null ? true : true;
+        return this.getGameSelectionMovementCandidates().contains(pos) ? true : false;
     }
 
 }

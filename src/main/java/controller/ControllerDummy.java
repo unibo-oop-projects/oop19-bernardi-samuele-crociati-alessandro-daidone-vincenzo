@@ -5,12 +5,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import javafx.util.Pair;
 import model.Model;
 import model.ModelImpl;
 import model.entities.AttackType;
+import model.entities.Entities;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.MovementType;
@@ -222,6 +224,7 @@ public final class ControllerDummy implements Controller {
             aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
         }
         this.v.drawAliveEntities(aliveEntities, bc);
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 
     @Override
@@ -235,12 +238,17 @@ public final class ControllerDummy implements Controller {
     @Override
     public void battleCursorInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
-        if (heroInfo.isEmpty()) {
-            this.v.showGameCursorInfo("", "", "", "", "", "", "", bc);
+        if (!Objects.isNull(heroInfo)) {
+            if (!heroInfo.isEmpty()) {
+                this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
+                        heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
+                        heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+                this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
+                this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
+            }
+
         } else {
-            this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                    heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
-                    heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+            this.v.showGameCursorInfo("", "", "", "", "", "", "", bc);
         }
     }
 
@@ -256,18 +264,35 @@ public final class ControllerDummy implements Controller {
         switch (result) {
         case SELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().get());
-            final List<String> heroInfo = this.m.getGameSelectionInfo();
-            this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                    heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
-                    heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(null);
-            this.v.showSelectionAttackCandidates(null);
+            final List<String> heroInfoSelect = this.m.getGameSelectionInfo();
+            this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS),
+                    heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
+                    heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
+                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case DESELECT_ENTITY:
-            this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
-            this.v.showGameSelectionInfo(null, null, null, null, null, null, null, bc);
-            this.v.showSelectionMovementCandidates(null);
-            this.v.showSelectionAttackCandidates(null);
+            // this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
+            final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
+            if (!Objects.isNull(heroInfoDeselect)) {
+                if (!heroInfoDeselect.isEmpty()) {
+                    this.v.showGameSelectionInfo(heroInfoDeselect.get(Entities.INFO_NAME_POS),
+                            heroInfoDeselect.get(Entities.INFO_MAXHP_POS),
+                            heroInfoDeselect.get(Entities.INFO_CURRENTHP_POS),
+                            heroInfoDeselect.get(Entities.INFO_ATTACK_POS),
+                            heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
+                            heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
+                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+
+                }
+            } else {
+                this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
+
+            }
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
@@ -275,12 +300,18 @@ public final class ControllerDummy implements Controller {
         case ATTACKED_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
             for (final Entity e : this.m.getAliveEntities()) {
-                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
             }
             this.v.drawAliveEntities(aliveEntities, bc);
             break;
         default:
             break;
         }
+    }
+
+    @Override
+    public void changeGameTurn(final BattleController bc) {
+        this.m.changeGameTurn();
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 }

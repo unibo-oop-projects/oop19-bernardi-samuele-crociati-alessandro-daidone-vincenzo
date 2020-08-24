@@ -1,5 +1,9 @@
 package controller;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +28,6 @@ import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
-    private static final int DUMMY_MAP_HEIGHT = 8;
-    private static final int DUMMY_MAP_WIDTH = 6;
     private static final String DUMMY_WARRIOR_NAME = "Warrior";
     private static final int DUMMY_WARRIOR_HP = 75;
     private static final int DUMMY_WARRIOR_ATTACK = 6;
@@ -83,13 +85,30 @@ public final class ControllerImpl implements Controller {
     @Override
     public void chooseArenaMap(final String name) {
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final int height = DUMMY_MAP_HEIGHT;
-        final int width = DUMMY_MAP_WIDTH;
-        final int cells = height * width;
-        for (int i = 0; i < cells; i++) {
-            arenaMap.add(TerrainType.EARTH);
+        final File file = new File("/src/main/resources/" + name + ".txt");
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            while (reader.readLine() == null) {
+                final int height = (int) (reader.lines()).count();
+                final int width = (int) (reader.readLine().split(" ")).length;
+                final int elements = height * width;
+                this.m.generateArenaMap(arenaMap, height, width);
+            }
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
         }
-        this.m.generateArenaMap(arenaMap, height, width);
+        /*
+         * final List<String> file = new ArrayList<>(); final Node b = new Node();
+         * String idnode; for (int index = 0; index < elements; index++) {
+         * b.setId(file.get(index)); idnode = b.getId(); if ("G".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("M".equals(idnode)) {
+         * arenaMap.add(TerrainType.MOUNTAIN); } if ("W".equals(idnode)) {
+         * arenaMap.add(TerrainType.WATER); } if ("P".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("W".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } if ("T".equals(idnode)) {
+         * arenaMap.add(TerrainType.EARTH); } } final int cells = height * width; for
+         * (int i = 0; i < cells; i++) { arenaMap.add(TerrainType.EARTH); }
+         */
     }
 
     @Override
@@ -241,8 +260,8 @@ public final class ControllerImpl implements Controller {
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case DESELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
@@ -252,8 +271,8 @@ public final class ControllerImpl implements Controller {
                     heroInfoDeselect.get(Entities.INFO_ATTACK_POS), heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
                     heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
@@ -268,5 +287,11 @@ public final class ControllerImpl implements Controller {
         default:
             break;
         }
+    }
+
+    @Override
+    public void changeGameTurn(final BattleController bc) {
+        this.m.changeGameTurn();
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 }

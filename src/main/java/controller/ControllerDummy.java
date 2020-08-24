@@ -243,8 +243,8 @@ public final class ControllerDummy implements Controller {
                 this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
                         heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
                         heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
-                this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates());
-                this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates());
+                this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
+                this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
             }
 
         } else {
@@ -270,8 +270,8 @@ public final class ControllerDummy implements Controller {
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case DESELECT_ENTITY:
             // this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
@@ -291,8 +291,8 @@ public final class ControllerDummy implements Controller {
                 this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
 
             }
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());

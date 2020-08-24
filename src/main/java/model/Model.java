@@ -9,7 +9,6 @@ import javafx.util.Pair;
 import model.entities.Entity;
 import model.entities.Hero;
 import model.utilities.ActionPerformed;
-import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
@@ -134,13 +133,6 @@ public interface Model {
      * @return the player turn during game phase
      */
     PlayerTurn getGamePlayerTurn();
-
-    /**
-     * Getter for the model status.
-     *
-     * @return the model status
-     */
-    ModelStatus getModelStatus();
 
     /**
      * Getter for the arena map.
@@ -294,4 +286,10 @@ public interface Model {
      * @param newPosition
      */
     void setGameSelectionPosition(Pair<Integer, Integer> newPosition);
+
+    /**
+     * 
+     * @return the old game selection coordinates
+     */
+    Pair<Integer, Integer> getOldGameSelection();
 }

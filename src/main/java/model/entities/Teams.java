@@ -3,8 +3,6 @@ package model.entities;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import utilities.EntityStatus;
-
 /**
  * 
  * Functional class for entity related stuff.

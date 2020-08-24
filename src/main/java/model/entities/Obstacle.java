@@ -1,7 +1,6 @@
 package model.entities;
 
 import javafx.util.Pair;
-import utilities.EntityStatus;
 
 public final class Obstacle extends EntityAbstract {
 

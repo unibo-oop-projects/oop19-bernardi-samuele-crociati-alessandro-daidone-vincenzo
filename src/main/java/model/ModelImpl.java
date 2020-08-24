@@ -17,12 +17,12 @@ import javafx.util.Pair;
 import model.entities.AttackStatus;
 import model.entities.AttackType;
 import model.entities.Entity;
+import model.entities.EntityStatus;
 import model.entities.Hero;
 import model.entities.MovementStatus;
 import model.entities.MovementType;
 import model.entities.Teams;
 import model.utilities.ActionPerformed;
-import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
@@ -44,8 +44,8 @@ public final class ModelImpl implements Model {
     private int teamSize;
     private int pickerSelectionPosition;
     private Optional<Pair<Integer, Integer>> gameSelectionPosition;
+    private Pair<Integer, Integer> oldGameSelection;
     private Pair<Integer, Integer> gameCursorPosition;
-    private ModelStatus modelStatus;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
 
     public ModelImpl() {
@@ -66,9 +66,9 @@ public final class ModelImpl implements Model {
         this.gameStatus = startingGameStatus;
         this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
                 : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
+        this.oldGameSelection = new Pair<>(0, 0);
         this.gameCursorPosition = new Pair<>(0, 0);
         this.gameSelectionPosition = Optional.empty();
-        this.modelStatus = ModelStatus.ACTIVE;
         this.arenaMap = new HashMap<>();
     }
 
@@ -190,11 +190,6 @@ public final class ModelImpl implements Model {
     }
 
     @Override
-    public ModelStatus getModelStatus() {
-        return this.modelStatus;
-    }
-
-    @Override
     public Map<Pair<Integer, Integer>, TerrainType> getArenaMap() {
         return new HashMap<>(this.arenaMap);
     }
@@ -290,14 +285,17 @@ public final class ModelImpl implements Model {
                             .loseHP(this.getAliveEntities().stream()
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
                                     .get().getAttack());
-                    cursorEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
+                    if (cursorEntity.get().getCurrentHP() <= 0) {
+                        cursorEntity.get().setStatus(EntityStatus.DEAD);
+                    }
+                    selectionEntity.setAttackStatus(AttackStatus.EXHAUSTED);
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
                     return ActionPerformed.ATTACKED_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
-                    return ActionPerformed.DESELECT_ENTITY;
+                    return ActionPerformed.UNSELECT_ENTITY;
                 }
             } else {
                 final boolean isPickable = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE
@@ -315,6 +313,7 @@ public final class ModelImpl implements Model {
                 if (!selectionEntity.isMovementExhausted() && this.canBeMovedTo(this.gameCursorPosition)) {
                     selectionEntity.move(this.gameCursorPosition);
                     selectionEntity.setMovementStatus(MovementStatus.EXHAUSTED);
+                    this.oldGameSelection = this.gameSelectionPosition.get();
                     this.gameSelectionPosition = Optional.empty();
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
@@ -322,7 +321,7 @@ public final class ModelImpl implements Model {
                     return ActionPerformed.MOVE_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
-                    return ActionPerformed.DESELECT_ENTITY;
+                    return ActionPerformed.UNSELECT_ENTITY;
                 }
             }
         }
@@ -473,7 +472,10 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Entity> getAliveEntities() {
-        return new ArrayList<>(Stream.concat(this.team1.stream(), this.team2.stream()).collect(Collectors.toList()));
+        return new ArrayList<>(Stream
+                .concat(this.team1.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)),
+                        this.team2.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)))
+                .collect(Collectors.toList()));
     }
 
     @Override
@@ -512,6 +514,11 @@ public final class ModelImpl implements Model {
 
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
         return this.getGameSelectionMovementCandidates().contains(pos) ? true : false;
+    }
+
+    @Override
+    public Pair<Integer, Integer> getOldGameSelection() {
+        return this.oldGameSelection;
     }
 
 }

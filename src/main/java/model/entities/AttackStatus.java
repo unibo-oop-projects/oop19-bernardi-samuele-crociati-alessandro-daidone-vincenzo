@@ -10,11 +10,11 @@ public enum AttackStatus {
     /**
      * The Hero can still attack.
      */
-    IDLE("IDLE"),
+    AVAILABLE(Constants.DEFAULT_AVAILABLE_TEXT),
     /**
      * The Hero is exhausted from attacking.
      */
-    EXHAUSTED("EXHAUSTED");
+    EXHAUSTED(Constants.DEFAULT_EXHAUSTED_TEXT);
 
     private String text;
 
@@ -30,5 +30,10 @@ public enum AttackStatus {
     @Override
     public String toString() {
         return this.text;
+    }
+
+    private static class Constants {
+        public static final String DEFAULT_AVAILABLE_TEXT = "Available";
+        public static final String DEFAULT_EXHAUSTED_TEXT = "Exhausted";
     }
 }

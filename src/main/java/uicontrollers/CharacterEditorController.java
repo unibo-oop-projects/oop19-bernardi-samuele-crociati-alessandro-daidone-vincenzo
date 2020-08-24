@@ -5,10 +5,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
-import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 
@@ -16,7 +14,6 @@ import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -37,7 +34,7 @@ import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
 
-public class CharacterEditorController implements Initializable {
+public class CharacterEditorController {
 
     @FXML
     private Button btnMinusStrenght;
@@ -91,10 +88,8 @@ public class CharacterEditorController implements Initializable {
     private CharacterEditorController cec;
 
     private static final int NUMSTAT = 3;
-    private static final int MAXSTRENGHT = 20;
-    private static final int MAXHP = 25;
-    private static final int MAXDEFENSE = 17;
 
+    private static final int MAX = 30;
     private static final int MIN = 1;
 
     /**
@@ -127,123 +122,59 @@ public class CharacterEditorController implements Initializable {
     private final List<MovementType> movTypes = Entities.getAllMovementTypes();
     private final List<AttackType> atkTypes = Entities.getAllAttackTypes();
 
-    private final String separator = System.getProperty("file.separator");
+    private static final String SEPARATOR = System.getProperty("file.separator");
 
-    // private Main main;
+    private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
+            + SEPARATOR + "heroes";
 
-    /**
-     * @param Array
-     *            delle classi, modificare questo se si vogliono applicare delle
-     *            modifiche/aggiungere qualcosa
-     *//*
-        * private final String[] Classes = {"Warrior", "Mage", "Alchemist"};
-        * 
-        * private final String WarriorDescription =
-        * "Sei un guerriero. Tutto ci� che ti si para davanti dovr� vedersela con il tuo possente fisico e la tua lama affilata. Forte negli scontri ravvicinati. Debole a distanza"
-        * ; private final String MageDescription =
-        * "Sei un mago.E come ogni bravo mago, tenere i nemici a distanza facendoli esplodere con palle di fuoco, � la tua speciatlit�. Forte nella distanza. Debole nel corpo a corpo"
-        * ; private final String AlchemistDescription =
-        * "Sei un alchimista. Per te vivere vuol dire sperimentare, anche se si tratta delle vite altrui.Piuttosto versatile"
-        * ; private final String ArcherDesc =
-        * "Sei un arciere. Tutti i tuoi nemici devono stare a debita distanza e con una freccia nel ginocchio. Forte nella distanza. Debole nel corpo a corpo"
-        * ;
-        * 
-        * private CharacterModel model; private ActionListener acTitlePane; private
-        * Accordion accordionClass = new Accordion();
-        * 
-        * //@FXML protected void handleSubmitButtonAction(ActionEvent event) { //
-        * actiontarget.setText("Sign in button pressed"); //}
-        */
-
-    public void initData(final CharacterEditorController cec) {
-        // TODO Auto-generated method stub
+    public final void initData(final CharacterEditorController cec) {
         if (this.cec == null) {
             this.cec = cec;
         }
-    }
-
-    @Override
-    public final void initialize(final URL arg0, final ResourceBundle arg1) {
-        /*
-         * addClass("Warrior", WarriorDescription); addClass("Mage", MageDescription);
-         * addClass("Archer", ArcherDesc); addClass("Alchemist", AlchemistDescription);
-         * 
-         * 
-         * VBoxRight.getChildren().add(accordionClass);
-         */
-
         cbMovType.getItems().addAll(movTypes);
         cbAtkType.getItems().addAll(atkTypes);
-
+        cbMovType.setValue(WARR_MOVTYPE);
+        cbAtkType.setValue(WARR_ATKTYPE);
     }
-
-    // private void addClass(final String classname, final String classdescription)
-    // { // NOPMD
-    /*
-     * TextArea description_area = new TextArea(classdescription);
-     * description_area.setWrapText(true); description_area.setEditable(false);
-     * TitledPane pane = new TitledPane(classname , description_area);
-     * pane.expandedProperty().addListener((obs, wasExpanded, isNowExpanded) -> {
-     * }); accordionClass.getPanes().add(pane);
-     */
-    // }
 
     @FXML
     private void handleButtonAction(final ActionEvent event) { // NOPMD
         System.out.println("ButtonPushed received");
+        // DA UNIRE PERCHè COLLASSABILI
         if (event.getTarget() == btnMinusStrenght) {
             decreaseStat(txtForza);
         }
         if (event.getTarget() == btnPlusStrenght) {
-            if (Integer.parseInt(txtForza.getText()) < MAXSTRENGHT) {
-                txtForza.setText(Integer.toString(Integer.parseInt(txtForza.getText()) + 1));
-            }
+            increaseStat(txtForza);
         }
         if (event.getTarget() == btnMinusHP) {
             decreaseStat(txtHP);
         }
         if (event.getTarget() == btnPlusHP) {
-            if (Integer.parseInt(txtHP.getText()) < MAXHP) {
-                txtHP.setText(Integer.toString(Integer.parseInt(txtHP.getText()) + 1));
-            }
+            increaseStat(txtHP);
         }
         if (event.getTarget() == btnMinusDefense) {
             decreaseStat(txtDefense);
         }
         if (event.getTarget() == btnPlusDefense) {
-            if (Integer.parseInt(txtDefense.getText()) < MAXDEFENSE) {
-                txtDefense.setText(Integer.toString(Integer.parseInt(txtDefense.getText()) + 1));
-            }
+            increaseStat(txtDefense);
         }
 
+        // CASO IN CUI VENGA PREMUTO IL TASTO SAVE/SALVA
         if (event.getTarget() == btnSave) {
 
-            try {
-                if (!"".equals(txtFPgName.getText()) || txtFPgName.getText().isEmpty() || pgImage.getImage() != null) {
-                    final File myObj = new File("src" + separator + "main" + separator + "resources" + separator
-                            + "heroes" + separator + txtFPgName.getText() + ".txt");
-                    // String newFileName = "";
-                    System.out.println("ho creato il file");
+            if (txtFPgName.getText().trim().isEmpty() && pgImage.getImage() != null) {
+                final File myObj = new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".txt");
+                System.out.println("File Created");
+                System.out.println("Immagine e': " + pgImage.getImage().toString());
 
-                    final FileWriter myWriter = new FileWriter(myObj);
+                try (FileWriter myWriter = new FileWriter(myObj)) {
                     System.out.println("Creato il filewriter");
 
                     ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png",
-                            new File("." + separator + "src" + separator + "main" + separator + "resources" + separator
-                                    + "heroes" + separator + txtFPgName.getText() + ".png"));
+                            new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".png"));
 
                     System.out.println("Immagine salvata correttamente");
-                    // DA RIVEDERE PER RISOLVERE FATTO DELLA CLASSE
-                    /*
-                     * CharacterModel PgCreated = new
-                     * CharacterModel(Integer.parseInt(TextForza.getText()),
-                     * Integer.parseInt(TextHP.getText()), Integer.parseInt(TextMP.getText()),
-                     * Integer.parseInt(TextRange.getText()),
-                     * 
-                     * myWriter.write(PgCreated.CharacterToString());
-                     */
-
-                    // Hero PgCreated = new Hero();
 
                     myWriter.write(this.getCharacterToString());
 
@@ -252,21 +183,21 @@ public class CharacterEditorController implements Initializable {
                     myWriter.close();
                     System.out.println("File closed");
 
-                } else {
-                    final Alert alertName = new Alert(AlertType.WARNING);
-                    alertName.setTitle("Information Dialog");
-                    alertName.setHeaderText(null);
-                    alertName.setContentText("OPS, sembra che al tuo eroe manchi il nome o l'immagine!");
+                } catch (IOException e) {
+                    final Alert alert = new Alert(AlertType.INFORMATION);
+                    alert.setTitle("Information Dialog");
+                    alert.setHeaderText(null);
+                    alert.setContentText("OPS, qualcosa e' andato storto nel salvataggio del tuo eroe!");
 
-                    alertName.showAndWait();
+                    alert.showAndWait();
                 }
-            } catch (IOException e) {
-                final Alert alert = new Alert(AlertType.INFORMATION);
-                alert.setTitle("Information Dialog");
-                alert.setHeaderText(null);
-                alert.setContentText("OPS, qualcosa e' andato storto nel salvataggio del tuo eroe!");
+            } else {
+                final Alert alertName = new Alert(AlertType.WARNING);
+                alertName.setTitle("Information Dialog");
+                alertName.setHeaderText(null);
+                alertName.setContentText("OPS, sembra che al tuo eroe manchi il nome o l'immagine!");
 
-                alert.showAndWait();
+                alertName.showAndWait();
             }
 
         }
@@ -277,23 +208,19 @@ public class CharacterEditorController implements Initializable {
             Platform.exit();
         }
 
+        // CASO IN CUI VENGA PREMUTO IL TASTO IMPORT
         if (event.getTarget() == btnImport) {
-            try {
 
-                // Inizializzo il FileChooser
-                final FileChooser fileChooser = new FileChooser();
-                fileChooser.setInitialDirectory(
-                        new File("." + separator + "src" + separator + "main" + separator + "resources"));
-                fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
+            // Inizializzo il FileChooser
+            final FileChooser fileChooser = new FileChooser();
+            fileChooser.setInitialDirectory(new File(SAVING_PATH + SEPARATOR));
+            fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
-                // int returnVal = fileChooser.showOpenDialog(null);
-                final File f = fileChooser.showOpenDialog(null);
+            // int returnVal = fileChooser.showOpenDialog(null);
+            final File f = fileChooser.showOpenDialog(null);
 
-                // se il file chooser ritorna un valore di approvazione posso lavorare al file
+            try (BufferedReader br = new BufferedReader(new FileReader(f))) {
                 if (f != null) {
-
-                    final BufferedReader br = new BufferedReader(new FileReader(f));
-                    // String words = line.replaceAll("\\s", "");
 
                     // Inizializzo quello che sar� il mio array di stringhe, ma non potendo sapere
                     // la lunghezza
@@ -306,9 +233,8 @@ public class CharacterEditorController implements Initializable {
                     // Delimitando ogni linea dal new line.separator ovvero "%n" che aggiungo io
                     while ((line = br.readLine()) != null) {
                         sb.append(line); // appends line to string buffer
-                        sb.append(System.getProperty(separator));
+                        sb.append("\n");
                     }
-                    br.close();
 
                     // A questo punto trasformiamo lo stringBuffer in un unica String : Oneline
                     final String oneline = sb.toString();
@@ -319,7 +245,6 @@ public class CharacterEditorController implements Initializable {
                     final String[] arrayString = oneline.split("\\s+");
                     String[] stat = new String[3];
                     int i = 0;
-
                     // Per ogni stringa all'interno dell'arrayString controlliamo se sia composta da
                     // numeri
                     // In caso affermativo lo inseriamo nell'array stat
@@ -337,28 +262,24 @@ public class CharacterEditorController implements Initializable {
                     // procediamo ad assegnare gli attributi
                     if (stat.length == NUMSTAT) {
                         txtFPgName.setText(arrayString[1]);
-                        if (Integer.parseInt(stat[0]) < MAXSTRENGHT || Integer.parseInt(stat[0]) > MIN) {
+                        if (Integer.parseInt(stat[0]) < MAX || Integer.parseInt(stat[0]) > MIN) {
                             txtForza.setText(stat[0]);
                         } else {
 
                             alarmLaunch("Forza");
 
                         }
-                        if (Integer.parseInt(stat[1]) < MAXHP || Integer.parseInt(stat[1]) > MIN) {
+                        if (Integer.parseInt(stat[1]) < MAX || Integer.parseInt(stat[1]) > MIN) {
                             txtHP.setText(stat[1]);
                         } else {
 
                             alarmLaunch("Salute");
                         }
-                        if (Integer.parseInt(stat[2]) < MAXDEFENSE || Integer.parseInt(stat[2]) > MIN) {
+                        if (Integer.parseInt(stat[2]) < MAX || Integer.parseInt(stat[2]) > MIN) {
                             txtDefense.setText(stat[2]);
                         } else {
                             alarmLaunch("Difesa");
                         }
-                        /*
-                         * if (Integer.parseInt(stat[3]) < MAXRANGE || Integer.parseInt(stat[3]) > MIN)
-                         * { txtRange.setText(stat[3]); } else { alarmLaunch("Range"); }
-                         */
                     }
 
                     // Vado ad assegnare il tipo di movimento
@@ -379,8 +300,7 @@ public class CharacterEditorController implements Initializable {
                     // formattazioni del testo.
                     // Questo metodo non è infallibile!
 
-                    final File directoryname = new File("." + separator + "src" + separator + "main" + separator
-                            + "resources" + separator + "heroes");
+                    final File directoryname = new File(SAVING_PATH);
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
                         for (final File fil : list) {
@@ -405,6 +325,7 @@ public class CharacterEditorController implements Initializable {
             }
         }
 
+        // CLASSO IN CUI VENGA PREMUTO IL TASTO LOAD
         if (event.getTarget() == btnLoad) {
 
             final FileChooser fileChooser = new FileChooser();
@@ -479,17 +400,16 @@ public class CharacterEditorController implements Initializable {
         }
     }
 
-    /*
-     * private void increaseStat(final Text textstat) { // NOPMD if
-     * (Integer.parseInt(textstat.getText()) < MAXRANGE) {
-     * textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) + 1));
-     * } }
-     */
+    private void increaseStat(final Text textstat) { // NOPMD
+        if (Integer.parseInt(textstat.getText()) < MAX) {
+            textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) + 1));
+        }
+    }
+
     private String getCharacterToString() {
-        return "Nome: " + txtFPgName.getText() + System.getProperty(separator) + "Forza: " + txtForza.getText()
-                + System.getProperty(separator) + "Salute: " + txtHP.getText() + System.getProperty(separator)
-                + "Difesa: " + txtDefense.getText() + System.getProperty(separator) + "MovementType: "
-                + cbMovType.getValue() + System.getProperty(separator) + "AttackType: " + cbAtkType.getValue();
+        return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText() + "\n" + "Salute: "
+                + txtHP.getText() + "\n" + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
+                + cbMovType.getValue() + "\n" + "AttackType: " + cbAtkType.getValue();
 
     }
 

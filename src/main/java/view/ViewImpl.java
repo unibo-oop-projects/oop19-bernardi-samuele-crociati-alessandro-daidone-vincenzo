@@ -192,9 +192,9 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void updateEntityPosition(final BattleController bc, final int identifier,
-            final Pair<Integer, Integer> newPos) {
-        bc.updatePosition(newPos, identifier);
+    public void updateEntityPosition(final BattleController bc, final Pair<Integer, Integer> newPos,
+            final Pair<Integer, Integer> oldPos) {
+        bc.updatePosition(newPos, oldPos);
     }
 
     @Override

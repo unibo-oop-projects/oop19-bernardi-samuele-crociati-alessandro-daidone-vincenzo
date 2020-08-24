@@ -1,6 +1,6 @@
-Nome: PROVA
-Forza: 25
-Salute: 25
-Difesa: 20
-MovementType: FEET
-AttackType: SWORD
+Nome: PROVANUOVA
+Forza: 12
+Salute: 15
+Difesa: 9
+MovementType: 2
+AttackType: 2

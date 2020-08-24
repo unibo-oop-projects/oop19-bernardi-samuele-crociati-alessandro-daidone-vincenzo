@@ -37,12 +37,12 @@
                   <RowConstraints maxHeight="40.0" minHeight="20.0" percentHeight="20.0" prefHeight="30.0" vgrow="ALWAYS" />
               </rowConstraints>
                <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATK">
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ATTACK">
                      <font>
                         <Font size="15.0" />
                      </font>
                   </Text>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HP" GridPane.rowIndex="1">
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="HEALTH" GridPane.rowIndex="1">
                      <font>
                         <Font size="15.0" />
                      </font>

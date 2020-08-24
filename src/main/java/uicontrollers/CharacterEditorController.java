@@ -86,10 +86,12 @@ public class CharacterEditorController {
 
     private CharacterEditorController cec;
 
-    private static final int NUMSTAT = 3;
+    private static final int NUMSTAT = 5;
 
     private static final int MAX = 30;
     private static final int MIN = 1;
+
+    private static final int ERRORNUM = 99;
 
     /**
      * Tutto ciò che definisce la classe Warrior/Guerriero.
@@ -164,7 +166,7 @@ public class CharacterEditorController {
         // CASO IN CUI VENGA PREMUTO IL TASTO SAVE/SALVA
         if (event.getTarget() == btnSave) {
 
-            if (txtFPgName.getText().isEmpty() && pgImage.getImage() != null) {
+            if (!txtFPgName.getText().isEmpty() && pgImage.getImage() != null) {
                 final File myObj = new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".txt");
                 System.out.println("File Created");
                 System.out.println("Immagine e': " + pgImage.getImage().toString());
@@ -244,7 +246,7 @@ public class CharacterEditorController {
                     // delimitatore
                     // E creiamo l'array stat dove inseriremo le statistiche del nostro personaggio
                     final String[] arrayString = oneline.split("\\s+");
-                    String[] stat = new String[3];
+                    String[] stat = new String[NUMSTAT];
                     int i = 0;
                     // Per ogni stringa all'interno dell'arrayString controlliamo se sia composta da
                     // numeri
@@ -284,17 +286,20 @@ public class CharacterEditorController {
                     }
 
                     // Vado ad assegnare il tipo di movimento
-                    for (final MovementType mt : movTypes) {
+                    /*for (final MovementType mt : movTypes) {
                         if (arrayString[arrayString.length - 3].equals(mt.toString())) {
                             cbMovType.setValue(mt);
                         }
-                    }
+                    }*/
+                    cbMovType.setValue(MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])));
                     // Vado ad assegnare il tipo di attacco
-                    for (final AttackType at : atkTypes) {
+                    /*for (final AttackType at : atkTypes) {
                         if (arrayString[arrayString.length - 1].equals(at.toString())) {
                             cbAtkType.setValue(at);
                         }
-                    }
+                    }*/
+                    cbAtkType.setValue(AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])));
+
                     // N.B. Ovviamente si presuppone che il file dato in input non sia stato
                     // modificato e/o creato da zero
                     // Nonostante alcuni controlli vengano comunque fatti per eventuali mal
@@ -421,25 +426,37 @@ public class CharacterEditorController {
     private String getCharacterToString() {
         return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText() + "\n" + "Salute: "
                 + txtHP.getText() + "\n" + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
-                + cbMovType.getValue() + "\n" + "AttackType: " + cbAtkType.getValue();
-
+                + convertMovementType(cbMovType.getValue()) + "\n" + "AttackType: " + convertAttackType(cbAtkType.getValue());
     }
-    /*
-    private int convertAttackType(AttackType atk){
 
-            if(atk.equals(AttackType.NONE)){
-                Constants.DEFAULT_NONE_VALUE;
+    private int convertAttackType(final AttackType atk) {
+
+            if (atk.equals(AttackType.NONE)) {
+                return AttackType.Constants.DEFAULT_NONE_VALUE;
             }
-            if(atk.equals(AttackAttackType.SWORD)){
-                return 1;
+            if (atk.equals(AttackType.SWORD)) {
+                return AttackType.Constants.DEFAULT_SWORD_VALUE;
             }
-            if(atk.equals(AttackAttackType.POLEARM)){
-                return 2;
+            if (atk.equals(AttackType.POLEARM)) {
+                return AttackType.Constants.DEFAULT_POLEARM_VALUE;
             }
-            if(atk.equals(AttackAttackType.BOW)){
-                return 3;
+            if (atk.equals(AttackType.BOW)) {
+                return AttackType.Constants.DEFAULT_BOW_VALUE;
             }
-            return 1;
-    }*/
+            return ERRORNUM;
+    }
+
+    private int convertMovementType(final MovementType mov) {
+        if (mov.equals(MovementType.NONE)) {
+            return MovementType.Constants.DEFAULT_NONE_VALUE;
+        }
+        if (mov.equals(MovementType.FEET)) {
+            return MovementType.Constants.DEFAULT_FEET_VALUE;
+        }
+        if (mov.equals(MovementType.FLYING)) {
+            return MovementType.Constants.DEFAULT_FLYING_VALUE;
+        }
+        return ERRORNUM;
+    }
 
 }

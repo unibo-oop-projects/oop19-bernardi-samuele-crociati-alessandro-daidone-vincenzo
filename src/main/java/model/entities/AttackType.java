@@ -63,6 +63,6 @@ public enum AttackType {
         public static final int DEFAULT_NONE_VALUE = 0;
         public static final int DEFAULT_SWORD_VALUE = 1;
         public static final int DEFAULT_POLEARM_VALUE = 2;
-        public static final int DEFAULT_BOW_VALUE = 5;
+        public static final int DEFAULT_BOW_VALUE = 3;
     }
 }

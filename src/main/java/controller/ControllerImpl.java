@@ -50,10 +50,10 @@ public final class ControllerImpl implements Controller {
         final List<String> mapNames = new ArrayList<>();
         /* Leggo Tutti i Nomi delle Mappe da resources/maps/definitions */
         final File folder = new File("src/resources/maps/definitions");
-        final File[] listOfFiles = folder.listFiles();
-        for (int i = 0; i < listOfFiles.length; i++) {
-            if (listOfFiles[i].isFile()) {
-                mapNames.add(listOfFiles[i].getName());
+        final File[] listOfMaps = folder.listFiles();
+        for (int i = 0; i < listOfMaps.length; i++) {
+            if (listOfMaps[i].isFile()) {
+                mapNames.add(listOfMaps[i].getName());
             }
         }
         this.v.showPrePickerScreen(mapNames);
@@ -62,6 +62,10 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
+        final File folder = new File("src/resources/heroes");
+        final File[] listOfHeroes = folder.listFiles();
+        for (int i = 0; i < listOfHeroes.length; i++) {
+        }
         heroPool.add(createDummyWarrior());
         heroPool.add(createDummyMage());
         heroPool.add(createDummyMage());

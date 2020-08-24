@@ -260,8 +260,8 @@ public final class ControllerImpl implements Controller {
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case DESELECT_ENTITY:
             this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
@@ -271,8 +271,8 @@ public final class ControllerImpl implements Controller {
                     heroInfoDeselect.get(Entities.INFO_ATTACK_POS), heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
                     heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates());
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates());
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
@@ -290,7 +290,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void changeGameTurn(BattleController bc) {
+    public void changeGameTurn(final BattleController bc) {
         // TODO Auto-generated method stub
 
     }

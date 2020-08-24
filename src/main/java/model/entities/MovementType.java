@@ -12,19 +12,21 @@ public enum MovementType {
     /**
      * Represents an Entity that cannot move.
      */
-    NONE(0),
-    /**
-     * Represents a hero that walks by feet.
-     */
-    FEET(4),
+    NONE(Constants.DEFAULT_NONE_TEXT, Constants.DEFAULT_NONE_VALUE),
     /**
      * Represents a flying hero.
      */
-    FLYING(2);
+    FLYING(Constants.DEFAULT_FLYING_TEXT, Constants.DEFAULT_FLYING_VALUE),
+    /**
+     * Represents a hero that walks by feet.
+     */
+    FEET(Constants.DEFAULT_FEET_TEXT, Constants.DEFAULT_FEET_VALUE);
 
+    private final String text;
     private final int range;
 
-    MovementType(final int range) {
+    MovementType(final String text, final int range) {
+        this.text = text;
         this.range = range;
     }
 
@@ -37,12 +39,12 @@ public enum MovementType {
      */
     public static MovementType fromInteger(final int x) {
         switch (x) {
-        case 0:
+        case Constants.DEFAULT_NONE_VALUE:
             return MovementType.NONE;
-        case 1:
-            return MovementType.FEET;
-        case 2:
+        case Constants.DEFAULT_FLYING_VALUE:
             return MovementType.FLYING;
+        case Constants.DEFAULT_FEET_VALUE:
+            return MovementType.FEET;
         default:
             return MovementType.FEET;
         }
@@ -64,6 +66,11 @@ public enum MovementType {
 
     }
 
+    @Override
+    public String toString() {
+        return this.text + "(" + Integer.toString(this.range) + ")";
+    }
+
     /**
      * Getter for the movement range.
      * 
@@ -71,5 +78,14 @@ public enum MovementType {
      */
     public int getRange() {
         return this.range;
+    }
+
+    private static class Constants {
+        public static final int DEFAULT_NONE_VALUE = 0;
+        public static final int DEFAULT_FLYING_VALUE = 2;
+        public static final int DEFAULT_FEET_VALUE = 4;
+        public static final String DEFAULT_NONE_TEXT = "None";
+        public static final String DEFAULT_FLYING_TEXT = "Flying";
+        public static final String DEFAULT_FEET_TEXT = "Feet";
     }
 }

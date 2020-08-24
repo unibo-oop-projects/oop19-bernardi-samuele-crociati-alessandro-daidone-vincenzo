@@ -8,23 +8,25 @@ public enum AttackType {
     /**
      * Represent an Entity that cannot attack.
      */
-    NONE(Constants.DEFAULT_NONE_VALUE),
+    NONE(Constants.DEFAULT_NONE_TEXT, Constants.DEFAULT_NONE_VALUE),
     /**
      * Represent an entity that attacks with sword.
      */
-    SWORD(Constants.DEFAULT_SWORD_VALUE),
+    SWORD(Constants.DEFAULT_SWORD_TEXT, Constants.DEFAULT_SWORD_VALUE),
     /**
      * Represent an entity that attacks with polearm.
      */
-    POLEARM(Constants.DEFAULT_POLEARM_VALUE),
+    POLEARM(Constants.DEFAULT_POLEARM_TEXT, Constants.DEFAULT_POLEARM_VALUE),
     /**
      * Represent an entity that attacks with bow.
      */
-    BOW(Constants.DEFAULT_BOW_VALUE);
+    BOW(Constants.DEFAULT_BOW_TEXT, Constants.DEFAULT_BOW_VALUE);
 
     private final int range;
+    private String text;
 
-    AttackType(final int range) {
+    AttackType(final String text, final int range) {
+        this.text = text;
         this.range = range;
     }
 
@@ -59,10 +61,19 @@ public enum AttackType {
         return this.range;
     }
 
+    @Override
+    public String toString() {
+        return this.text + "(" + Integer.toString(this.range) + ")";
+    }
+
     private static class Constants {
         public static final int DEFAULT_NONE_VALUE = 0;
         public static final int DEFAULT_SWORD_VALUE = 1;
         public static final int DEFAULT_POLEARM_VALUE = 2;
         public static final int DEFAULT_BOW_VALUE = 3;
+        public static final String DEFAULT_NONE_TEXT = "None";
+        public static final String DEFAULT_SWORD_TEXT = "Sword";
+        public static final String DEFAULT_POLEARM_TEXT = "Polearm";
+        public static final String DEFAULT_BOW_TEXT = "Bow";
     }
 }

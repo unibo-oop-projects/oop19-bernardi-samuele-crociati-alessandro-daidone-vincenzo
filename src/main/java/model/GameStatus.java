@@ -12,9 +12,13 @@ public enum GameStatus {
      */
     UNINITIALIZED,
     /**
-     * A Team has lost every member.
+     * Team 1 won.
      */
-    OVER,
+    PLAYER1_WON,
+    /**
+     * Team 2 won.
+     */
+    PLAYER2_WON,
     /**
      * The game is running.
      */

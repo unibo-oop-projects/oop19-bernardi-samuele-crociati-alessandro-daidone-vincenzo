@@ -64,9 +64,9 @@ public class MapEditorController {
     private TextField txtMapName;
 
     /*
-    private final Label columnslabel = new Label();
-    private final Label rowslabel = new Label();
-    private int p;*/
+     * private final Label columnslabel = new Label(); private final Label rowslabel
+     * = new Label(); private int p;
+     */
 
     private static final String SEPARATOR = System.getProperty("file.separator");
 
@@ -102,7 +102,8 @@ public class MapEditorController {
     private static final int MIN_HEIGHT_BUTTON = 20;
     private static final int MIN_WIDTH_BUTTON = 30;
 
-    private static final String SAVINGPATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "maps" + SEPARATOR;
+    private static final String SAVINGPATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
+            + SEPARATOR + "maps" + SEPARATOR;
 
     // Variabili locali ai fini del programma
     private int portals;
@@ -269,13 +270,12 @@ public class MapEditorController {
             onLoad(COL_MAX_MAP, ROWS_MAX_MAP);
         }
         // Aggiungo per scopo di debugging
-        /*columnslabel.setText("Columns: " + Integer.toString(grid.getColumnCount()));
-        rowslabel.setText("Rows: " + Integer.toString(grid.getRowCount()));
-        if (p == 0) {
-            southflowpane.getChildren().add(columnslabel);
-            southflowpane.getChildren().add(rowslabel);
-            p++;
-        }*/
+        /*
+         * columnslabel.setText("Columns: " + Integer.toString(grid.getColumnCount()));
+         * rowslabel.setText("Rows: " + Integer.toString(grid.getRowCount())); if (p ==
+         * 0) { southflowpane.getChildren().add(columnslabel);
+         * southflowpane.getChildren().add(rowslabel); p++; }
+         */
     }
 
     // Metodo OnLoad richiamato nell'event handler "eventButtonMapSize": Crea la

@@ -407,9 +407,8 @@ public class CharacterEditorController {
     }
 
     private String getCharacterToString() {
-        return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText()
-                + "\n" + "Salute: " + txtHP.getText() + "\n"
-                + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
+        return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText() + "\n" + "Salute: "
+                + txtHP.getText() + "\n" + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
                 + cbMovType.getValue() + "\n" + "AttackType: " + cbAtkType.getValue();
 
     }

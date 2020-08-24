@@ -273,7 +273,7 @@ public final class ControllerDummy implements Controller {
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
-        case DESELECT_ENTITY:
+        case UNSELECT_ENTITY:
             // this.v.updatePickerSelectionPosition(this.m.getGameSelectionPosition().orElse(null));
             final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
             if (!Objects.isNull(heroInfoDeselect)) {

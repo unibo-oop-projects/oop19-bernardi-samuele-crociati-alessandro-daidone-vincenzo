@@ -35,13 +35,6 @@ public final class ControllerDummy implements Controller {
     private static final int DUMMY_MAGE_HP = 50;
     private static final int DUMMY_MAGE_ATTACK = 10;
     private static final int DUMMY_MAGE_DEFENSE = 5;
-    private static final int INFO_NAME_POS = 0;
-    private static final int INFO_MAXHP_POS = 1;
-    private static final int INFO_CURRENTHP_POS = 2;
-    private static final int INFO_ATTACK_POS = 3;
-    private static final int INFO_DEFENSE_POS = 4;
-    private static final int INFO_MOVEMENTTYPE_POS = 7;
-    private static final int INFO_ATTACKTYPE_POS = 8;
 
     private static Controller controllerInstance;
     private View v;
@@ -131,8 +124,9 @@ public final class ControllerDummy implements Controller {
             final HeroPickerController hpc) {
         this.m.setPickerSelection(row * columnCount + column);
         final List<String> infos = this.m.getPickerSelectionInfo();
-        this.v.showPickerSelectionInfo(infos.get(INFO_NAME_POS), infos.get(INFO_MAXHP_POS), infos.get(INFO_ATTACK_POS),
-                infos.get(INFO_DEFENSE_POS), infos.get(INFO_MOVEMENTTYPE_POS), infos.get(INFO_ATTACKTYPE_POS), hpc);
+        this.v.showPickerSelectionInfo(infos.get(Entities.INFO_NAME_POS), infos.get(Entities.INFO_MAXHP_POS),
+                infos.get(Entities.INFO_ATTACK_POS), infos.get(Entities.INFO_DEFENSE_POS),
+                infos.get(Entities.INFO_MOVEMENTTYPE_POS), infos.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
     private String resourceFromName(final String name) {
@@ -199,9 +193,9 @@ public final class ControllerDummy implements Controller {
     @Override
     public void pickerSelectionInfo(final HeroPickerController hpc) {
         final List<String> heroInfo = this.m.getPickerSelectionInfo();
-        this.v.showPickerSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS), heroInfo.get(INFO_MOVEMENTTYPE_POS),
-                heroInfo.get(INFO_ATTACKTYPE_POS), hpc);
+        this.v.showPickerSelectionInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
+                heroInfo.get(Entities.INFO_ATTACK_POS), heroInfo.get(Entities.INFO_DEFENSE_POS),
+                heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
     /// BATTLE
@@ -221,7 +215,7 @@ public final class ControllerDummy implements Controller {
         this.v.drawArenaTerrain(arenaMap, bc);
         final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
         for (final Entity e : this.m.getAliveEntities()) {
-            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(INFO_NAME_POS)));
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
         }
         this.v.drawAliveEntities(aliveEntities, bc);
         this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
@@ -230,9 +224,11 @@ public final class ControllerDummy implements Controller {
     @Override
     public void battleSelectionInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameSelectionInfo();
-        this.v.showGameSelectionInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
-                heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+        this.v.showGameSelectionInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
+                heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS),
+                heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                heroInfo.get(Entities.INFO_ATTACKTYPE_POS), heroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
+                heroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
     }
 
     @Override
@@ -240,9 +236,11 @@ public final class ControllerDummy implements Controller {
         final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
         if (!Objects.isNull(heroInfo)) {
             if (!heroInfo.isEmpty()) {
-                this.v.showGameCursorInfo(heroInfo.get(INFO_NAME_POS), heroInfo.get(INFO_MAXHP_POS),
-                        heroInfo.get(INFO_CURRENTHP_POS), heroInfo.get(INFO_ATTACK_POS), heroInfo.get(INFO_DEFENSE_POS),
-                        heroInfo.get(INFO_MOVEMENTTYPE_POS), heroInfo.get(INFO_ATTACKTYPE_POS), bc);
+                this.v.showGameCursorInfo(heroInfo.get(Entities.INFO_NAME_POS), heroInfo.get(Entities.INFO_MAXHP_POS),
+                        heroInfo.get(Entities.INFO_CURRENTHP_POS), heroInfo.get(Entities.INFO_ATTACK_POS),
+                        heroInfo.get(Entities.INFO_DEFENSE_POS), heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                        heroInfo.get(Entities.INFO_ATTACKTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS),
+                        heroInfo.get(Entities.INFO_ATTACKSTATUS_POS), bc);
                 this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
                 this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
             }
@@ -269,7 +267,9 @@ public final class ControllerDummy implements Controller {
                     heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
                     heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
                     heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
+                    heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
+                    heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
@@ -284,10 +284,12 @@ public final class ControllerDummy implements Controller {
                             heroInfoDeselect.get(Entities.INFO_ATTACK_POS),
                             heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
                             heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
+                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
+                            heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS), bc);
                 }
             } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
+                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
 
             }
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);

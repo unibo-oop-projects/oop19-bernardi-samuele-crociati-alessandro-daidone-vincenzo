@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
+
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uicontrollers.BattleController">
    <center>
       <GridPane fx:id="battlegrid" alignment="CENTER" prefHeight="360.0" prefWidth="470.0">
@@ -35,14 +36,18 @@
       </GridPane>
    </center>
    <bottom>
-      <HBox BorderPane.alignment="BOTTOM_RIGHT">
+      <HBox prefHeight="61.0" prefWidth="960.0" BorderPane.alignment="BOTTOM_RIGHT">
          <children>
             <Button fx:id="endTurn" mnemonicParsing="false" onMouseClicked="#changeTurn" prefHeight="50.0" prefWidth="110.0" text="End Turn">
                <HBox.margin>
-                  <Insets bottom="40.0" left="15.0" right="40.0" />
+                  <Insets />
                </HBox.margin>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
             </Button>
-         </children></HBox>
+         </children>
+      </HBox>
    </bottom>
    <left>
       <VBox prefWidth="180.0" BorderPane.alignment="CENTER">
@@ -50,7 +55,8 @@
             <Label text="Source">
                <font>
                   <Font size="30.0" />
-               </font></Label>
+               </font>
+            </Label>
             <GridPane>
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="134.0" minWidth="10.0" prefWidth="99.0" />
@@ -91,7 +97,8 @@
          </children>
          <padding>
             <Insets left="15.0" />
-         </padding></VBox>
+         </padding>
+      </VBox>
    </left>
    <right>
       <VBox prefWidth="180.0">
@@ -99,7 +106,8 @@
             <Label text="Target">
                <font>
                   <Font size="29.0" />
-               </font></Label>
+               </font>
+            </Label>
             <GridPane>
                <children>
                   <Label text="Max Health" GridPane.rowIndex="1" />
@@ -143,7 +151,8 @@
          </BorderPane.margin>
          <padding>
             <Insets left="15.0" />
-         </padding></VBox>
+         </padding>
+      </VBox>
    </right>
    <top>
       <Label fx:id="playerTurn" BorderPane.alignment="CENTER">

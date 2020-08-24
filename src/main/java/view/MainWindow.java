@@ -37,6 +37,7 @@ public final class MainWindow extends Application {
             stage.setScene(scene);
             scene.getStylesheets().add("/style/style.css");
             stage.show();
+            stage.setResizable(false);
             pStage = stage;
             pScene = scene;
         } catch (IOException e) {

@@ -21,7 +21,7 @@ import javafx.util.Pair;
 
 /**
  * 
- * 
+ * Controller dedicated to the Battle Scene.
  *
  */
 public class BattleController {
@@ -96,7 +96,10 @@ public class BattleController {
     /**
      * 
      * @param bc
+     *            the controller of the scene
      * @param p
+     *            the pair containing the maximum numbers of columns and rows of the
+     *            arena
      */
     public void initData(final BattleController bc, final Pair<Integer, Integer> p) {
         if (this.bc == null) {
@@ -106,6 +109,7 @@ public class BattleController {
         for (int irows = 0; irows <= p.getKey(); irows++) {
             for (int icols = 0; icols <= p.getValue(); icols++) {
                 final Button btn = new Button();
+                GridPane.setMargin(btn, null);
                 btn.setPrefSize(DEFAULT_PREFERRED_SIZE, DEFAULT_PREFERRED_SIZE);
                 btn.setOnAction(a -> {
                     System.out.println(btn.getId());
@@ -127,6 +131,9 @@ public class BattleController {
     /**
      * 
      * @param arenaMap
+     *            map containing coordinates of the terrain and terrain type of the
+     *            arena
+     * 
      */
     public void drawTerrain(final Map<Pair<Integer, Integer>, String> arenaMap) {
         for (final Map.Entry<Pair<Integer, Integer>, String> e : arenaMap.entrySet()) {
@@ -134,7 +141,7 @@ public class BattleController {
             final Button btn = getButton(battlegrid, e.getKey().getValue(), e.getKey().getKey());
             final BackgroundImage bImage = new BackgroundImage(terrainImg, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                    new BackgroundSize(btn.getWidth(), btn.getHeight(), true, true, true, false));
+                    new BackgroundSize(btn.getWidth(), btn.getHeight(), false, false, true, true));
             final Background backGround = new Background(bImage);
             btn.setBackground(backGround);
         }
@@ -143,6 +150,8 @@ public class BattleController {
     /**
      * 
      * @param aliveEntities
+     *            map containing coordinates and the names of the alive entities in
+     *            the arena
      */
     public void drawAlive(final Map<Pair<Integer, Integer>, String> aliveEntities) {
         for (final Map.Entry<Pair<Integer, Integer>, String> a : aliveEntities.entrySet()) {
@@ -184,11 +193,6 @@ public class BattleController {
         }
     }
 
-    /**
-     * 
-     * @param btnSource
-     */
-
     private void cellHover(final Button btnSource) { // NOPMD
         if (btnSource.isHover()) {
             btnSource.requestFocus();
@@ -204,14 +208,23 @@ public class BattleController {
     /**
      * 
      * @param name
+     *            name of the hero
      * @param maxHP
+     *            number of maximuim health points of the hero
      * @param currentHP
+     *            number of current health points of the hero
      * @param attack
+     *            attack points of the hero
      * @param defence
+     *            defence points of the hero
      * @param movementType
+     *            movement type of the hero
      * @param attackType
+     *            attack type of the hero
      * @param attackStatus
+     *            status of the attack of the hero
      * @param movementStatus
+     *            status of the movement of the hero
      */
     public void showSelectionInfo(final String name, final String maxHP, final String currentHP, final String attack,
             final String defence, final String movementType, final String attackType, final String attackStatus,
@@ -230,14 +243,23 @@ public class BattleController {
     /**
      * 
      * @param name
+     *            name of the hero
      * @param maxHP
+     *            number of maximuim health points of the hero
      * @param currentHP
+     *            number of current health points of the hero
      * @param attack
+     *            attack points of the hero
      * @param defence
+     *            defence points of the hero
      * @param movementType
+     *            movement type of the hero
      * @param attackType
+     *            attack type of the hero
      * @param attackStatus
+     *            status of the attack of the hero
      * @param movementStatus
+     *            status of the movement of the hero
      */
     public void showCursorInfo(final String name, final String maxHP, final String currentHP, final String attack,
             final String defence, final String movementType, final String attackType, final String attackStatus,
@@ -254,8 +276,8 @@ public class BattleController {
     }
 
     /**
-     * 
-     */
+    * 
+    */
     public void changeTurn() {
         ControllerDummy.getInstance().changeGameTurn(bc);
     }
@@ -263,6 +285,7 @@ public class BattleController {
     /**
      * 
      * @param turn
+     *            String rappresenting the turn of the next player
      */
     public void updateTurn(final String turn) {
         this.playerTurn.setText(turn);
@@ -271,6 +294,8 @@ public class BattleController {
     /**
      * 
      * @param positions
+     *            List containing all the cells coordinates avable for the hero to
+     *            move in
      */
     public void cursorSelectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         if (positions.isEmpty()) {
@@ -285,6 +310,8 @@ public class BattleController {
     /**
      * 
      * @param positions
+     *            List containing all the cells coordinates rappresenting the hero
+     *            attack range
      */
     public void cursorSelectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
         if (positions.isEmpty()) {
@@ -300,6 +327,8 @@ public class BattleController {
     /**
      * 
      * @param positions
+     *            List containing all the cells coordinates rappresenting the hero
+     *            attack range
      */
     public void selectionAttackCandidates(final List<Pair<Integer, Integer>> positions) {
         if (positions.isEmpty()) {
@@ -321,6 +350,8 @@ public class BattleController {
     /**
      * 
      * @param positions
+     *            List containing all the cell coordinates avable for the hero to
+     *            move in
      */
     public void selectionMovementCandidates(final List<Pair<Integer, Integer>> positions) {
         if (positions.isEmpty()) {
@@ -335,7 +366,9 @@ public class BattleController {
     /**
      * 
      * @param newPos
+     *            the new position of the moved hero
      * @param oldPos
+     *            the old position of the moved hero
      */
     public void updatePosition(final Pair<Integer, Integer> newPos, final Pair<Integer, Integer> oldPos) {
         final Button newBtn = getButton(battlegrid, newPos.getValue(), newPos.getKey());

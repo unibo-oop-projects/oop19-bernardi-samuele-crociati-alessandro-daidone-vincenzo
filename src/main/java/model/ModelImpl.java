@@ -313,6 +313,7 @@ public final class ModelImpl implements Model {
                             .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
                     selectionEntity.move(this.gameCursorPosition);
                     selectionEntity.setMovementStatus(MovementStatus.EXHAUSTED);
+                    this.gameSelectionPosition = Optional.empty();
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }

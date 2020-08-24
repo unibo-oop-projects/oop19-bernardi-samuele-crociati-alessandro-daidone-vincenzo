@@ -285,7 +285,6 @@ public final class ControllerDummy implements Controller {
                             heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
                             heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
                             heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS), bc);
-
                 }
             } else {
                 this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
@@ -295,7 +294,24 @@ public final class ControllerDummy implements Controller {
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case MOVE_ENTITY:
-            this.v.updateEntityPosition(bc, identifier, this.m.getGameSelectionPosition().get());
+            this.v.updateEntityPosition(bc, identifier, this.m.getGameCursorSelectionPosition());
+            final List<String> movedHeroInfo = this.m.getGameSelectionInfo();
+            if (!Objects.isNull(movedHeroInfo)) {
+                if (!movedHeroInfo.isEmpty()) {
+                    this.v.showGameSelectionInfo(movedHeroInfo.get(Entities.INFO_NAME_POS),
+                            movedHeroInfo.get(Entities.INFO_MAXHP_POS),
+                            movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
+                            movedHeroInfo.get(Entities.INFO_ATTACK_POS),
+                            movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
+                            movedHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                            movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
+                }
+            } else {
+                this.v.showGameSelectionInfo("", "", "", "", "", "", "", bc);
+
+            }
+            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             break;
         case ATTACKED_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();

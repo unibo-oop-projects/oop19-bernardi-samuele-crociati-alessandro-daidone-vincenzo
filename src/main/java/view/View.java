@@ -221,7 +221,7 @@ public interface View {
     void showGameCursorInfo(String string, String string2, String string3, String string4, String string5,
             String string6, String string7, BattleController bc);
 
-    void updateEntityPosition(BattleController bc, int identifier, Pair<Integer, Integer> newPos);
+    void updateEntityPosition(BattleController bc, String identifier, Pair<Integer, Integer> newPos);
 
     void updateGameTurn(BattleController bc, String turn);
 }

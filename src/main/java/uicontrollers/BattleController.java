@@ -159,7 +159,10 @@ public class BattleController {
 
     private void cellClick(final ActionEvent e) {
         final Button btnSource = (Button) e.getSource();
-        ControllerDummy.getInstance().gameSelectionAction(bc, Integer.parseInt(btnSource.getId()));
+        if(btnSource.graphicProperty().isNull().get()) {
+            
+        }
+            ControllerDummy.getInstance().gameSelectionAction(bc, btnSource.getId());
     }
 
     private void cellFocusChanged(final Button btnSource) {
@@ -274,6 +277,7 @@ public class BattleController {
             node.setStyle(null);
         }
     }
+
     /**
      * 
      * @param positions
@@ -285,11 +289,11 @@ public class BattleController {
         }
     }
 
-    public void updatePosition(final Pair<Integer, Integer> newPos, final int identifier) {
+    public void updatePosition(final Pair<Integer, Integer> newPos, final String identifier) {
         // the new button
         final Button btn = getButton(battlegrid, newPos.getValue(), newPos.getKey());
         for (final Node node : battlegrid.getChildren()) {
-            if (Integer.parseInt(node.getId()) == identifier) {
+            if (node.getId().equals(identifier)) {
                 // the old button
                 final Button oldBtn = (Button) node;
                 btn.setGraphic(oldBtn.getGraphic());

@@ -353,7 +353,7 @@ public final class ControllerImpl implements Controller {
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
             this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             break;
-        case ATTACKED_ENTITY:
+        case ATACK_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
             for (final Entity e : this.m.getAliveEntities()) {
                 aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));

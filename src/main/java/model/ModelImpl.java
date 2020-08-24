@@ -21,6 +21,7 @@ import model.entities.EntityStatus;
 import model.entities.Hero;
 import model.entities.MovementStatus;
 import model.entities.MovementType;
+import model.entities.Obstacle;
 import model.entities.Teams;
 import model.utilities.ActionPerformed;
 import model.utilities.TerrainType;
@@ -38,9 +39,10 @@ public final class ModelImpl implements Model {
     private final List<Pair<Hero, Boolean>> heroPool;
     private final List<Hero> team1;
     private final List<Hero> team2;
+    private final List<Obstacle> obstacles;
     private PlayerTurn pickerPlayerTurn;
     private PlayerTurn gamePlayerTurn;
-    private final GameStatus gameStatus;
+    private GameStatus gameStatus;
     private int teamSize;
     private int pickerSelectionPosition;
     private Optional<Pair<Integer, Integer>> gameSelectionPosition;
@@ -58,6 +60,7 @@ public final class ModelImpl implements Model {
             final PlayerTurn startingGamePlayerTurn, final GameStatus startingGameStatus, final int startingPosition) {
         this.team1 = new ArrayList<>();
         this.team2 = new ArrayList<>();
+        this.obstacles = new ArrayList<>();
         this.heroPool = new ArrayList<>();
         heroPool.stream().forEach(h -> this.addHeroToPool(h));
         this.teamSize = teamSize > 0 ? teamSize : DEFAULT_TEAM_SIZE;
@@ -102,6 +105,11 @@ public final class ModelImpl implements Model {
     }
 
     @Override
+    public List<Obstacle> getObstacles() {
+        return ImmutableList.copyOf(this.obstacles);
+    }
+
+    @Override
     public boolean isTeamOneFull() {
         return this.team1.size() == this.teamSize;
     }
@@ -135,6 +143,11 @@ public final class ModelImpl implements Model {
         } else {
             throw new TeamAlreadyFullException();
         }
+    }
+
+    @Override
+    public void addObstacle(final Obstacle obstacle) {
+        this.obstacles.add(obstacle);
     }
 
     @Override
@@ -181,6 +194,7 @@ public final class ModelImpl implements Model {
     public void changeGameTurn() {
         this.gamePlayerTurn = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? PlayerTurn.PLAYER_TWO
                 : PlayerTurn.PLAYER_ONE;
+        this.gameSelectionPosition = Optional.empty();
         Teams.energizeAllTeam(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2);
     }
 
@@ -280,19 +294,22 @@ public final class ModelImpl implements Model {
             if (this.gameSelectionPosition.isPresent()) {
                 final Entity selectionEntity = this.getAliveEntities().stream()
                         .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get();
-                if (!selectionEntity.isAttackExhausted() && this.canBeFought(cursorEntity.get().getPosition())) {
-                    cursorEntity.get()
-                            .loseHP(this.getAliveEntities().stream()
-                                    .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
-                                    .get().getAttack());
+                if (!selectionEntity.isAttackExhausted() && this.canBeFought(cursorEntity.get())) {
+                    cursorEntity.get().loseHP(selectionEntity.getAttack());
                     if (cursorEntity.get().getCurrentHP() <= 0) {
                         cursorEntity.get().setStatus(EntityStatus.DEAD);
                     }
                     selectionEntity.setAttackStatus(AttackStatus.EXHAUSTED);
+                    if (Teams.isTeamDead(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team2 : this.team1)) {
+                        this.gameStatus = this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? GameStatus.PLAYER1_WON
+                                : GameStatus.PLAYER2_WON;
+                        return this.gameStatus == GameStatus.PLAYER1_WON ? ActionPerformed.PLAYER1_WON
+                                : ActionPerformed.PLAYER2_WON;
+                    }
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
-                    return ActionPerformed.ATTACKED_ENTITY;
+                    return ActionPerformed.ATACK_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
                     return ActionPerformed.UNSELECT_ENTITY;
@@ -473,9 +490,10 @@ public final class ModelImpl implements Model {
     @Override
     public List<Entity> getAliveEntities() {
         return new ArrayList<>(Stream
-                .concat(this.team1.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)),
-                        this.team2.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)))
-                .collect(Collectors.toList()));
+                .of(this.team1.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)),
+                        this.team2.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)),
+                        this.obstacles.stream().filter(o -> !o.getStatus().equals(EntityStatus.DEAD)))
+                .flatMap(s -> s).collect(Collectors.toList()));
     }
 
     @Override
@@ -508,8 +526,12 @@ public final class ModelImpl implements Model {
         }
     }
 
-    private boolean canBeFought(final Pair<Integer, Integer> pos) {
-        return this.getGameSelectionAttackCandidates().contains(pos) ? true : false;
+    private boolean canBeFought(final Entity entity) {
+        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team2.contains(entity)
+                : this.team1.contains(entity) || this.obstacles.contains(entity)) {
+            return this.getGameSelectionAttackCandidates().contains(entity.getPosition()) ? true : false;
+        }
+        return false;
     }
 
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
@@ -520,5 +542,4 @@ public final class ModelImpl implements Model {
     public Pair<Integer, Integer> getOldGameSelection() {
         return this.oldGameSelection;
     }
-
 }

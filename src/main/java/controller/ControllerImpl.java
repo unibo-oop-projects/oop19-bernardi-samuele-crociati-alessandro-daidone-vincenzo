@@ -48,9 +48,14 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
-        /* Leggere Tutti i Nomi delle Mappe da resources/maps/definitions */
-        mapNames.add("DUMMY");
-        mapNames.add("DUMMY2");
+        /* Leggo Tutti i Nomi delle Mappe da resources/maps/definitions */
+        File folder = new File("src/resources/maps/definitions");
+        File[] listOfFiles = folder.listFiles();
+        for (int i = 0; i < listOfFiles.length; i++) {
+          if (listOfFiles[i].isFile()) {
+            mapNames.add(listOfFiles[i].getName());
+          }
+        }
         this.v.showPrePickerScreen(mapNames);
     }
 

@@ -44,6 +44,7 @@ public final class ModelImpl implements Model {
     private int teamSize;
     private int pickerSelectionPosition;
     private Optional<Pair<Integer, Integer>> gameSelectionPosition;
+    private Pair<Integer, Integer> oldGameSelection;
     private Pair<Integer, Integer> gameCursorPosition;
     private ModelStatus modelStatus;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
@@ -66,6 +67,7 @@ public final class ModelImpl implements Model {
         this.gameStatus = startingGameStatus;
         this.pickerSelectionPosition = startingPosition >= 0 ? startingPosition
                 : DEFAULT_STARTING_PICKER_SELECTION_POSITION;
+        this.oldGameSelection = new Pair<>(0, 0);
         this.gameCursorPosition = new Pair<>(0, 0);
         this.gameSelectionPosition = Optional.empty();
         this.modelStatus = ModelStatus.ACTIVE;
@@ -315,6 +317,7 @@ public final class ModelImpl implements Model {
                 if (!selectionEntity.isMovementExhausted() && this.canBeMovedTo(this.gameCursorPosition)) {
                     selectionEntity.move(this.gameCursorPosition);
                     selectionEntity.setMovementStatus(MovementStatus.EXHAUSTED);
+                    this.oldGameSelection = this.gameSelectionPosition.get();
                     this.gameSelectionPosition = Optional.empty();
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
@@ -512,6 +515,11 @@ public final class ModelImpl implements Model {
 
     private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
         return this.getGameSelectionMovementCandidates().contains(pos) ? true : false;
+    }
+
+    @Override
+    public Pair<Integer, Integer> getOldGameSelection() {
+        return this.oldGameSelection;
     }
 
 }

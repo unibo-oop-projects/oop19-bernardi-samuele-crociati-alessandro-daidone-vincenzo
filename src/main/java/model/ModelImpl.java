@@ -26,6 +26,7 @@ import model.utilities.ModelStatus;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
+import utilities.EntityStatus;
 
 public final class ModelImpl implements Model {
     private static final int DEFAULT_MAP_HEIGTH = 8;
@@ -292,7 +293,10 @@ public final class ModelImpl implements Model {
                             .loseHP(this.getAliveEntities().stream()
                                     .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst()
                                     .get().getAttack());
-                    cursorEntity.get().setAttackStatus(AttackStatus.EXHAUSTED);
+                    if (cursorEntity.get().getCurrentHP() <= 0) {
+                        cursorEntity.get().setStatus(EntityStatus.DEAD);
+                    }
+                    selectionEntity.setAttackStatus(AttackStatus.EXHAUSTED);
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
@@ -476,7 +480,10 @@ public final class ModelImpl implements Model {
 
     @Override
     public List<Entity> getAliveEntities() {
-        return new ArrayList<>(Stream.concat(this.team1.stream(), this.team2.stream()).collect(Collectors.toList()));
+        return new ArrayList<>(Stream
+                .concat(this.team1.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)),
+                        this.team2.stream().filter(e -> !e.getStatus().equals(EntityStatus.DEAD)))
+                .collect(Collectors.toList()));
     }
 
     @Override

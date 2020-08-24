@@ -424,5 +424,22 @@ public class CharacterEditorController {
                 + cbMovType.getValue() + "\n" + "AttackType: " + cbAtkType.getValue();
 
     }
+    /*
+    private int convertAttackType(AttackType atk){
+
+            if(atk.equals(AttackType.NONE)){
+                Constants.DEFAULT_NONE_VALUE;
+            }
+            if(atk.equals(AttackAttackType.SWORD)){
+                return 1;
+            }
+            if(atk.equals(AttackAttackType.POLEARM)){
+                return 2;
+            }
+            if(atk.equals(AttackAttackType.BOW)){
+                return 3;
+            }
+            return 1;
+    }*/
 
 }

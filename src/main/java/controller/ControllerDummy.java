@@ -299,10 +299,8 @@ public final class ControllerDummy implements Controller {
             if (!Objects.isNull(movedHeroInfo)) {
                 if (!movedHeroInfo.isEmpty()) {
                     this.v.showGameSelectionInfo(movedHeroInfo.get(Entities.INFO_NAME_POS),
-                            movedHeroInfo.get(Entities.INFO_MAXHP_POS),
-                            movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACK_POS),
-                            movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
+                            movedHeroInfo.get(Entities.INFO_MAXHP_POS), movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
+                            movedHeroInfo.get(Entities.INFO_ATTACK_POS), movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
                             movedHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
                             movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS), bc);
                 }
@@ -312,6 +310,7 @@ public final class ControllerDummy implements Controller {
             }
             this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
             this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
+            this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             break;
         case ATTACKED_ENTITY:
             final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();

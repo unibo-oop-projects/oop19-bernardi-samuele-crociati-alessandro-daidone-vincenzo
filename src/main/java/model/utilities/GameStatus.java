@@ -1,7 +1,7 @@
 /**
  * 
  */
-package model;
+package model.utilities;
 
 /**
  * Enumeration to define the status of the Model.

@@ -10,6 +10,8 @@ import model.entities.Entity;
 import model.entities.Hero;
 import model.entities.Obstacle;
 import model.utilities.ActionPerformed;
+import model.utilities.GameStatus;
+import model.utilities.PlayerTurn;
 import model.utilities.TerrainType;
 import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;

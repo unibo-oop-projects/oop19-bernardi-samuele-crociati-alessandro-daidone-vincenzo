@@ -22,12 +22,6 @@ import model.utilities.exceptions.TeamAlreadyFullException;
  * itself with all active entities.
  */
 public interface Model {
-
-    /**
-     * Starts the hero picker in model.
-     */
-    void startPicker();
-
     /**
      * Starts the game in model.
      */
@@ -55,12 +49,14 @@ public interface Model {
     List<Obstacle> getObstacles();
 
     /**
+     * Whether team one is full or not.
      *
      * @return true if team one is full
      */
     boolean isTeamOneFull();
 
     /**
+     * Whether team two is full or not.
      *
      * @return true if team two is full
      */
@@ -141,7 +137,7 @@ public interface Model {
     PlayerTurn getPickerPlayerTurn();
 
     /**
-     * Changes the player turn during the game phase in the model.
+     * Changes the player turn during the game phase in the model. (P1->P2 - P2->P1)
      */
     void changeGameTurn();
 
@@ -158,8 +154,6 @@ public interface Model {
      * @return the arena as a map
      */
     Map<Pair<Integer, Integer>, TerrainType> getArenaMap();
-
-    /// PREPICKER
 
     /**
      * Setter for the team size (standard size will be used if not specified).
@@ -180,8 +174,6 @@ public interface Model {
      *            the width of the map
      */
     void generateArenaMap(List<TerrainType> arenaMap, int height, int width);
-
-    /// PICKER
 
     /**
      * Moves the picker selection steps amount of times.
@@ -213,8 +205,6 @@ public interface Model {
      * @return the info of the selection
      */
     List<String> getPickerSelectionInfo();
-
-    /// GAME
 
     /**
      * Getter for the game selection position.
@@ -296,12 +286,14 @@ public interface Model {
     /**
      * 
      * @param newPosition
+     *            the new position
      */
     void setGameCursorPosition(Pair<Integer, Integer> newPosition);
 
     /**
      * 
      * @param newPosition
+     *            the new position
      */
     void setGameSelectionPosition(Pair<Integer, Integer> newPosition);
 

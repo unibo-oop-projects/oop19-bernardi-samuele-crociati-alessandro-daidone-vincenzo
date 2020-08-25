@@ -311,7 +311,7 @@ public final class ModelImpl implements Model {
                     if (Teams.isTeamExhausted(this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team1 : this.team2)) {
                         this.changeGameTurn();
                     }
-                    return ActionPerformed.ATACK_ENTITY;
+                    return ActionPerformed.ATTACK_ENTITY;
                 } else {
                     this.gameSelectionPosition = Optional.empty();
                     return ActionPerformed.UNSELECT_ENTITY;

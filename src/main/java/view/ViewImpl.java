@@ -189,4 +189,9 @@ public final class ViewImpl implements View {
     public void updateGameTurn(final BattleController bc, final String turn) {
         bc.updateTurn(turn);
     }
+
+    @Override
+    public void showVictoryMessage(final BattleController bc, final String victoryMessage) {
+        bc.victoryMessage(victoryMessage);
+    }
 }

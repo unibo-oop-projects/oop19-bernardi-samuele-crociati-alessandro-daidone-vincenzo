@@ -64,6 +64,9 @@ public class BattleController {
     private Label trgtName;
 
     @FXML
+    private Label winner;
+
+    @FXML
     private Label srcAtkType;
 
     @FXML
@@ -105,14 +108,11 @@ public class BattleController {
         if (this.bc == null) {
             this.bc = bc;
         }
-        System.out.println(p.toString());
         for (int irows = 0; irows <= p.getKey(); irows++) {
             for (int icols = 0; icols <= p.getValue(); icols++) {
                 final Button btn = new Button();
-                GridPane.setMargin(btn, null);
                 btn.setPrefSize(DEFAULT_PREFERRED_SIZE, DEFAULT_PREFERRED_SIZE);
                 btn.setOnAction(a -> {
-                    System.out.println(btn.getId());
                     this.cellClick(a);
                 });
                 btn.hoverProperty().addListener((obs, oldVal, newVal) -> {
@@ -183,6 +183,7 @@ public class BattleController {
     private void cellClick(final ActionEvent e) {
         final Button btnSource = (Button) e.getSource();
         ControllerDummy.getInstance().gameSelectionAction(bc, btnSource.getId());
+
     }
 
     private void cellFocusChanged(final Button btnSource) {
@@ -378,5 +379,13 @@ public class BattleController {
         final Button oldBtn = getButton(battlegrid, oldPos.getValue(), oldPos.getKey());
         newBtn.setGraphic(oldBtn.getGraphic());
         oldBtn.setGraphic(null);
+    }
+
+    /**
+     * 
+     * @param victoryMessage
+     */
+    public void victoryMessage(final String victoryMessage) {
+        this.winner.setText(victoryMessage);
     }
 }

@@ -248,4 +248,11 @@ public interface View {
      * @param turn
      */
     void updateGameTurn(BattleController bc, String turn);
+
+    /**
+     * 
+     * @param bc
+     * @param victoryMessage
+     */
+    void showVictoryMessage(BattleController bc, String victoryMessage);
 }

@@ -31,25 +31,14 @@ import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerImpl implements Controller { 
-    /**
-     * Creating Variables for manage View and Model.
-     */
     private View v;
     private Model m;
 
-    /**
-     * Method for setting Model Status.
-     */
     @Override
     public void loadModel() {
         this.m = new ModelImpl();
     }
 
-    /**
-     * Method for reading all the Heroes files from the folder "src/resources/heroes".
-     * And getting the Heroes Stats on the Hero pool by reading the .txt files of all the Heroes.
-     * Then Loading the Image for all the Heroes. 
-     */
     @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
@@ -86,21 +75,15 @@ public final class ControllerImpl implements Controller {
         this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
     }
 
-    /**
-     * Method for setting The Team Size.
-     */
     @Override
     public void setTeamSize(final int teamSize) {
         this.m.setTeamSize(teamSize);
     }
 
-    /**
-     * Method for reading all the Maps names from the folder "src/resources/maps/definitions". 
-     */
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
-        final File folder = new File("src/resources/maps/definitions");
+        final File folder = new File("src/resources/maps/");
         final File[] listOfMaps = folder.listFiles();
         for (int i = 0; i < listOfMaps.length; i++) {
             if (listOfMaps[i].isFile()) {
@@ -110,9 +93,6 @@ public final class ControllerImpl implements Controller {
         this.v.showPrePickerScreen(mapNames);
     }
 
-    /**
-     * Method for creating the Map from the name of the file.txt where the map is saved. 
-     */
     @Override
     public void chooseArenaMap(final String name) {
         int width = 0;
@@ -120,7 +100,7 @@ public final class ControllerImpl implements Controller {
         int cells = 0;
         String[] charArray = null;
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final File file = new File("/src/main/resources/" + name + ".txt");
+        final File file = new File("/src/main/resources/maps/" + name + ".txt");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while (reader.readLine() == null) {
                 height = (int) (reader.lines()).count();
@@ -169,34 +149,22 @@ public final class ControllerImpl implements Controller {
         this.m.generateArenaMap(arenaMap, height, width);
     }
 
-    /**
-     * Method for Starting the GameLoop. 
-     */
     @Override
     public void startGameLoop() {
         this.v.startView();
 
     }
 
-    /**
-     * Method for setting View Status.
-     */
     @Override
     public void setView(final View v) {
         this.v = v;
     }
 
-    /**
-     * Method for getting the View Status.
-     */
     @Override
     public View getView() {
         return this.v;
     }
 
-    /**
-     * Method for creating the Map from the name of the file.txt where the map is saved. 
-     */
     @Override
     public void changePickerPosition(final int row, final int column, final int columnCount,
             final HeroPickerController hpc) {
@@ -214,18 +182,12 @@ public final class ControllerImpl implements Controller {
         return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
     }
 
-    /**
-     * Method for Updating the status oh the HeroPool.
-     */
     @Override
     public void updatePool(final HeroPickerController hpc) {
         this.v.updatePickerHeroPool(this.m.getHeroPool().get(this.m.getPickerSelectionPosition()).getValue(),
                 this.m.getPickerSelectionPosition(), hpc);
     }
 
-    /**
-     * Method that organize the Pick of the Heroes for the 2 Teams.
-     */
     @Override
     public void pickerSelectionAction(final HeroPickerController hpc, final int identifier) {
         try {
@@ -267,9 +229,6 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    /**
-     * Method for sending the Stats of the picked Hero. 
-     */
     @Override
     public void pickerSelectionInfo(final HeroPickerController hpc) {
         final List<String> heroInfo = this.m.getPickerSelectionInfo();
@@ -278,9 +237,6 @@ public final class ControllerImpl implements Controller {
                 heroInfo.get(Entities.INFO_MOVEMENTTYPE_POS), heroInfo.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
-    /**
-     * Method for Loading The Game Battle Scene
-     */
     @Override
     public void loadBattleScene() {
         final Pair<Integer, Integer> p = this.m.getArenaMap().entrySet().stream().map(e -> e.getKey())
@@ -288,9 +244,6 @@ public final class ControllerImpl implements Controller {
         this.v.showGameScreen(p);
     }
 
-    /**
-     * Method for Loading the Map and the Heroes that are currently on the Game. 
-     */
     @Override
     public void loadBattleMap(final BattleController bc) {
         final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
@@ -305,9 +258,6 @@ public final class ControllerImpl implements Controller {
         this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 
-    /**
-     * Method that gives info about The Stats of the enemy Hero selected.
-     */
     @Override
     public void battleSelectionInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameSelectionInfo();
@@ -318,9 +268,6 @@ public final class ControllerImpl implements Controller {
                 heroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
     }
 
-    /**
-     * Method that gives info about The Hero currently used.
-     */
     @Override
     public void battleCursorInfo(final BattleController bc) {
         final List<String> heroInfo = this.m.getGameCursorSelectionInfo();
@@ -340,18 +287,12 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    /**
-     * Method For changing the Cursor Position 
-     */
     @Override
     public void changeGameCursorPosition(final int row, final int column, final BattleController bc) {
         this.m.setGameCursorPosition(new Pair<>(row, column));
         this.battleCursorInfo(bc);
     }
 
-    /**
-     * Method for executing moving or attack actions during the Game.
-     */
     @Override
     public void gameSelectionAction(final BattleController bc, final String identifier) {
         final ActionPerformed result = this.m.selectGameCursorSelection();
@@ -394,9 +335,6 @@ public final class ControllerImpl implements Controller {
         }
     }
 
-    /**
-     * Method for changing the turn.
-     */
     @Override
     public void changeGameTurn(final BattleController bc) {
         this.m.changeGameTurn();

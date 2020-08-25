@@ -373,7 +373,7 @@ public final class ModelImpl implements Model {
         final int attackRange = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get().getAttackType()
                 .getRange();
-        return this.getCandidates(this.gameSelectionPosition.get(), attackRange);
+        return this.getAttackCandidates(this.gameSelectionPosition.get(), attackRange);
     }
 
     @Override
@@ -384,7 +384,7 @@ public final class ModelImpl implements Model {
         final MovementType movementType = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                 .getMovementType();
-        return this.getCandidates(this.gameSelectionPosition.get(), movementType.getRange());
+        return this.getMovementCandidates(this.gameSelectionPosition.get(), movementType);
     }
 
     @Override
@@ -402,7 +402,7 @@ public final class ModelImpl implements Model {
             return Collections.emptyList();
         }
         final int attackRange = ent.get().getAttackType().getRange();
-        return this.getCandidates(this.gameCursorPosition, attackRange);
+        return this.getAttackCandidates(this.gameCursorPosition, attackRange);
     }
 
     @Override
@@ -413,7 +413,7 @@ public final class ModelImpl implements Model {
             return Collections.emptyList();
         }
         final MovementType movementType = ent.get().getMovementType();
-        return this.getCandidates(this.gameCursorPosition, movementType.getRange());
+        return this.getMovementCandidates(this.gameCursorPosition, movementType);
     }
 
     @Override
@@ -465,24 +465,61 @@ public final class ModelImpl implements Model {
     }
 
     /**
-     * Calculates all of the positions reachable (to attack or move to) from the
-     * hero positioned on initialPosition.
+     * Calculates all of the positions reachable to attack from the hero positioned
+     * on initialPosition.
      * 
      * @param initialPosition
      *            the initial position
-     * @param range
-     *            the range (whether it's attack or movement doesn't matter)
-     * @return the list of candidates the hero in initialPosition can attack or move
-     *         to
+     * @param attackRange
+     *            the attack range
+     * @return the list of candidates the hero in initialPosition can attack
      */
-    private List<Pair<Integer, Integer>> getCandidates(final Pair<Integer, Integer> initialPosition, final int range) {
+    private List<Pair<Integer, Integer>> getAttackCandidates(final Pair<Integer, Integer> initialPosition,
+            final int attackRange) {
         final List<Pair<Integer, Integer>> candidates = new ArrayList<>();
         candidates.add(initialPosition);
-        for (int i = range; i > 0; i--) {
+        for (int i = attackRange; i > 0; i--) {
             final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
                 final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
                         .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
+                            .collect(Collectors.toList()).contains(candidate)) {
+                        candidates.add(candidate);
+                    }
+                });
+            }
+        }
+        candidates.remove(initialPosition);
+        return candidates;
+    }
+
+    /**
+     * Calculates all of the positions reachable to move to from the hero positioned
+     * on initialPosition.
+     * 
+     * @param initialPosition
+     *            the initial position
+     * @param movementType
+     *            the movement type
+     * @return the list of candidates the hero in initialPosition can move to
+     */
+    private List<Pair<Integer, Integer>> getMovementCandidates(final Pair<Integer, Integer> initialPosition,
+            final MovementType movementType) {
+        final List<Pair<Integer, Integer>> candidates = new ArrayList<>();
+        candidates.add(initialPosition);
+        for (int i = movementType.getRange(); i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .filter(e -> movementType.canStepOn(e.getValue())).map(e -> e.getKey())
                         .filter(p -> p.getKey() == oldCandidate.getKey()
                                 && (p.getValue() == oldCandidate.getValue() - 1
                                         || p.getValue() == oldCandidate.getValue() + 1)

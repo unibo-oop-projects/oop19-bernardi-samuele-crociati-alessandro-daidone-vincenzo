@@ -14,7 +14,6 @@ import java.util.stream.Stream;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -29,7 +28,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
-import javafx.stage.Stage;
 import view.MainWindow;
 
 public class MapEditorController {
@@ -255,10 +253,8 @@ public class MapEditorController {
              * System.out.println("Quitting..."); Platform.exit();
              */
 
-            Scene mainScene = MainWindow.getScene();
-            Stage mainStage = MainWindow.getStage();
-            mainStage.setScene(mainScene);
-            mainStage.show();
+            MainWindow.getStage().setScene(MainWindow.getScene());
+            MainWindow.getStage().show();
         }
     }
 

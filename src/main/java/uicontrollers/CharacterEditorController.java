@@ -13,7 +13,6 @@ import javax.imageio.ImageIO;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -29,7 +28,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
-import javafx.stage.Stage;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
@@ -211,10 +209,9 @@ public class CharacterEditorController {
             /*
              * System.out.println("Quitting..."); Platform.exit();
              */
-            Scene mainScene = MainWindow.getScene();
-            Stage mainStage = MainWindow.getStage();
-            mainStage.setScene(mainScene);
-            mainStage.show();
+
+            MainWindow.getStage().setScene(MainWindow.getScene());
+            MainWindow.getStage().show();
         }
 
         // CASO IN CUI VENGA PREMUTO IL TASTO IMPORT

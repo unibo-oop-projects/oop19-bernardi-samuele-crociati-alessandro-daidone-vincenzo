@@ -6,7 +6,6 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -20,7 +19,6 @@ import model.ModelImpl;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.Entity;
-import model.entities.EntityType;
 import model.entities.Hero;
 import model.entities.MovementType;
 import model.entities.Obstacle;
@@ -33,14 +31,6 @@ import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
-    private static final String DUMMY_WARRIOR_NAME = "Warrior";
-    private static final int DUMMY_WARRIOR_HP = 75;
-    private static final int DUMMY_WARRIOR_ATTACK = 6;
-    private static final int DUMMY_WARRIOR_DEFENSE = 5;
-    private static final String DUMMY_MAGE_NAME = "Mage";
-    private static final int DUMMY_MAGE_HP = 50;
-    private static final int DUMMY_MAGE_ATTACK = 10;
-    private static final int DUMMY_MAGE_DEFENSE = 5;
     private View v;
     private Model m;
 
@@ -88,21 +78,6 @@ public final class ControllerImpl implements Controller {
                   e.printStackTrace();
               }
           }
-          /*
-        heroPool.add(createDummyWarrior());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        heroPool.add(createDummyMage());
-        */
         this.m.setHeroPool(List.copyOf(heroPool));
         final List<String> heroImages = new ArrayList<>();
         for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
@@ -166,6 +141,8 @@ public final class ControllerImpl implements Controller {
             }
             if ("T".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
+                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0, new Pair<>(i, i / height));
+                this.m.addObstacle(obstacle);
             }
         }
         this.m.generateArenaMap(arenaMap, height, width);
@@ -199,16 +176,6 @@ public final class ControllerImpl implements Controller {
 
     private String resourceFromName(final String name) {
         return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
-    }
-
-    private Hero createDummyMage() {
-        return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
-                AttackType.BOW, new Pair<>(0, 0));
-    }
-
-    private Hero createDummyWarrior() {
-        return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
-                MovementType.FEET, AttackType.SWORD, new Pair<>(0, 0));
     }
 
     @Override

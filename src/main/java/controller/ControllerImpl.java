@@ -31,14 +31,6 @@ import uicontrollers.HeroPickerController;
 import view.View;
 
 public final class ControllerImpl implements Controller {
-    private static final String DUMMY_WARRIOR_NAME = "Warrior";
-    private static final int DUMMY_WARRIOR_HP = 75;
-    private static final int DUMMY_WARRIOR_ATTACK = 6;
-    private static final int DUMMY_WARRIOR_DEFENSE = 5;
-    private static final String DUMMY_MAGE_NAME = "Mage";
-    private static final int DUMMY_MAGE_HP = 50;
-    private static final int DUMMY_MAGE_ATTACK = 10;
-    private static final int DUMMY_MAGE_DEFENSE = 5;
     private View v;
     private Model m;
 
@@ -120,6 +112,26 @@ public final class ControllerImpl implements Controller {
          * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
          * heroPool.add(createDummyMage());
          */
+          for (int i = 0; i < listOfHeroes.length; i++) {
+              try (BufferedReader reader = new BufferedReader(new FileReader(listOfHeroes[i]))) {
+                  final StringBuffer sb = new StringBuffer();
+                  reader.lines().forEach(line -> { sb.append(line); });
+                  final String oneline = sb.toString(); 
+                  final String[] arrayString = oneline.split("\\s+"); 
+                  String[] stat = new String[3];
+                  int j = 0;
+                  for (final String s : arrayString) {
+                      if (s.matches(".*\\d.*")) { 
+                          stat[j] = s;
+                          j++;
+                          }
+                      }
+                  heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]), Integer.parseInt(stat[2]), MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])), AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0))); 
+              }
+              catch (IOException e) {
+                  e.printStackTrace();
+              }
+          }
         this.m.setHeroPool(List.copyOf(heroPool));
         final List<String> heroImages = new ArrayList<>();
         for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
@@ -184,6 +196,8 @@ public final class ControllerImpl implements Controller {
             }
             if ("T".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
+                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0, new Pair<>(i, i / height));
+                this.m.addObstacle(obstacle);
             }
         }
         this.m.generateArenaMap(arenaMap, height, width);
@@ -217,16 +231,6 @@ public final class ControllerImpl implements Controller {
 
     private String resourceFromName(final String name) {
         return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
-    }
-
-    private Hero createDummyMage() {
-        return new Hero(DUMMY_MAGE_NAME, DUMMY_MAGE_HP, DUMMY_MAGE_ATTACK, DUMMY_MAGE_DEFENSE, MovementType.FEET,
-                AttackType.BOW, new Pair<>(0, 0));
-    }
-
-    private Hero createDummyWarrior() {
-        return new Hero(DUMMY_WARRIOR_NAME, DUMMY_WARRIOR_HP, DUMMY_WARRIOR_ATTACK, DUMMY_WARRIOR_DEFENSE,
-                MovementType.FEET, AttackType.SWORD, new Pair<>(0, 0));
     }
 
     @Override

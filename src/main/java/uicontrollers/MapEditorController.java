@@ -151,7 +151,6 @@ public class MapEditorController {
                 // Creo il writer assegnando il nome file di myObj
                 try (FileWriter myWriter = new FileWriter(myObj)) {
                     System.out.println("Proseguo con la scrittura");
-                    int portalNo = 0;
                     // Debug Message
                     System.out.println("Saving...");
                     final int columnsNo = grid.getColumnCount();
@@ -173,25 +172,21 @@ public class MapEditorController {
                             delete = true;
                             break;
                         }
-                        if (SPAWN_CHAR.equals(bottone.getId())) {
-                            portalNo++;
-                        }
                         // Prendi l'id del Nodo bottone e scrivilo su file
                         myWriter.write(bottone.getId() + " ");
                         index++;
                     }
                     // Controllo infine che siano presenti almeno 2 portali
-                    /*  OPZIONE AGGIUNTIVA CHE ABBIAMO DECISO DI TOGLIERE IN CUI SONO PRESENTI SOLO DUE SPAWNER, UNO PER OGNI TEAM, UTILIZZATI PER
-                     * DISTRIBUIRE INTORNO I MEMBRI DEL TEAM 1 E DEL TEAM 2
-                     * PER QUESTIONI LOGISTICHE E DI DIFFICOLTà è STATO SCELTO POI DI RIMUOVERE QUESTA FUNZIONE
-                    if (portalNo < 2) {
-                        delete = true;
-                        final Alert alert = new Alert(AlertType.ERROR);
-                        alert.setTitle(ERRORTITLE);
-                        alert.setHeaderText(ERRORMESSAGE);
-                        alert.setContentText("Un portale sembra non essere stato assegnato!");
-                        alert.showAndWait();
-                    }*/
+                    /*
+                     * OPZIONE AGGIUNTIVA CHE ABBIAMO DECISO DI TOGLIERE IN CUI SONO PRESENTI SOLO
+                     * DUE SPAWNER, UNO PER OGNI TEAM, UTILIZZATI PER DISTRIBUIRE INTORNO I MEMBRI
+                     * DEL TEAM 1 E DEL TEAM 2 PER QUESTIONI LOGISTICHE E DI DIFFICOLTà è STATO
+                     * SCELTO POI DI RIMUOVERE QUESTA FUNZIONE if (portalNo < 2) { delete = true;
+                     * final Alert alert = new Alert(AlertType.ERROR); alert.setTitle(ERRORTITLE);
+                     * alert.setHeaderText(ERRORMESSAGE);
+                     * alert.setContentText("Un portale sembra non essere stato assegnato!");
+                     * alert.showAndWait(); }
+                     */
                     // Controllo che il file non sia da eliminare perchè incompleto
                     // In caso affermativo elimino la mappa creata
                     if (delete) {

@@ -18,12 +18,15 @@ public interface Controller {
     void loadModel();
 
     /**
-     * Loads map names into view.
+     * Method for reading all the Maps names from the folder "src/resources/maps/".
      */
     void loadMapNames();
 
     /**
-     * Loads the hero images into view.
+     * Method for reading all the Heroes files from the folder
+     * "src/resources/heroes". And getting the Heroes Stats on the Hero pool by
+     * reading the .txt files of all the Heroes. Then Loading the Image for all the
+     * Heroes.
      */
     void loadHeroImages();
 
@@ -65,7 +68,9 @@ public interface Controller {
     View getView();
 
     /**
-     * 
+     * Method for creating the Map from the name of the file.txt where the map is
+     * saved.
+     *
      * @param row
      * @param column
      * @param columnCount
@@ -74,49 +79,57 @@ public interface Controller {
     void changePickerPosition(int row, int column, int columnCount, HeroPickerController hpc);
 
     /**
-     * 
+     *
+     * Method for Updating the status oh the HeroPool.
+     *
      * @param hpc
      */
     void updatePool(HeroPickerController hpc);
 
     /**
+     * Method that organize the Pick of the Heroes for the 2 Teams.
+     *
      * @param hpc
      * @param identifier
      */
     void pickerSelectionAction(HeroPickerController hpc, int identifier);
 
     /**
-     * 
+     * Method for sending the Stats of the picked Hero.
+     *
      * @param hpc
      */
     void pickerSelectionInfo(HeroPickerController hpc);
 
     /**
-     * 
-     * 
+     * Method for Loading The Game Battle Scene.
      */
     void loadBattleScene();
 
     /**
-     * 
+     * Method for Loading the Map and the Heroes that are currently on the Game.
+     *
      * @param bc
      */
     void loadBattleMap(BattleController bc);
 
     /**
-     * 
+     * Method that gives info about The Stats of the enemy Hero selected.
+     *
      * @param bc
      */
     void battleSelectionInfo(BattleController bc);
 
     /**
-     * 
+     * Method that gives info about The Hero currently used.
+     *
      * @param bc
      */
     void battleCursorInfo(BattleController bc);
 
     /**
-     * 
+     * Method For changing the Cursor Position.
+     *
      * @param row
      * @param column
      * @param bc
@@ -124,13 +137,16 @@ public interface Controller {
     void changeGameCursorPosition(int row, int column, BattleController bc);
 
     /**
+     * Method for executing moving or attack actions during the Game.
+     *
      * @param bc
      * @param string
      */
     void gameSelectionAction(BattleController bc, String string);
 
     /**
-     * 
+     * Method for changing the turn.
+     *
      * @param bc
      */
     void changeGameTurn(BattleController bc);

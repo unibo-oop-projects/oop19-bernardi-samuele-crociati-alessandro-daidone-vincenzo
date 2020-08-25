@@ -1,6 +1,0 @@
-Nome: PROVANUOVA
-Forza: 12
-Salute: 15
-Difesa: 9
-MovementType: 2
-AttackType: 2

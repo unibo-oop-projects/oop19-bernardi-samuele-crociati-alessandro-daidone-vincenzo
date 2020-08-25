@@ -1,6 +1,6 @@
 package uicontrollers;
 
-import controller.ControllerDummy;
+import controller.ControllerImpl;
 import javafx.fxml.FXML;
 
 /**
@@ -11,17 +11,17 @@ public class MainMenuController {
 
     @FXML
     private void startGame() { // NOPMD
-        ControllerDummy.getInstance().loadMapNames();
+        ControllerImpl.getInstance().loadMapNames();
     }
 
     @FXML
     private void openMapEditor() { // NOPMD
-        ControllerDummy.getInstance().getView().showEditorScreen();
+        ControllerImpl.getInstance().getView().showEditorScreen();
     }
 
     @FXML
     private void openCharacterEditor() { // NOPMD
-        ControllerDummy.getInstance().getView().showCharacterEditorScreen();
+        ControllerImpl.getInstance().getView().showCharacterEditorScreen();
     }
 
     @FXML

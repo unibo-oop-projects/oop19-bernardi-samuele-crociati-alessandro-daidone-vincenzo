@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -29,6 +28,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
+import view.MainWindow;
 
 public class MapEditorController {
 
@@ -63,11 +63,6 @@ public class MapEditorController {
     @FXML
     private TextField txtMapName;
 
-    /*
-     * private final Label columnslabel = new Label(); private final Label rowslabel
-     * = new Label(); private int p;
-     */
-
     private static final String SEPARATOR = System.getProperty("file.separator");
 
     // Prelevo le immagini solo una volta senza che il codice diventi ridondante
@@ -75,8 +70,8 @@ public class MapEditorController {
     private static final String WATER_PATH = "/images/water.png";
     private static final String GRASS_PATH = "/images/earth.png";
     private static final String PORTAL_PATH = "/images/portalstone.jpg";
-    private static final String OBST_PATH = "/images/Hwall.png"; // Da definire
-    private static final String OBST2_PATH = "/images/Vwall.png"; // Da definire
+    private static final String OBST_PATH = "/images/Hwall.png";
+    private static final String OBST2_PATH = "/images/Vwall.png";
     private static final String MOUNTAIN_PATH = "/images/mountain.png";
 
     private static final String GRASS_CHAR = "E";
@@ -131,10 +126,10 @@ public class MapEditorController {
     private void handleButtonEventMapEditor(final ActionEvent e) { // NOPMD
         int fileNo = 0;
         boolean delete = false;
+        // CASO IN CUI VENGA PREMUTO IL TASTO "SAVE"
         if (e.getTarget() == btnSave) {
             final String s = txtMapName.getText();
             if (!s.isEmpty()) {
-                // Se viene cliccato il tasto Salva
                 // Creo il file dove scrivere la mappa da salvare
                 File myObj = new File(SAVINGPATH + txtMapName.getText() + ".txt");
                 try {
@@ -156,7 +151,6 @@ public class MapEditorController {
                 // Creo il writer assegnando il nome file di myObj
                 try (FileWriter myWriter = new FileWriter(myObj)) {
                     System.out.println("Proseguo con la scrittura");
-                    int portalNo = 0;
                     // Debug Message
                     System.out.println("Saving...");
                     final int columnsNo = grid.getColumnCount();
@@ -178,22 +172,21 @@ public class MapEditorController {
                             delete = true;
                             break;
                         }
-                        if (SPAWN_CHAR.equals(bottone.getId())) {
-                            portalNo++;
-                        }
                         // Prendi l'id del Nodo bottone e scrivilo su file
                         myWriter.write(bottone.getId() + " ");
                         index++;
                     }
                     // Controllo infine che siano presenti almeno 2 portali
-                    if (portalNo < 2) {
-                        delete = true;
-                        final Alert alert = new Alert(AlertType.ERROR);
-                        alert.setTitle(ERRORTITLE);
-                        alert.setHeaderText(ERRORMESSAGE);
-                        alert.setContentText("Un portale sembra non essere stato assegnato!");
-                        alert.showAndWait();
-                    }
+                    /*
+                     * OPZIONE AGGIUNTIVA CHE ABBIAMO DECISO DI TOGLIERE IN CUI SONO PRESENTI SOLO
+                     * DUE SPAWNER, UNO PER OGNI TEAM, UTILIZZATI PER DISTRIBUIRE INTORNO I MEMBRI
+                     * DEL TEAM 1 E DEL TEAM 2 PER QUESTIONI LOGISTICHE E DI DIFFICOLTà è STATO
+                     * SCELTO POI DI RIMUOVERE QUESTA FUNZIONE if (portalNo < 2) { delete = true;
+                     * final Alert alert = new Alert(AlertType.ERROR); alert.setTitle(ERRORTITLE);
+                     * alert.setHeaderText(ERRORMESSAGE);
+                     * alert.setContentText("Un portale sembra non essere stato assegnato!");
+                     * alert.showAndWait(); }
+                     */
                     // Controllo che il file non sia da eliminare perchè incompleto
                     // In caso affermativo elimino la mappa creata
                     if (delete) {
@@ -234,7 +227,6 @@ public class MapEditorController {
                     String fileline;
                     int fileRows = 0;
                     int fileColumns = 0;
-                    // DA RIVEDERE
                     fileline = read.lines().collect(Collectors.joining("\n"));
                     final List<String> lines = Stream.of(fileline.split("\n")).collect(Collectors.toList());
                     for (final String s : lines) {
@@ -253,14 +245,20 @@ public class MapEditorController {
             }
         }
         if (e.getTarget() == btnQuit) {
-            System.out.println("Quitting...");
-            Platform.exit();
+            // VECCHIA FUNZIONE PER QUITTING NON NECESSARIO DATO CHE DOVREBBE ANDARE
+            // INDIETRO
+            /*
+             * System.out.println("Quitting..."); Platform.exit();
+             */
+
+            MainWindow.getStage().setScene(MainWindow.getScene());
+            MainWindow.getStage().show();
         }
     }
 
     // EventHandler per i bottoni che decidono la grandezza della mappa da creare
     // Ogni volta che il bottone viene schiacciato viene chiamata il metodo OnLoad
-    // che dati una lunghezza e altezza prefissati, crea la griglia di bottoni
+    // che dati un'altezza e una larghezza prefissati, crea la griglia di bottoni
     @FXML
     private void eventButtonMapSize(final ActionEvent event) { // NOPMD
         if (event.getTarget() == btnSmallSize) {
@@ -272,13 +270,6 @@ public class MapEditorController {
         if (event.getTarget() == btnHighSize) {
             onLoad(COL_MAX_MAP, ROWS_MAX_MAP);
         }
-        // Aggiungo per scopo di debugging
-        /*
-         * columnslabel.setText("Columns: " + Integer.toString(grid.getColumnCount()));
-         * rowslabel.setText("Rows: " + Integer.toString(grid.getRowCount())); if (p ==
-         * 0) { southflowpane.getChildren().add(columnslabel);
-         * southflowpane.getChildren().add(rowslabel); p++; }
-         */
     }
 
     // Metodo OnLoad richiamato nell'event handler "eventButtonMapSize": Crea la
@@ -296,8 +287,7 @@ public class MapEditorController {
                 final Button bottone = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
                 bottone.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 // Aggiungo un listener con il corrispettivo eventhandler per ogni bottone
-                // creato
-                // nella griglia in modo che possa essere modificato
+                // creato nella griglia. In modo che possa essere modificato
                 // nel momento in cui l'utente vuole usare le caselle per creare la mappa
                 bottone.setOnAction((ActionEvent event) -> {
                     tileModify(event);
@@ -311,14 +301,11 @@ public class MapEditorController {
                 grid.getChildren().add(bottone);
                 GridPane.setHgrow(bottone, Priority.ALWAYS);
                 GridPane.setVgrow(bottone, Priority.ALWAYS);
-                // Impostazioni non necessarie ma da poter testare
-                // Grid.setFillWidth(bottone, true);
-                // Grid.setFillHeight(bottone, true);
-                // Grid.setGridLinesVisible(true);
             }
         }
     }
 
+    // Funzione richiamata nel caso in cui si vada a modificare la griglia
     private void tileModify(final ActionEvent e) {
         final Button tmp = (Button) e.getTarget();
         tmp.setText("");
@@ -355,15 +342,14 @@ public class MapEditorController {
             imageTile(PORTAL_PATH, tmp);
             tmp.setId(SPAWN_CHAR);
         }
-        // DA SISTEMARE
-        // OSTACOLO CHE SI RIFERISCE AL MURO VERTICALE???
         if (rbObsacle2.isSelected()) {
             imageTile(OBST2_PATH, tmp);
             tmp.setId(VWALL_CHAR);
         }
-        // AGGIUNGERE VOCE PER ANGOLO MURO
     }
 
+    // Metodo utilizzato per caricare l'immagine come Background all'interno dei
+    // bottoni nella griglia
     private void imageTile(final String imagepath, final Button modifiedbutton) {
         final Image image = new Image(imagepath, true);
         final ImageView imageView = new ImageView(image);
@@ -372,6 +358,7 @@ public class MapEditorController {
         imageView.fitHeightProperty().bind(modifiedbutton.heightProperty());
     }
 
+    // Metodo per rimuovere il portale localizzato in [indexColum,indexRow]
     private void removePortal(final int indexColumn, final int indexRow) {
 
         for (final Node node : grid.getChildren()) {
@@ -383,6 +370,7 @@ public class MapEditorController {
         }
     }
 
+    // Caricamento delle immagini nella griglia importata dall'utente tramite file
     private void creatingImportGrid(final List<String> file) {
         int index = 0;
         String idnode;

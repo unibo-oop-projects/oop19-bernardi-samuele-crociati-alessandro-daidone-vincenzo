@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import controller.ControllerDummy;
+import controller.ControllerImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -127,7 +127,7 @@ public class HeroPickerController {
      */
     public void heroClick(final ActionEvent e) {
         final HeroButton btnSource = (HeroButton) e.getSource();
-        ControllerDummy.getInstance().pickerSelectionAction(this.hpc, btnSource.getIdentifier());
+        ControllerImpl.getInstance().pickerSelectionAction(this.hpc, btnSource.getIdentifier());
     }
 
     /**
@@ -141,7 +141,7 @@ public class HeroPickerController {
     public void heroFocusChanged(final Button btnSource, final Boolean newVal, final int columns) {
         if (btnSource.isFocused()) {
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
+            ControllerImpl.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
                     GridPane.getColumnIndex(btnSource), columns, this.hpc);
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");
@@ -157,9 +157,9 @@ public class HeroPickerController {
     public void heroHover(final Button btnSource, final int columns) {
         if (btnSource.isHover()) {
             btnSource.requestFocus();
-            ControllerDummy.getInstance().pickerSelectionInfo(this.hpc);
+            ControllerImpl.getInstance().pickerSelectionInfo(this.hpc);
             btnSource.setStyle("-fx-border-color: #ff0000; -fx-border-width: 1px;");
-            ControllerDummy.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
+            ControllerImpl.getInstance().changePickerPosition(GridPane.getRowIndex(btnSource),
                     GridPane.getColumnIndex(btnSource), columns, this.hpc);
         } else {
             btnSource.setStyle("-fx-border-color: transparent;");
@@ -298,6 +298,6 @@ public class HeroPickerController {
 
     @FXML
     private void openGame() { // NOPMD
-        ControllerDummy.getInstance().loadBattleScene();
+        ControllerImpl.getInstance().loadBattleScene();
     }
 }

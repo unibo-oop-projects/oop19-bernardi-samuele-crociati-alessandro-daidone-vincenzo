@@ -10,7 +10,6 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 
-import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,6 +31,7 @@ import javafx.stage.FileChooser.ExtensionFilter;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
+import view.MainWindow;
 
 public class CharacterEditorController {
 
@@ -128,6 +128,9 @@ public class CharacterEditorController {
     private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "heroes";
 
+    private static final String SAVING_PATH_IMG = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
+            + SEPARATOR + "images";
+
     private static final String ERRORTITLE = "ATTENZIONE";
 
     public final void initData(final CharacterEditorController cec) {
@@ -175,7 +178,7 @@ public class CharacterEditorController {
                     System.out.println("Creato il filewriter");
 
                     ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png",
-                            new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".png"));
+                            new File(SAVING_PATH_IMG + SEPARATOR + txtFPgName.getText() + ".png"));
 
                     System.out.println("Immagine salvata correttamente");
 
@@ -206,9 +209,12 @@ public class CharacterEditorController {
         }
 
         if (event.getTarget() == btnQuit) {
+            /*
+             * System.out.println("Quitting..."); Platform.exit();
+             */
 
-            System.out.println("Quitting...");
-            Platform.exit();
+            MainWindow.getStage().setScene(MainWindow.getScene());
+            MainWindow.getStage().show();
         }
 
         // CASO IN CUI VENGA PREMUTO IL TASTO IMPORT
@@ -294,7 +300,7 @@ public class CharacterEditorController {
                     // formattazioni del testo.
                     // Questo metodo non è infallibile!
 
-                    final File directoryname = new File(SAVING_PATH);
+                    final File directoryname = new File(SAVING_PATH_IMG);
                     Image imageFounded = null;
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
@@ -446,5 +452,4 @@ public class CharacterEditorController {
         }
         return ERRORNUM;
     }
-
 }

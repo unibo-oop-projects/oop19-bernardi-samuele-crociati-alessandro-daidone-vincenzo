@@ -53,12 +53,34 @@ public final class ModelImpl implements Model {
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
     private int arenaHeight;
 
+    /**
+     * Generates the default ModelImpl.<br>
+     * Each setting can be later modified with the appropriate methods.
+     */
     public ModelImpl() {
         this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PICKER_PLAYER,
                 DEFAULT_STARTING_GAME_PLAYER_TURN, DEFAULT_STARTING_GAME_STATUS_TURN,
                 DEFAULT_STARTING_PICKER_SELECTION_POSITION);
     }
 
+    /**
+     * Generates the ModelImpl with the specified settings.
+     * 
+     * @param heroPool
+     *            The starting hero pool. If not specified (null or an empty
+     *            collection) an empty list will be generated that can be later
+     *            populated
+     * @param teamSize
+     *            The starting team size. It can be later modified.
+     * @param startingPickerPlayerTurn
+     *            The starting picker player turn. It can be later modified.
+     * @param startingGamePlayerTurn
+     *            The starting game player turn. It can be later modified.
+     * @param startingGameStatus
+     *            The starting game status. It can be later modified.
+     * @param startingPosition
+     *            The starting picker player position.
+     */
     public ModelImpl(final Collection<Hero> heroPool, final int teamSize, final PlayerTurn startingPickerPlayerTurn,
             final PlayerTurn startingGamePlayerTurn, final GameStatus startingGameStatus, final int startingPosition) {
         this.team1 = new ArrayList<>();
@@ -77,20 +99,6 @@ public final class ModelImpl implements Model {
         this.gameSelectionPosition = Optional.empty();
         this.arenaMap = new HashMap<>();
         this.arenaHeight = DEFAULT_MAP_HEIGHT;
-    }
-
-    /**
-     * Adds an hero to the pool.
-     * 
-     * @param hero
-     *            the hero to add
-     */
-    private void addHeroToPool(final Hero hero) {
-        this.heroPool.add(new Pair<>(Objects.requireNonNull(hero), true));
-    }
-
-    @Override
-    public void startPicker() {
     }
 
     @Override
@@ -357,32 +365,6 @@ public final class ModelImpl implements Model {
         return entity.isPresent() ? entity.get().getInfo() : null;
     }
 
-    private List<Pair<Integer, Integer>> getCandidates(final Pair<Integer, Integer> initialPosition, final int range) {
-        final List<Pair<Integer, Integer>> candidates = new ArrayList<>();
-        candidates.add(initialPosition);
-        for (int i = range; i > 0; i--) {
-            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
-            for (final Pair<Integer, Integer> oldCandidate : tmp) {
-                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
-                        .map(e -> e.getKey())
-                        .filter(p -> p.getKey() == oldCandidate.getKey()
-                                && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1)
-                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
-                                        || p.getKey() == oldCandidate.getKey() + 1))
-                        .distinct().collect(Collectors.toList());
-                newCandidates.forEach((candidate) -> {
-                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
-                            .collect(Collectors.toList()).contains(candidate)) {
-                        candidates.add(candidate);
-                    }
-                });
-            }
-        }
-        candidates.remove(initialPosition);
-        return candidates;
-    }
-
     @Override
     public List<Pair<Integer, Integer>> getGameSelectionAttackCandidates() {
         if (this.gameSelectionPosition.isEmpty()) {
@@ -391,7 +373,7 @@ public final class ModelImpl implements Model {
         final int attackRange = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get().getAttackType()
                 .getRange();
-        return this.getCandidates(this.gameSelectionPosition.get(), attackRange);
+        return this.getAttackCandidates(this.gameSelectionPosition.get(), attackRange);
     }
 
     @Override
@@ -402,7 +384,7 @@ public final class ModelImpl implements Model {
         final MovementType movementType = this.getAliveEntities().stream()
                 .filter(e -> e.getPosition().equals(this.gameSelectionPosition.get())).findFirst().get()
                 .getMovementType();
-        return this.getCandidates(this.gameSelectionPosition.get(), movementType.getRange());
+        return this.getMovementCandidates(this.gameSelectionPosition.get(), movementType);
     }
 
     @Override
@@ -420,7 +402,7 @@ public final class ModelImpl implements Model {
             return Collections.emptyList();
         }
         final int attackRange = ent.get().getAttackType().getRange();
-        return this.getCandidates(this.gameCursorPosition, attackRange);
+        return this.getAttackCandidates(this.gameCursorPosition, attackRange);
     }
 
     @Override
@@ -431,7 +413,7 @@ public final class ModelImpl implements Model {
             return Collections.emptyList();
         }
         final MovementType movementType = ent.get().getMovementType();
-        return this.getCandidates(this.gameCursorPosition, movementType.getRange());
+        return this.getMovementCandidates(this.gameCursorPosition, movementType);
     }
 
     @Override
@@ -448,6 +430,15 @@ public final class ModelImpl implements Model {
         return this.gameStatus;
     }
 
+    @Override
+    public Pair<Integer, Integer> getOldGameSelection() {
+        return this.oldGameSelection;
+    }
+
+    /**
+     * Sets the initial positions for every hero in each team depending on map size.
+     * and attack type (ranged units are further from enemy team)
+     */
     private void setTeamPositions() {
         int i = 0;
         int j = 0;
@@ -473,6 +464,101 @@ public final class ModelImpl implements Model {
         }
     }
 
+    /**
+     * Calculates all of the positions reachable to attack from the hero positioned
+     * on initialPosition.
+     * 
+     * @param initialPosition
+     *            the initial position
+     * @param attackRange
+     *            the attack range
+     * @return the list of candidates the hero in initialPosition can attack
+     */
+    private List<Pair<Integer, Integer>> getAttackCandidates(final Pair<Integer, Integer> initialPosition,
+            final int attackRange) {
+        final List<Pair<Integer, Integer>> candidates = new ArrayList<>();
+        candidates.add(initialPosition);
+        for (int i = attackRange; i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
+                            .collect(Collectors.toList()).contains(candidate)) {
+                        candidates.add(candidate);
+                    }
+                });
+            }
+        }
+        candidates.remove(initialPosition);
+        return candidates;
+    }
+
+    /**
+     * Calculates all of the positions reachable to move to from the hero positioned
+     * on initialPosition.
+     * 
+     * @param initialPosition
+     *            the initial position
+     * @param movementType
+     *            the movement type
+     * @return the list of candidates the hero in initialPosition can move to
+     */
+    private List<Pair<Integer, Integer>> getMovementCandidates(final Pair<Integer, Integer> initialPosition,
+            final MovementType movementType) {
+        final List<Pair<Integer, Integer>> candidates = new ArrayList<>();
+        candidates.add(initialPosition);
+        for (int i = movementType.getRange(); i > 0; i--) {
+            final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
+            for (final Pair<Integer, Integer> oldCandidate : tmp) {
+                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                        .filter(e -> movementType.canStepOn(e.getValue())).map(e -> e.getKey())
+                        .filter(p -> p.getKey() == oldCandidate.getKey()
+                                && (p.getValue() == oldCandidate.getValue() - 1
+                                        || p.getValue() == oldCandidate.getValue() + 1)
+                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
+                                        || p.getKey() == oldCandidate.getKey() + 1))
+                        .distinct().collect(Collectors.toList());
+                newCandidates.forEach((candidate) -> {
+                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
+                            .collect(Collectors.toList()).contains(candidate)) {
+                        candidates.add(candidate);
+                    }
+                });
+            }
+        }
+        candidates.remove(initialPosition);
+        return candidates;
+    }
+
+    /**
+     * Calculates if the currently selected hero can move on the cell specified by
+     * newPosition.
+     * 
+     * @param newPositon
+     *            the position you want to move to
+     * @return whether the currently selected hero can move towards the position or
+     *         not
+     */
+    private boolean canBeMovedTo(final Pair<Integer, Integer> newPositon) {
+        return this.getGameSelectionMovementCandidates().contains(newPositon) ? true : false;
+    }
+
+    /**
+     * Calculates if the currently selected hero can attack the specified entity.
+     * 
+     * @param entity
+     *            the entity the currently selected hero wants to attack
+     * @return whether the currently selected hero can attack the provided entity or
+     *         not
+     */
     private boolean canBeFought(final Entity entity) {
         if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team2.contains(entity)
                 : this.team1.contains(entity) || this.obstacles.contains(entity)) {
@@ -481,12 +567,13 @@ public final class ModelImpl implements Model {
         return false;
     }
 
-    private boolean canBeMovedTo(final Pair<Integer, Integer> pos) {
-        return this.getGameSelectionMovementCandidates().contains(pos) ? true : false;
-    }
-
-    @Override
-    public Pair<Integer, Integer> getOldGameSelection() {
-        return this.oldGameSelection;
+    /**
+     * Adds an hero to the pool.
+     * 
+     * @param hero
+     *            the hero to add
+     */
+    private void addHeroToPool(final Hero hero) {
+        this.heroPool.add(new Pair<>(Objects.requireNonNull(hero), true));
     }
 }

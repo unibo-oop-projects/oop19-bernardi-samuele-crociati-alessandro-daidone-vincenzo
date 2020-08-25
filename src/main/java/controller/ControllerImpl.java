@@ -33,6 +33,18 @@ import view.View;
 public final class ControllerImpl implements Controller {
     private View v;
     private Model m;
+    private static Controller controllerInstance;
+    private static final int ARRAY_LENGTH = 5;
+
+    private ControllerImpl() {
+    }
+
+    public static synchronized Controller getInstance() {
+        if (ControllerImpl.controllerInstance == null) {
+            ControllerImpl.controllerInstance = new ControllerImpl();
+        }
+        return ControllerImpl.controllerInstance;
+    }
 
     @Override
     public void loadModel() {
@@ -40,58 +52,63 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void loadMapNames() {
-        final List<String> mapNames = new ArrayList<>();
-        /* Leggo Tutti i Nomi delle Mappe da resources/maps/definitions */
-        final File folder = new File("src/resources/maps/definitions");
-        final File[] listOfMaps = folder.listFiles();
-        for (int i = 0; i < listOfMaps.length; i++) {
-            if (listOfMaps[i].isFile()) {
-                mapNames.add(listOfMaps[i].getName());
-            }
-        }
-        this.v.showPrePickerScreen(mapNames);
-    }
-
-    @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
-        final File folder = new File("src/resources/heroes");
+        final File folder = new File("src/main/resources/heroes");
         final File[] listOfHeroes = folder.listFiles();
-        for (int i = 0; i < listOfHeroes.length; i++) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(listOfHeroes[i]))) {
-                final StringBuffer sb = new StringBuffer();
-                reader.lines().forEach(line -> {
-                    sb.append(line);
-                });
-                final String oneline = sb.toString();
-                final String[] arrayString = oneline.split("\\s+");
-                String[] stat = new String[3];
-                int j = 0;
-                for (final String s : arrayString) {
-                    if (s.matches(".*\\d.*")) {
-                        stat[j] = s;
-                        j++;
+        if (listOfHeroes != null) {
+            for (final File f : listOfHeroes) {
+                try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
+                    final StringBuffer sb = new StringBuffer();
+                    reader.lines().forEach(line -> {
+                        sb.append(line);
+                        sb.append(" ");
+                    });
+                    final String oneline = sb.toString();
+                    final String[] arrayString = oneline.split("\\s+");
+                    String[] stat = new String[ARRAY_LENGTH];
+                    int j = 0;
+                    for (final String s : arrayString) {
+                        if (s.matches(".*\\d.*")) {
+                            stat[j] = s;
+                            j++;
+                        }
                     }
+                    heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]),
+                            Integer.parseInt(stat[2]),
+                            MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])),
+                            AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0)));
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
-                heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]),
-                        Integer.parseInt(stat[2]), MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])),
-                        AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0)));
-            } catch (IOException e) {
-                e.printStackTrace();
             }
+            this.m.setHeroPool(List.copyOf(heroPool));
+            final List<String> heroImages = new ArrayList<>();
+            for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
+                heroImages.add(resourceFromName(h.getInfo().get(0)));
+            }
+            this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
         }
-        this.m.setHeroPool(List.copyOf(heroPool));
-        final List<String> heroImages = new ArrayList<>();
-        for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
-            heroImages.add(resourceFromName(h.getInfo().get(0)));
-        }
-        this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
     }
 
     @Override
     public void setTeamSize(final int teamSize) {
         this.m.setTeamSize(teamSize);
+    }
+
+    @Override
+    public void loadMapNames() {
+        final List<String> mapNames = new ArrayList<>();
+        final File folder = new File("src/main/resources/maps/");
+        final File[] listOfMaps = folder.listFiles();
+        if (listOfMaps != null) {
+            for (final File f : listOfMaps) {
+                if (f.isFile()) {
+                    mapNames.add(f.getName());
+                }
+            }
+            this.v.showPrePickerScreen(mapNames);
+        }
     }
 
     @Override
@@ -101,11 +118,12 @@ public final class ControllerImpl implements Controller {
         int cells = 0;
         String[] charArray = null;
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final File file = new File("/src/main/resources/" + name + ".txt");
+        final File file = new File("src/main/resources/maps/" + name);
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            while (reader.readLine() == null) {
-                height = (int) (reader.lines()).count();
-                width = (int) (reader.readLine().split(" ")).length;
+            final String l = reader.readLine();
+            if (l != null) {
+                height = (int) reader.lines().count() + 1;
+                width = l.split(" ").length;
                 cells = height * width;
             }
         } catch (IOException e) {
@@ -114,20 +132,23 @@ public final class ControllerImpl implements Controller {
         try (BufferedReader reader2 = new BufferedReader(new FileReader(file))) {
             final StringBuffer arrayModificabile = new StringBuffer();
             String line;
-            while ((line = reader2.readLine()) != null) {
-                arrayModificabile.append(line);
-                // E E E E E\n M M M M M
-            }
+            do {
+                line = reader2.readLine();
+                if (line != null) {
+                    arrayModificabile.append(line);
+                }
+            } while (line != null);
             line = arrayModificabile.toString();
-            // line.replace("\n", "");
             charArray = line.split(" ");
         } catch (FileNotFoundException e) {
             e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException e1) {
+            e1.printStackTrace();
         }
         for (int i = 0; i < cells; i++) {
-            arenaMap.add(TerrainType.EARTH);
+            if ("S".equals(charArray[i])) {
+                arenaMap.add(TerrainType.EARTH);
+            }
             if ("E".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
             }
@@ -145,7 +166,8 @@ public final class ControllerImpl implements Controller {
             }
             if ("T".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
-                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0, new Pair<>(i, i / height));
+                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0,
+                        new Pair<>(i, i / height));
                 this.m.addObstacle(obstacle);
             }
         }
@@ -178,6 +200,9 @@ public final class ControllerImpl implements Controller {
                 infos.get(Entities.INFO_MOVEMENTTYPE_POS), infos.get(Entities.INFO_ATTACKTYPE_POS), hpc);
     }
 
+    /**
+     * Private Method for getting path for Images.
+     */
     private String resourceFromName(final String name) {
         return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
     }
@@ -239,7 +264,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void loadBattleScene() {
-        // this.v.showGameScreen();
+        final Pair<Integer, Integer> p = this.m.getArenaMap().entrySet().stream().map(e -> e.getKey())
+                .max((p1, p2) -> p1.getKey() + p1.getValue() - p2.getKey() - p2.getValue()).get();
+        this.v.showGameScreen(p);
     }
 
     @Override
@@ -253,6 +280,7 @@ public final class ControllerImpl implements Controller {
             aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
         }
         this.v.drawAliveEntities(aliveEntities, bc);
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
     }
 
     @Override
@@ -278,7 +306,6 @@ public final class ControllerImpl implements Controller {
                 this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
                 this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
             }
-
         } else {
             this.v.showGameCursorInfo("", "", "", "", "", "", "", "", "", bc);
         }
@@ -293,71 +320,44 @@ public final class ControllerImpl implements Controller {
     @Override
     public void gameSelectionAction(final BattleController bc, final String identifier) {
         final ActionPerformed result = this.m.selectGameCursorSelection();
-        switch (result) {
-        case SELECT_ENTITY:
-            final List<String> heroInfoSelect = this.m.getGameSelectionInfo();
-            this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS),
-                    heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
-                    heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKSTATUS_POS),
-                    heroInfoSelect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            break;
-        case UNSELECT_ENTITY:
-            final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
-            if (!Objects.isNull(heroInfoDeselect)) {
-                if (!heroInfoDeselect.isEmpty()) {
-                    this.v.showGameSelectionInfo(heroInfoDeselect.get(Entities.INFO_NAME_POS),
-                            heroInfoDeselect.get(Entities.INFO_MAXHP_POS),
-                            heroInfoDeselect.get(Entities.INFO_CURRENTHP_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACK_POS),
-                            heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
-                            heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS),
-                            heroInfoDeselect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-                }
-            } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
+        this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+        this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
 
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
+        final List<String> selectionHeroInfo = this.m.getGameSelectionInfo();
+        if (!Objects.isNull(selectionHeroInfo)) {
+            if (!selectionHeroInfo.isEmpty()) {
+                this.v.showGameSelectionInfo(selectionHeroInfo.get(Entities.INFO_NAME_POS),
+                        selectionHeroInfo.get(Entities.INFO_MAXHP_POS),
+                        selectionHeroInfo.get(Entities.INFO_CURRENTHP_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACK_POS),
+                        selectionHeroInfo.get(Entities.INFO_DEFENSE_POS),
+                        selectionHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACKTYPE_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
+                        selectionHeroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
             }
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            break;
+        } else {
+            this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
+        }
+        switch (result) {
         case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, this.m.getGameCursorSelectionPosition(), this.m.getOldGameSelection());
-            final List<String> movedHeroInfo = this.m.getGameSelectionInfo();
-            if (!Objects.isNull(movedHeroInfo)) {
-                if (!movedHeroInfo.isEmpty()) {
-                    this.v.showGameSelectionInfo(movedHeroInfo.get(Entities.INFO_NAME_POS),
-                            movedHeroInfo.get(Entities.INFO_MAXHP_POS), movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACK_POS), movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
-                            movedHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
-                            movedHeroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-                }
-            } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
-
-            }
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             break;
-        case ATTACK_ENTITY:
-            final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
-            for (final Entity e : this.m.getAliveEntities()) {
-                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
-            }
-            this.v.drawAliveEntities(aliveEntities, bc);
+        case PLAYER1_WON:
+            this.v.showVictoryMessage(bc, "Player 1 has won!");
+            break;
+        case PLAYER2_WON:
+            this.v.showVictoryMessage(bc, "Player 2 has won!");
             break;
         default:
             break;
         }
+        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+        for (final Entity e : this.m.getAliveEntities()) {
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
+        }
+        this.v.drawAliveEntities(aliveEntities, bc);
     }
 
     @Override

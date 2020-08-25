@@ -135,8 +135,10 @@ public class HeroPickerController {
      * @param btnSource
      *            the button used to check if it's focused or not
      * @param newVal
+     *            if it's focused a new button
      * 
      * @param columns
+     *            number of columns of the hero pool
      */
     public void heroFocusChanged(final Button btnSource, final Boolean newVal, final int columns) {
         if (btnSource.isFocused()) {
@@ -153,6 +155,7 @@ public class HeroPickerController {
      * @param btnSource
      *            button used to check if it's hovered by the cursor
      * @param columns
+     *            number of columns of the hero pool
      */
     public void heroHover(final Button btnSource, final int columns) {
         if (btnSource.isHover()) {
@@ -169,8 +172,9 @@ public class HeroPickerController {
     /**
      * 
      * @param isPickable
-     * 
+     *            if the hero is pickable
      * @param index
+     *            the indentifier of the hero picked
      * 
      */
     public void updatePool(final boolean isPickable, final int index) {
@@ -205,7 +209,9 @@ public class HeroPickerController {
     /**
      * 
      * @param heroImageName
+     *            name of the image of the hero added in the team one
      * @param identifier
+     *            indentifier of the hero
      */
     public void addTeamOne(final String heroImageName, final int identifier) {
         final Image img = new Image(heroImageName);
@@ -214,7 +220,6 @@ public class HeroPickerController {
         iv.setPreserveRatio(true);
         iv.setSmooth(true);
         iv.setCache(true);
-        // final Button hBtn = new Button();
         final HeroButton hBtn = new HeroButton();
         hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
@@ -225,7 +230,9 @@ public class HeroPickerController {
     /**
      * 
      * @param heroImageName
+     *            name of the image of the hero added in the team two
      * @param identifier
+     *            indentifier of the hero
      */
     public void addTeamTwo(final String heroImageName, final int identifier) {
         final Image img = new Image(heroImageName);
@@ -243,6 +250,7 @@ public class HeroPickerController {
 
     /**
      * @param identifier
+     *            id of the hero to be removed in team one
      */
     public void removeTeamOne(final int identifier) {
         HeroButton remove = null;
@@ -261,6 +269,7 @@ public class HeroPickerController {
 
     /**
      * @param identifier
+     *            id of the hero to be removed in team one
      */
     public void removeTeamTwo(final int identifier) {
         HeroButton remove = null;
@@ -280,11 +289,17 @@ public class HeroPickerController {
     /**
      * 
      * @param name
+     *            name of the current hero in the picker
      * @param maxHp
+     *            maximum health points of the current hero in the picker
      * @param attack
+     *            attack points of the current hero in the picker
      * @param defence
+     *            defence points of the current hero in the picker
      * @param movementRange
+     *            movement range of the current hero in the picker
      * @param attackRange
+     *            attack range of the current hero in the picker
      */
     public void showPickerInfo(final String name, final String maxHp, final String attack, final String defence,
             final String movementRange, final String attackRange) {

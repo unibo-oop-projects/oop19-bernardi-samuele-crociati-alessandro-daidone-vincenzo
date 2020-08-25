@@ -18,14 +18,15 @@ public interface Controller {
     void loadModel();
 
     /**
-     * Method for reading all the Maps names from the folder "src/resources/maps/". 
+     * Method for reading all the Maps names from the folder "src/resources/maps/".
      */
     void loadMapNames();
 
     /**
-     * Method for reading all the Heroes files from the folder "src/resources/heroes".
-     * And getting the Heroes Stats on the Hero pool by reading the .txt files of all the Heroes.
-     * Then Loading the Image for all the Heroes. 
+     * Method for reading all the Heroes files from the folder
+     * "src/resources/heroes". And getting the Heroes Stats on the Hero pool by
+     * reading the .txt files of all the Heroes. Then Loading the Image for all the
+     * Heroes.
      */
     void loadHeroImages();
 
@@ -67,7 +68,8 @@ public interface Controller {
     View getView();
 
     /**
-     * Method for creating the Map from the name of the file.txt where the map is saved. 
+     * Method for creating the Map from the name of the file.txt where the map is
+     * saved.
      *
      * @param row
      * @param column
@@ -93,7 +95,7 @@ public interface Controller {
     void pickerSelectionAction(HeroPickerController hpc, int identifier);
 
     /**
-     * Method for sending the Stats of the picked Hero. 
+     * Method for sending the Stats of the picked Hero.
      *
      * @param hpc
      */
@@ -105,7 +107,7 @@ public interface Controller {
     void loadBattleScene();
 
     /**
-     * Method for Loading the Map and the Heroes that are currently on the Game. 
+     * Method for Loading the Map and the Heroes that are currently on the Game.
      *
      * @param bc
      */

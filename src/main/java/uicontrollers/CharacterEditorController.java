@@ -127,7 +127,7 @@ public class CharacterEditorController {
 
     private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "heroes";
-    
+
     private static final String SAVING_PATH_IMG = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "images";
 

@@ -30,7 +30,7 @@ import uicontrollers.BattleController;
 import uicontrollers.HeroPickerController;
 import view.View;
 
-public final class ControllerImpl implements Controller { 
+public final class ControllerImpl implements Controller {
     private View v;
     private Model m;
 
@@ -44,35 +44,38 @@ public final class ControllerImpl implements Controller {
         final List<Hero> heroPool = new ArrayList<>();
         final File folder = new File("src/resources/heroes");
         final File[] listOfHeroes = folder.listFiles();
-        for (int i = 0; i < listOfHeroes.length; i++) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(listOfHeroes[i]))) {
-                final StringBuffer sb = new StringBuffer();
-                reader.lines().forEach(line -> {
-                    sb.append(line);
-                });
-                final String oneline = sb.toString();
-                final String[] arrayString = oneline.split("\\s+");
-                String[] stat = new String[3];
-                int j = 0;
-                for (final String s : arrayString) {
-                    if (s.matches(".*\\d.*")) {
-                        stat[j] = s;
-                        j++;
+        if (listOfHeroes != null) {
+            for (final File f : listOfHeroes) {
+                try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
+                    final StringBuffer sb = new StringBuffer();
+                    reader.lines().forEach(line -> {
+                        sb.append(line);
+                    });
+                    final String oneline = sb.toString();
+                    final String[] arrayString = oneline.split("\\s+");
+                    String[] stat = new String[3];
+                    int j = 0;
+                    for (final String s : arrayString) {
+                        if (s.matches(".*\\d.*")) {
+                            stat[j] = s;
+                            j++;
+                        }
                     }
+                    heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]),
+                            Integer.parseInt(stat[2]),
+                            MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])),
+                            AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0)));
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
-                heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]),
-                        Integer.parseInt(stat[2]), MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])),
-                        AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0)));
-            } catch (IOException e) {
-                e.printStackTrace();
             }
+            this.m.setHeroPool(List.copyOf(heroPool));
+            final List<String> heroImages = new ArrayList<>();
+            for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
+                heroImages.add(resourceFromName(h.getInfo().get(0)));
+            }
+            this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
         }
-        this.m.setHeroPool(List.copyOf(heroPool));
-        final List<String> heroImages = new ArrayList<>();
-        for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {
-            heroImages.add(resourceFromName(h.getInfo().get(0)));
-        }
-        this.v.showPickerScreen(List.copyOf(heroImages), this.m.getPickerPlayerTurn().toString());
     }
 
     @Override
@@ -85,12 +88,14 @@ public final class ControllerImpl implements Controller {
         final List<String> mapNames = new ArrayList<>();
         final File folder = new File("src/resources/maps/");
         final File[] listOfMaps = folder.listFiles();
-        for (int i = 0; i < listOfMaps.length; i++) {
-            if (listOfMaps[i].isFile()) {
-                mapNames.add(listOfMaps[i].getName());
+        if (listOfMaps != null) {
+            for (final File f : listOfMaps) {
+                if (f.isFile()) {
+                    mapNames.add(f.getName());
+                }
             }
+            this.v.showPrePickerScreen(mapNames);
         }
-        this.v.showPrePickerScreen(mapNames);
     }
 
     @Override
@@ -102,10 +107,13 @@ public final class ControllerImpl implements Controller {
         final List<TerrainType> arenaMap = new ArrayList<>();
         final File file = new File("/src/main/resources/maps/" + name + ".txt");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            while (reader.readLine() == null) {
+            while (reader.readLine() != null) {
                 height = (int) (reader.lines()).count();
-                width = (int) (reader.readLine().split(" ")).length;
-                cells = height * width;
+                final String l = reader.readLine();
+                if (l != null) {
+                    width = l.split(" ").length;
+                    cells = height * width;
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -113,15 +121,18 @@ public final class ControllerImpl implements Controller {
         try (BufferedReader reader2 = new BufferedReader(new FileReader(file))) {
             final StringBuffer arrayModificabile = new StringBuffer();
             String line;
-            while ((line = reader2.readLine()) != null) {
-                arrayModificabile.append(line);
-            }
+            do {
+                line = reader2.readLine();
+                if (line != null) {
+                    arrayModificabile.append(line);
+                }
+            } while (line != null);
             line = arrayModificabile.toString();
             charArray = line.split(" ");
         } catch (FileNotFoundException e) {
             e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (IOException e1) {
+            e1.printStackTrace();
         }
         for (int i = 0; i < cells; i++) {
             arenaMap.add(TerrainType.EARTH);
@@ -142,7 +153,8 @@ public final class ControllerImpl implements Controller {
             }
             if ("T".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
-                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0, new Pair<>(i, i / height));
+                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0,
+                        new Pair<>(i, i / height));
                 this.m.addObstacle(obstacle);
             }
         }
@@ -176,7 +188,7 @@ public final class ControllerImpl implements Controller {
     }
 
     /**
-     * Private Method for getting path for Images. 
+     * Private Method for getting path for Images.
      */
     private String resourceFromName(final String name) {
         return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
@@ -281,7 +293,6 @@ public final class ControllerImpl implements Controller {
                 this.v.showCursorSelectionMovementCandidates(this.m.getGameCursorSelectionMovementCandidates(), bc);
                 this.v.showCursorSelectionAttackCandidates(this.m.getGameCursorSelectionAttackCandidates(), bc);
             }
-
         } else {
             this.v.showGameCursorInfo("", "", "", "", "", "", "", "", "", bc);
         }

@@ -34,6 +34,7 @@ public interface View {
      * Show the Hero Picker screen.
      * 
      * @param heroPool
+     *            list of pickable heroes
      * @param initialPlayerTurn
      *            the initial player turn
      */
@@ -43,6 +44,7 @@ public interface View {
      * Show the game screen.
      * 
      * @param p
+     *            pair contaning the maximum number of cols and rows of the arena
      */
     void showGameScreen(Pair<Integer, Integer> p);
 
@@ -116,6 +118,7 @@ public interface View {
      * @param index
      *            the index
      * @param hpc
+     *            the controller
      */
     void updatePickerHeroPool(boolean isPickable, int index, HeroPickerController hpc);
 
@@ -136,6 +139,7 @@ public interface View {
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the terrain
      * @param bc
+     *            the controller
      */
     void drawArenaTerrain(Map<Pair<Integer, Integer>, String> arenaMap, BattleController bc);
 
@@ -146,6 +150,7 @@ public interface View {
      *            the Map wich each element has a pair of x and y coordinates and
      *            the name of the image of the hero
      * @param bc
+     *            the controller
      */
     void drawAliveEntities(Map<Pair<Integer, Integer>, String> aliveEntities, BattleController bc);
 
@@ -156,6 +161,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hero can attack
      * @param bc
+     *            the controller
      */
     void showSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -166,6 +172,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hero can move
      * @param bc
+     *            the controller
      */
     void showSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -176,6 +183,7 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hovered hero can attack
      * @param bc
+     *            the controller
      */
     void showCursorSelectionAttackCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
@@ -186,18 +194,26 @@ public interface View {
      * @param positions
      *            list of position of the cells where the hovered hero can move
      * @param bc
+     *            the controller
      */
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
      * 
      * @param name
+     *            name of the hero
      * @param maxHp
+     *            number of maximuim health points of the hero
      * @param attack
+     *            attack points of the hero
      * @param defence
+     *            defence points of the hero
      * @param movementRange
+     *            movement range of the hero
      * @param attackRange
+     *            attack range of the hero
      * @param hpc
+     *            the controller
      */
     void showPickerSelectionInfo(String name, String maxHp, String attack, String defence, String movementRange,
             String attackRange, HeroPickerController hpc);
@@ -205,15 +221,25 @@ public interface View {
     /**
      * 
      * @param name
+     *            name of the hero
      * @param maxHP
+     *            number of maximuim health points of the hero
      * @param currentHP
+     *            number of current health points of the hero
      * @param attack
+     *            attack points of the hero
      * @param defence
+     *            defence points of the hero
      * @param movementType
+     *            movement type of the hero
      * @param attackType
+     *            attack type of the hero
      * @param attackStatus
+     *            status of the attack of the hero
      * @param movementStatus
+     *            status of the movement of the hero
      * @param bc
+     *            the controller
      */
     void showGameSelectionInfo(String name, String maxHP, String currentHP, String attack, String defence,
             String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
@@ -221,15 +247,25 @@ public interface View {
     /**
      * 
      * @param name
+     *            name of the hero
      * @param maxHP
+     *            number of maximuim health points of the hero
      * @param currentHP
+     *            number of current health points of the hero
      * @param attack
+     *            attack points of the hero
      * @param defence
+     *            defence points of the hero
      * @param movementType
+     *            movement type of the hero
      * @param attackType
+     *            attack type of the hero
      * @param attackStatus
+     *            status of the attack of the hero
      * @param movementStatus
+     *            status of the movement of the hero
      * @param bc
+     *            the controller
      */
     void showGameCursorInfo(String name, String maxHP, String currentHP, String attack, String defence,
             String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
@@ -237,22 +273,29 @@ public interface View {
     /**
      * 
      * @param bc
+     *            the controller
      * @param newPos
+     *            new position for the entity
      * @param oldPos
+     *            old position of the entity
      */
     void updateEntityPosition(BattleController bc, Pair<Integer, Integer> newPos, Pair<Integer, Integer> oldPos);
 
     /**
      * 
      * @param bc
+     *            the controller
      * @param turn
+     *            String with the new player turn
      */
     void updateGameTurn(BattleController bc, String turn);
 
     /**
      * 
      * @param bc
+     *            the controller
      * @param victoryMessage
+     *            String containing the winning player
      */
     void showVictoryMessage(BattleController bc, String victoryMessage);
 }

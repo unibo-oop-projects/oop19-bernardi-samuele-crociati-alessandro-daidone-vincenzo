@@ -16,7 +16,10 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.RowConstraints;
 import javafx.util.Pair;
 
 /**
@@ -26,7 +29,10 @@ import javafx.util.Pair;
  */
 public class BattleController {
     private static final int DEFAULT_DIMENSION = 40;
-    private static final int DEFAULT_PREFERRED_SIZE = 60;
+    private static final int PERC_COL_GRID = 15;
+    private static final int PERC_ROW_GRID = 15;
+    private static final int MIN_HEIGHT_BUTTON = 20;
+    private static final int MIN_WIDTH_BUTTON = 30;
 
     @FXML
     private GridPane battlegrid;
@@ -108,10 +114,14 @@ public class BattleController {
         if (this.bc == null) {
             this.bc = bc;
         }
+        battlegrid.getColumnConstraints().clear();
+        battlegrid.getRowConstraints().clear();
         for (int irows = 0; irows <= p.getKey(); irows++) {
+            battlegrid.getRowConstraints().add(new RowConstraints());
+            battlegrid.getRowConstraints().get(irows).setPercentHeight(PERC_ROW_GRID);
             for (int icols = 0; icols <= p.getValue(); icols++) {
                 final Button btn = new Button();
-                btn.setPrefSize(DEFAULT_PREFERRED_SIZE, DEFAULT_PREFERRED_SIZE);
+                btn.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 btn.setOnAction(a -> {
                     this.cellClick(a);
                 });
@@ -121,8 +131,16 @@ public class BattleController {
                 btn.focusedProperty().addListener((obs, oldVal, newVal) -> {
                     this.cellFocusChanged(btn);
                 });
+                if (irows == 0) {
+                    battlegrid.getColumnConstraints().add(new ColumnConstraints());
+                    battlegrid.getColumnConstraints().get(icols).setPercentWidth(PERC_COL_GRID);
+                }
                 btn.setId(Integer.toString(irows) + Integer.toString(icols));
+                GridPane.setConstraints(btn, icols, irows);
+                btn.setMinSize(MIN_HEIGHT_BUTTON, MIN_WIDTH_BUTTON);
                 this.battlegrid.add(btn, icols, irows);
+                GridPane.setHgrow(btn, Priority.ALWAYS);
+                GridPane.setVgrow(btn, Priority.ALWAYS);
             }
         }
         ControllerDummy.getInstance().loadBattleMap(this.bc);
@@ -384,6 +402,7 @@ public class BattleController {
     /**
      * 
      * @param victoryMessage
+     *            String containing the victory message
      */
     public void victoryMessage(final String victoryMessage) {
         this.winner.setText(victoryMessage);

@@ -11,7 +11,6 @@ import javafx.scene.control.ChoiceBox;
  * Implementation of the scene dedicated to the match settings.
  */
 public class PrePickerScene extends Scene {
-
     /**
      * 
      * @param root

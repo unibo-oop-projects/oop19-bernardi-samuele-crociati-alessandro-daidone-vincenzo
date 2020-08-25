@@ -283,8 +283,18 @@ public final class ControllerDummy implements Controller {
         } else {
             this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
         }
-        if (result.equals(ActionPerformed.MOVE_ENTITY)) {
+        switch (result) {
+        case MOVE_ENTITY:
             this.v.updateEntityPosition(bc, this.m.getGameCursorSelectionPosition(), this.m.getOldGameSelection());
+            break;
+        case PLAYER1_WON:
+            this.v.showVictoryMessage(bc, "Player 1 has won!");
+            break;
+        case PLAYER2_WON:
+            this.v.showVictoryMessage(bc, "Player 2 has won!");
+            break;
+        default:
+            break;
         }
     }
 

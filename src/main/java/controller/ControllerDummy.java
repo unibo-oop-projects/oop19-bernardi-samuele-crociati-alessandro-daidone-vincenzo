@@ -321,6 +321,22 @@ public final class ControllerDummy implements Controller {
             this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
             this.v.drawAliveEntities(aliveEntities, bc);
             break;
+        case PLAYER1_WON:
+            final Map<Pair<Integer, Integer>, String> aliveEntities1 = new HashMap<>();
+            for (final Entity e : this.m.getAliveEntities()) {
+                aliveEntities1.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
+            }
+            System.out.println("Player 1 won.");
+            this.v.drawAliveEntities(aliveEntities1, bc);
+            break;
+        case PLAYER2_WON:
+            final Map<Pair<Integer, Integer>, String> aliveEntities2 = new HashMap<>();
+            for (final Entity e : this.m.getAliveEntities()) {
+                aliveEntities2.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
+            }
+            System.out.println("Player 2 won.");
+            this.v.drawAliveEntities(aliveEntities2, bc);
+            break;
         default:
             break;
         }

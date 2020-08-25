@@ -37,7 +37,7 @@
    <bottom>
       <HBox prefHeight="61.0" prefWidth="960.0" BorderPane.alignment="BOTTOM_RIGHT">
          <children>
-            <Button fx:id="endTurn" mnemonicParsing="false" onMouseClicked="#changeTurn" prefHeight="50.0" prefWidth="110.0" text="End Turn">
+            <Button fx:id="endTurn" mnemonicParsing="false" onMouseClicked="#changeTurn" prefHeight="50.0" prefWidth="110.0" stylesheets="@../style/style.css" text="End Turn">
                <HBox.margin>
                   <Insets left="15.0" />
                </HBox.margin>

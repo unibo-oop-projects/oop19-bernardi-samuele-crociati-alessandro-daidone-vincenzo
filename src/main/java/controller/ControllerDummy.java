@@ -261,11 +261,7 @@ public final class ControllerDummy implements Controller {
         final ActionPerformed result = this.m.selectGameCursorSelection();
         this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
         this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
-        for (final Entity e : this.m.getAliveEntities()) {
-            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
-        }
-        this.v.drawAliveEntities(aliveEntities, bc);
+
         this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
         final List<String> selectionHeroInfo = this.m.getGameSelectionInfo();
         if (!Objects.isNull(selectionHeroInfo)) {
@@ -296,6 +292,11 @@ public final class ControllerDummy implements Controller {
         default:
             break;
         }
+        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+        for (final Entity e : this.m.getAliveEntities()) {
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
+        }
+        this.v.drawAliveEntities(aliveEntities, bc);
     }
 
     @Override

@@ -199,6 +199,7 @@ public interface View {
     void showCursorSelectionMovementCandidates(List<Pair<Integer, Integer>> positions, BattleController bc);
 
     /**
+     * Shows the info of the current hero in the hero picker screen.
      * 
      * @param name
      *            name of the hero
@@ -219,6 +220,7 @@ public interface View {
             String attackRange, HeroPickerController hpc);
 
     /**
+     * Shows the info of the current selected hero in the battle screen.
      * 
      * @param name
      *            name of the hero
@@ -245,7 +247,7 @@ public interface View {
             String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
 
     /**
-     * 
+     * Shows the info of the current hovered hero in the battle screen.
      * @param name
      *            name of the hero
      * @param maxHP
@@ -271,6 +273,7 @@ public interface View {
             String movementType, String attackType, String attackStatus, String movementStatus, BattleController bc);
 
     /**
+     * Update the position of the moved hero.
      * 
      * @param bc
      *            the controller
@@ -282,6 +285,7 @@ public interface View {
     void updateEntityPosition(BattleController bc, Pair<Integer, Integer> newPos, Pair<Integer, Integer> oldPos);
 
     /**
+     * Update the turn in the battle scene.
      * 
      * @param bc
      *            the controller
@@ -291,7 +295,7 @@ public interface View {
     void updateGameTurn(BattleController bc, String turn);
 
     /**
-     * 
+     * Shows the victory message.
      * @param bc
      *            the controller
      * @param victoryMessage

@@ -36,11 +36,9 @@
 						<Insets bottom="10.0" />
 					</VBox.margin>
 				</Button>
-				<Button fx:id="btnSettings" mnemonicParsing="false" onMouseClicked="#openSettings" prefHeight="57.0" prefWidth="230.0" text="Settings">
-				</Button>
 				<Button fx:id="btnQuit" mnemonicParsing="false" onAction="#exitGame" prefHeight="57.0" prefWidth="230.0" text="Quit">
 					<VBox.margin>
-						<Insets top="10.0" />
+						<Insets />
 					</VBox.margin>
 				</Button>
 			</children>

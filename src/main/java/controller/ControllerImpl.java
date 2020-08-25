@@ -34,6 +34,7 @@ public final class ControllerImpl implements Controller {
     private View v;
     private Model m;
     private static Controller controllerInstance;
+    private static final int ARRAY_LENGTH = 5;
 
     private ControllerImpl() {
     }
@@ -53,7 +54,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
-        final File folder = new File("src/resources/heroes");
+        final File folder = new File("src/main/resources/heroes");
         final File[] listOfHeroes = folder.listFiles();
         if (listOfHeroes != null) {
             for (final File f : listOfHeroes) {
@@ -61,10 +62,11 @@ public final class ControllerImpl implements Controller {
                     final StringBuffer sb = new StringBuffer();
                     reader.lines().forEach(line -> {
                         sb.append(line);
+                        sb.append(" ");
                     });
                     final String oneline = sb.toString();
                     final String[] arrayString = oneline.split("\\s+");
-                    String[] stat = new String[3];
+                    String[] stat = new String[ARRAY_LENGTH];
                     int j = 0;
                     for (final String s : arrayString) {
                         if (s.matches(".*\\d.*")) {
@@ -97,7 +99,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
-        final File folder = new File("src/resources/maps/");
+        final File folder = new File("src/main/resources/maps/");
         final File[] listOfMaps = folder.listFiles();
         if (listOfMaps != null) {
             for (final File f : listOfMaps) {
@@ -116,15 +118,13 @@ public final class ControllerImpl implements Controller {
         int cells = 0;
         String[] charArray = null;
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final File file = new File("/src/main/resources/maps/" + name + ".txt");
+        final File file = new File("src/main/resources/maps/" + name);
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            while (reader.readLine() != null) {
-                height = (int) (reader.lines()).count();
-                final String l = reader.readLine();
-                if (l != null) {
-                    width = l.split(" ").length;
-                    cells = height * width;
-                }
+            final String l = reader.readLine();
+            if (l != null) {
+                height = (int) reader.lines().count() + 1;
+                width = l.split(" ").length;
+                cells = height * width;
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -146,7 +146,9 @@ public final class ControllerImpl implements Controller {
             e1.printStackTrace();
         }
         for (int i = 0; i < cells; i++) {
-            arenaMap.add(TerrainType.EARTH);
+            if ("S".equals(charArray[i])) {
+                arenaMap.add(TerrainType.EARTH);
+            }
             if ("E".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
             }

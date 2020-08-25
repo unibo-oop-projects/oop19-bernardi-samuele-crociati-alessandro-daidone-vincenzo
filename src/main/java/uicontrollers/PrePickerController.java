@@ -29,7 +29,6 @@ public class PrePickerController {
             ControllerImpl.getInstance()
                     .chooseArenaMap(this.arenaList.getSelectionModel().getSelectedItem().toString());
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         ControllerImpl.getInstance().loadHeroImages();

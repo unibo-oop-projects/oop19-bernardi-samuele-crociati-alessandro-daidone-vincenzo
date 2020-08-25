@@ -127,6 +127,9 @@ public class CharacterEditorController {
 
     private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "heroes";
+    
+    private static final String SAVING_PATH_IMG = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
+            + SEPARATOR + "images";
 
     private static final String ERRORTITLE = "ATTENZIONE";
 
@@ -175,7 +178,7 @@ public class CharacterEditorController {
                     System.out.println("Creato il filewriter");
 
                     ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png",
-                            new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".png"));
+                            new File(SAVING_PATH_IMG + SEPARATOR + txtFPgName.getText() + ".png"));
 
                     System.out.println("Immagine salvata correttamente");
 
@@ -297,7 +300,7 @@ public class CharacterEditorController {
                     // formattazioni del testo.
                     // Questo metodo non è infallibile!
 
-                    final File directoryname = new File(SAVING_PATH);
+                    final File directoryname = new File(SAVING_PATH_IMG);
                     Image imageFounded = null;
                     final File[] list = directoryname.listFiles();
                     if (list != null) {

@@ -49,7 +49,7 @@
                         <Insets bottom="20.0" />
                      </VBox.margin>
                   </TextField>
-                  <Label alignment="TOP_CENTER" contentDisplay="CENTER" text="BIOMI" textFill="#2a02ab">
+                  <Label alignment="TOP_CENTER" contentDisplay="CENTER" text="TerrainTypes" textFill="#2a02ab">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>

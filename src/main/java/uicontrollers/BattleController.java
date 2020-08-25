@@ -40,6 +40,15 @@ public class BattleController {
     private BattleController bc;
 
     @FXML
+    private Button btnBackMain;
+
+    @FXML
+    private Button btnQuit;
+
+    @FXML
+    private Button btnRematch;
+
+    @FXML
     private Button endTurn;
 
     @FXML
@@ -406,5 +415,14 @@ public class BattleController {
      */
     public void victoryMessage(final String victoryMessage) {
         this.winner.setText(victoryMessage);
+        this.endTurn.setDisable(true);
     }
+
+    /**
+     * exit game function for quit button.
+     */
+    public void quit() {
+        Runtime.getRuntime().exit(0);
+    }
+
 }

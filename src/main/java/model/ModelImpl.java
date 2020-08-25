@@ -481,20 +481,23 @@ public final class ModelImpl implements Model {
         for (int i = attackRange; i > 0; i--) {
             final List<Pair<Integer, Integer>> tmp = new ArrayList<>(candidates);
             for (final Pair<Integer, Integer> oldCandidate : tmp) {
-                final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
-                        .map(e -> e.getKey())
-                        .filter(p -> p.getKey() == oldCandidate.getKey()
-                                && (p.getValue() == oldCandidate.getValue() - 1
-                                        || p.getValue() == oldCandidate.getValue() + 1)
-                                || p.getValue() == oldCandidate.getValue() && (p.getKey() == oldCandidate.getKey() - 1
-                                        || p.getKey() == oldCandidate.getKey() + 1))
-                        .distinct().collect(Collectors.toList());
-                newCandidates.forEach((candidate) -> {
-                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
-                            .collect(Collectors.toList()).contains(candidate)) {
-                        candidates.add(candidate);
-                    }
-                });
+                if (!this.obstacles.stream().map(o -> o.getPosition()).collect(Collectors.toList())
+                        .contains(oldCandidate)) {
+                    final List<Pair<Integer, Integer>> newCandidates = this.arenaMap.entrySet().stream()
+                            .map(e -> e.getKey())
+                            .filter(p -> p.getKey() == oldCandidate.getKey()
+                                    && (p.getValue() == oldCandidate.getValue() - 1
+                                            || p.getValue() == oldCandidate.getValue() + 1)
+                                    || p.getValue() == oldCandidate.getValue()
+                                            && (p.getKey() == oldCandidate.getKey() - 1
+                                                    || p.getKey() == oldCandidate.getKey() + 1))
+                            .distinct().collect(Collectors.toList());
+                    newCandidates.forEach((candidate) -> {
+                        if (!candidates.contains(candidate)) {
+                            candidates.add(candidate);
+                        }
+                    });
+                }
             }
         }
         candidates.remove(initialPosition);
@@ -560,8 +563,8 @@ public final class ModelImpl implements Model {
      *         not
      */
     private boolean canBeFought(final Entity entity) {
-        if (this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team2.contains(entity)
-                : this.team1.contains(entity) || this.obstacles.contains(entity)) {
+        if ((this.gamePlayerTurn == PlayerTurn.PLAYER_ONE ? this.team2.contains(entity) : this.team1.contains(entity))
+                || this.obstacles.contains(entity)) {
             return this.getGameSelectionAttackCandidates().contains(entity.getPosition()) ? true : false;
         }
         return false;

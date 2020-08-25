@@ -154,6 +154,9 @@ public class BattleController {
      *            the arena
      */
     public void drawAlive(final Map<Pair<Integer, Integer>, String> aliveEntities) {
+        for (final Node cell : this.battlegrid.getChildren()) {
+            ((Button) cell).setGraphic(null);
+        }
         for (final Map.Entry<Pair<Integer, Integer>, String> a : aliveEntities.entrySet()) {
             final Button btn = getButton(battlegrid, a.getKey().getValue(), a.getKey().getKey());
             final Image heroImage = new Image(a.getValue());

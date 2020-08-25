@@ -369,7 +369,8 @@ public final class ModelImpl implements Model {
                                         || p.getKey() == oldCandidate.getKey() + 1))
                         .distinct().collect(Collectors.toList());
                 newCandidates.forEach((candidate) -> {
-                    if (!candidates.contains(candidate)) {
+                    if (!candidates.contains(candidate) && !this.obstacles.stream().map(o -> o.getPosition())
+                            .collect(Collectors.toList()).contains(candidate)) {
                         candidates.add(candidate);
                     }
                 });

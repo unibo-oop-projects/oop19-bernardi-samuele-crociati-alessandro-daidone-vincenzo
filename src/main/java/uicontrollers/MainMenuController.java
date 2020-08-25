@@ -15,11 +15,6 @@ public class MainMenuController {
     }
 
     @FXML
-    private void openSettings() { // NOPMD
-
-    }
-
-    @FXML
     private void openMapEditor() { // NOPMD
         ControllerImpl.getInstance().getView().showEditorScreen();
     }

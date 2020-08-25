@@ -62,7 +62,7 @@
                   <RadioButton fx:id="rbMountain" mnemonicParsing="false" text="Montagna" toggleGroup="$GroupTiletype" />
                   <RadioButton fx:id="rbWater" mnemonicParsing="false" text="Acqua" toggleGroup="$GroupTiletype" />
                   <RadioButton fx:id="rbObstacles" mnemonicParsing="false" text="Muro Orizzontale" toggleGroup="$GroupTiletype" />
-                  <RadioButton fx:id="rbSpawnT1" mnemonicParsing="false" text="Spawner" toggleGroup="$GroupTiletype" />
+                  <!-- <RadioButton fx:id="rbSpawnT1" mnemonicParsing="false" text="Spawner" toggleGroup="$GroupTiletype" /> -->
                   <RadioButton fx:id="rbObsacle2" mnemonicParsing="false" text="Muro Verticale" toggleGroup="$GroupTiletype" />
                </children>
                <BorderPane.margin>

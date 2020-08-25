@@ -181,6 +181,9 @@ public class MapEditorController {
                         index++;
                     }
                     // Controllo infine che siano presenti almeno 2 portali
+                    /*  OPZIONE AGGIUNTIVA CHE ABBIAMO DECISO DI TOGLIERE IN CUI SONO PRESENTI SOLO DUE SPAWNER, UNO PER OGNI TEAM, UTILIZZATI PER
+                     * DISTRIBUIRE INTORNO I MEMBRI DEL TEAM 1 E DEL TEAM 2
+                     * PER QUESTIONI LOGISTICHE E DI DIFFICOLTà è STATO SCELTO POI DI RIMUOVERE QUESTA FUNZIONE
                     if (portalNo < 2) {
                         delete = true;
                         final Alert alert = new Alert(AlertType.ERROR);
@@ -188,7 +191,7 @@ public class MapEditorController {
                         alert.setHeaderText(ERRORMESSAGE);
                         alert.setContentText("Un portale sembra non essere stato assegnato!");
                         alert.showAndWait();
-                    }
+                    }*/
                     // Controllo che il file non sia da eliminare perchè incompleto
                     // In caso affermativo elimino la mappa creata
                     if (delete) {

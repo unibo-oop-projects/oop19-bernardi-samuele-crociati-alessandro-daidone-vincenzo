@@ -31,7 +31,7 @@ import model.utilities.exceptions.MismatchedPlayerTurnException;
 import model.utilities.exceptions.TeamAlreadyFullException;
 
 public final class ModelImpl implements Model {
-    private static final int DEFAULT_MAP_HEIGTH = 8;
+    private static final int DEFAULT_MAP_HEIGHT = 8;
     private static final int DEFAULT_TEAM_SIZE = 4;
     private static final int DEFAULT_STARTING_PICKER_SELECTION_POSITION = 0;
     private static final PlayerTurn DEFAULT_STARTING_PICKER_PLAYER = PlayerTurn.PLAYER_ONE;
@@ -519,10 +519,10 @@ public final class ModelImpl implements Model {
         j = 0;
         for (final Hero h : this.team2) {
             if (h.getAttackType() != AttackType.BOW) {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 2, i));
+                h.move(new Pair<>(DEFAULT_MAP_HEIGHT - 2, i));
                 i++;
             } else {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGTH - 1, j));
+                h.move(new Pair<>(DEFAULT_MAP_HEIGHT - 1, j));
                 j++;
             }
         }

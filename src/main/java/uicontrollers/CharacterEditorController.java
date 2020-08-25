@@ -5,18 +5,14 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import javax.imageio.ImageIO;
 
-import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -213,8 +209,8 @@ public class CharacterEditorController {
 
         if (event.getTarget() == btnQuit) {
             /*
-            System.out.println("Quitting...");
-            Platform.exit();*/
+             * System.out.println("Quitting..."); Platform.exit();
+             */
             Scene mainScene = MainWindow.getScene();
             Stage mainStage = MainWindow.getStage();
             mainStage.setScene(mainScene);

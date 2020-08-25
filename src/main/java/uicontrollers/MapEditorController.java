@@ -1,7 +1,5 @@
 package uicontrollers;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -13,12 +11,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -35,7 +30,6 @@ import javafx.scene.layout.RowConstraints;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
-import view.MainMenuScene;
 import view.MainWindow;
 
 public class MapEditorController {
@@ -134,7 +128,7 @@ public class MapEditorController {
     private void handleButtonEventMapEditor(final ActionEvent e) { // NOPMD
         int fileNo = 0;
         boolean delete = false;
-        //CASO IN CUI VENGA PREMUTO IL TASTO "SAVE"
+        // CASO IN CUI VENGA PREMUTO IL TASTO "SAVE"
         if (e.getTarget() == btnSave) {
             final String s = txtMapName.getText();
             if (!s.isEmpty()) {
@@ -255,9 +249,11 @@ public class MapEditorController {
             }
         }
         if (e.getTarget() == btnQuit) {
-            //VECCHIA FUNZIONE PER QUITTING NON NECESSARIO DATO CHE DOVREBBE ANDARE INDIETRO
-            /*System.out.println("Quitting...");
-            Platform.exit();*/
+            // VECCHIA FUNZIONE PER QUITTING NON NECESSARIO DATO CHE DOVREBBE ANDARE
+            // INDIETRO
+            /*
+             * System.out.println("Quitting..."); Platform.exit();
+             */
 
             Scene mainScene = MainWindow.getScene();
             Stage mainStage = MainWindow.getStage();
@@ -315,7 +311,7 @@ public class MapEditorController {
         }
     }
 
-    //Funzione richiamata nel caso in cui si vada a modificare la griglia
+    // Funzione richiamata nel caso in cui si vada a modificare la griglia
     private void tileModify(final ActionEvent e) {
         final Button tmp = (Button) e.getTarget();
         tmp.setText("");
@@ -358,7 +354,8 @@ public class MapEditorController {
         }
     }
 
-    //Metodo utilizzato per caricare l'immagine come Background all'interno dei bottoni nella griglia
+    // Metodo utilizzato per caricare l'immagine come Background all'interno dei
+    // bottoni nella griglia
     private void imageTile(final String imagepath, final Button modifiedbutton) {
         final Image image = new Image(imagepath, true);
         final ImageView imageView = new ImageView(image);
@@ -367,7 +364,7 @@ public class MapEditorController {
         imageView.fitHeightProperty().bind(modifiedbutton.heightProperty());
     }
 
-    //Metodo per rimuovere il portale localizzato in [indexColum,indexRow]
+    // Metodo per rimuovere il portale localizzato in [indexColum,indexRow]
     private void removePortal(final int indexColumn, final int indexRow) {
 
         for (final Node node : grid.getChildren()) {
@@ -379,7 +376,7 @@ public class MapEditorController {
         }
     }
 
-    //Caricamento delle immagini nella griglia importata dall'utente tramite file
+    // Caricamento delle immagini nella griglia importata dall'utente tramite file
     private void creatingImportGrid(final List<String> file) {
         int index = 0;
         String idnode;

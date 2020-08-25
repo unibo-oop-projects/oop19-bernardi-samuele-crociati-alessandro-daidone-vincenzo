@@ -51,6 +51,7 @@ public final class ModelImpl implements Model {
     private Pair<Integer, Integer> oldGameSelection;
     private Pair<Integer, Integer> gameCursorPosition;
     private Map<Pair<Integer, Integer>, TerrainType> arenaMap;
+    private int arenaHeight;
 
     public ModelImpl() {
         this(Collections.emptyList(), DEFAULT_TEAM_SIZE, DEFAULT_STARTING_PICKER_PLAYER,
@@ -75,6 +76,7 @@ public final class ModelImpl implements Model {
         this.gameCursorPosition = new Pair<>(0, 0);
         this.gameSelectionPosition = Optional.empty();
         this.arenaMap = new HashMap<>();
+        this.arenaHeight = DEFAULT_MAP_HEIGHT;
     }
 
     /**
@@ -219,6 +221,7 @@ public final class ModelImpl implements Model {
     public void generateArenaMap(final List<TerrainType> arenaMap, final int height, final int width) {
         int i = 0;
         int j = 0;
+        this.arenaHeight = height;
         for (final var tt : arenaMap) {
             this.arenaMap.put(new Pair<>(i, j), tt);
             j++;
@@ -461,10 +464,10 @@ public final class ModelImpl implements Model {
         j = 0;
         for (final Hero h : this.team2) {
             if (h.getAttackType() != AttackType.BOW) {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGHT - 2, i));
+                h.move(new Pair<>(this.arenaHeight - 2, i));
                 i++;
             } else {
-                h.move(new Pair<>(DEFAULT_MAP_HEIGHT - 1, j));
+                h.move(new Pair<>(this.arenaHeight - 1, j));
                 j++;
             }
         }

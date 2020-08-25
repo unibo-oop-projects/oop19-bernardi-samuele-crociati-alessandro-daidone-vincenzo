@@ -88,7 +88,7 @@ public class CharacterEditorController {
 
     private static final int NUMSTAT = 5;
 
-    private static final int MAX = 30;
+    private static final int MAX = 100;
     private static final int MIN = 1;
 
     private static final int ERRORNUM = 99;
@@ -96,27 +96,27 @@ public class CharacterEditorController {
     /**
      * Tutto ciò che definisce la classe Warrior/Guerriero.
      */
-    private static final int WARR_STRENGHT = 25;
-    private static final int WARR_DEFENSE = 20;
-    private static final int WARR_HP = 25;
+    private static final int WARR_STRENGHT = 78;
+    private static final int WARR_DEFENSE = 67;
+    private static final int WARR_HP = 100;
     private static final MovementType WARR_MOVTYPE = MovementType.FEET;
     private static final AttackType WARR_ATKTYPE = AttackType.SWORD;
 
     /**
      * Tutto ciò che definisce la classe Mage/Mago.
      */
-    private static final int MAGE_STRENGHT = 12;
-    private static final int MAGE_DEFENSE = 9;
-    private static final int MAGE_HP = 15;
+    private static final int MAGE_STRENGHT = 70;
+    private static final int MAGE_DEFENSE = 30;
+    private static final int MAGE_HP = 50;
     private static final MovementType MAGE_MOVTYPE = MovementType.FLYING;
     private static final AttackType MAGE_ATKTYPE = AttackType.POLEARM;
 
     /**
      * Tutto ciò che definisce la classe Archer/arciere.
      */
-    private static final int ARCH_STRENGHT = 17;
-    private static final int ARCH_DEFENSE = 13;
-    private static final int ARCH_HP = 17;
+    private static final int ARCH_STRENGHT = 60;
+    private static final int ARCH_DEFENSE = 52;
+    private static final int ARCH_HP = 67;
     private static final MovementType ARCH_MOVTYPE = MovementType.FEET;
     private static final AttackType ARCH_ATKTYPE = AttackType.BOW;
 
@@ -285,19 +285,7 @@ public class CharacterEditorController {
                         }
                     }
 
-                    // Vado ad assegnare il tipo di movimento
-                    /*for (final MovementType mt : movTypes) {
-                        if (arrayString[arrayString.length - 3].equals(mt.toString())) {
-                            cbMovType.setValue(mt);
-                        }
-                    }*/
                     cbMovType.setValue(MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])));
-                    // Vado ad assegnare il tipo di attacco
-                    /*for (final AttackType at : atkTypes) {
-                        if (arrayString[arrayString.length - 1].equals(at.toString())) {
-                            cbAtkType.setValue(at);
-                        }
-                    }*/
                     cbAtkType.setValue(AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])));
 
                     // N.B. Ovviamente si presuppone che il file dato in input non sia stato
@@ -307,7 +295,7 @@ public class CharacterEditorController {
                     // Questo metodo non è infallibile!
 
                     final File directoryname = new File(SAVING_PATH);
-                    Image imageFounded;
+                    Image imageFounded = null;
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
                         for (final File fil : list) {
@@ -319,16 +307,15 @@ public class CharacterEditorController {
                                 System.out.println(fil.getParentFile());
                             }
                         }
-                        // DA CONTROLLARE PER CONTROLLO IMPORT SENZA IMMAGINE
-                        /*
-                         * if (imageFounded.toString().equals("")) { final Alert alert = new
-                         * Alert(AlertType.WARNING); alert.setTitle(ERRORTITLE);
-                         * alert.setHeaderText(null); alert.
-                         * setContentText("Ops, non è stato possibile trovare l'immagine del tuo eroe!"
-                         * );
-                         * 
-                         * alert.showAndWait(); }
-                         */
+                        if (imageFounded == null) {
+                            final Alert alert = new Alert(AlertType.WARNING);
+                            alert.setTitle(ERRORTITLE);
+                            alert.setHeaderText(null);
+                            alert.setContentText("Ops, non è stato possibile trovare l'immagine del tuo eroe!");
+
+                            alert.showAndWait();
+                        }
+
                     }
                 }
 
@@ -426,24 +413,25 @@ public class CharacterEditorController {
     private String getCharacterToString() {
         return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText() + "\n" + "Salute: "
                 + txtHP.getText() + "\n" + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
-                + convertMovementType(cbMovType.getValue()) + "\n" + "AttackType: " + convertAttackType(cbAtkType.getValue());
+                + convertMovementType(cbMovType.getValue()) + "\n" + "AttackType: "
+                + convertAttackType(cbAtkType.getValue());
     }
 
     private int convertAttackType(final AttackType atk) {
 
-            if (atk.equals(AttackType.NONE)) {
-                return AttackType.Constants.DEFAULT_NONE_VALUE;
-            }
-            if (atk.equals(AttackType.SWORD)) {
-                return AttackType.Constants.DEFAULT_SWORD_VALUE;
-            }
-            if (atk.equals(AttackType.POLEARM)) {
-                return AttackType.Constants.DEFAULT_POLEARM_VALUE;
-            }
-            if (atk.equals(AttackType.BOW)) {
-                return AttackType.Constants.DEFAULT_BOW_VALUE;
-            }
-            return ERRORNUM;
+        if (atk.equals(AttackType.NONE)) {
+            return AttackType.Constants.DEFAULT_NONE_VALUE;
+        }
+        if (atk.equals(AttackType.SWORD)) {
+            return AttackType.Constants.DEFAULT_SWORD_VALUE;
+        }
+        if (atk.equals(AttackType.POLEARM)) {
+            return AttackType.Constants.DEFAULT_POLEARM_VALUE;
+        }
+        if (atk.equals(AttackType.BOW)) {
+            return AttackType.Constants.DEFAULT_BOW_VALUE;
+        }
+        return ERRORNUM;
     }
 
     private int convertMovementType(final MovementType mov) {

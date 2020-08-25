@@ -160,14 +160,12 @@ public final class ControllerImpl implements Controller {
             }
             if ("O".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
-                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0,
-                        new Pair<>(i, i / height));
+                final Obstacle obstacle = new Obstacle("Hwall", 3, 0, 0, new Pair<>(i / width, i % width));
                 this.m.addObstacle(obstacle);
             }
             if ("T".equals(charArray[i])) {
                 arenaMap.add(TerrainType.EARTH);
-                final Obstacle obstacle = new Obstacle("obstacle" + Integer.toString(i), 3, 0, 0,
-                        new Pair<>(i, i / height));
+                final Obstacle obstacle = new Obstacle("Vwall", 3, 0, 0, new Pair<>(i / width, i % width));
                 this.m.addObstacle(obstacle);
             }
         }

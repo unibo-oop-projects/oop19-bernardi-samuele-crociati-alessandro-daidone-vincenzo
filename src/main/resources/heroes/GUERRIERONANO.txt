@@ -1,0 +1,6 @@
+Nome: GUERRIERONANO
+Forza: 78
+Salute: 100
+Difesa: 67
+MovementType: 4
+AttackType: 1

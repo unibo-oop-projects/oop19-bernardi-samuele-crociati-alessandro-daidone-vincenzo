@@ -69,7 +69,7 @@ public final class ControllerImpl implements Controller {
         /*
         for (int i = 0; i < listOfHeroes.length; i++) {
             try (BufferedReader reader = new BufferedReader(new FileReader(listOfHeroes[i]))) {
-                
+
                     final StringBuffer sb = new StringBuffer();
 
                     reader.lines().forEach(line -> {
@@ -87,7 +87,7 @@ public final class ControllerImpl implements Controller {
                         }
                     }
 
-                    //A SCOPO DI DEBUG PER CONTROLLARE CONTENUTO DEGLI ARRAY   
+                    //A SCOPO DI DEBUG PER CONTROLLARE CONTENUTO DEGLI ARRAY
                     System.out.println(Arrays.toString(stat));
                     System.out.println(Arrays.toString(arrayString));
                     //MOV
@@ -101,7 +101,6 @@ public final class ControllerImpl implements Controller {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            
         }
         */
         heroPool.add(createDummyWarrior());

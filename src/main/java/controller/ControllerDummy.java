@@ -259,86 +259,32 @@ public final class ControllerDummy implements Controller {
     @Override
     public void gameSelectionAction(final BattleController bc, final String identifier) {
         final ActionPerformed result = this.m.selectGameCursorSelection();
-        switch (result) {
-        case SELECT_ENTITY:
-            final List<String> heroInfoSelect = this.m.getGameSelectionInfo();
-            this.v.showGameSelectionInfo(heroInfoSelect.get(Entities.INFO_NAME_POS),
-                    heroInfoSelect.get(Entities.INFO_MAXHP_POS), heroInfoSelect.get(Entities.INFO_CURRENTHP_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACK_POS), heroInfoSelect.get(Entities.INFO_DEFENSE_POS),
-                    heroInfoSelect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKTYPE_POS),
-                    heroInfoSelect.get(Entities.INFO_ATTACKSTATUS_POS),
-                    heroInfoSelect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            break;
-        case UNSELECT_ENTITY:
-            final List<String> heroInfoDeselect = this.m.getGameSelectionInfo();
-            if (!Objects.isNull(heroInfoDeselect)) {
-                if (!heroInfoDeselect.isEmpty()) {
-                    this.v.showGameSelectionInfo(heroInfoDeselect.get(Entities.INFO_NAME_POS),
-                            heroInfoDeselect.get(Entities.INFO_MAXHP_POS),
-                            heroInfoDeselect.get(Entities.INFO_CURRENTHP_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACK_POS),
-                            heroInfoDeselect.get(Entities.INFO_DEFENSE_POS),
-                            heroInfoDeselect.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKTYPE_POS),
-                            heroInfoDeselect.get(Entities.INFO_ATTACKSTATUS_POS),
-                            heroInfoDeselect.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-                }
-            } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
-
+        this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
+        this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
+        final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
+        for (final Entity e : this.m.getAliveEntities()) {
+            aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
+        }
+        this.v.drawAliveEntities(aliveEntities, bc);
+        this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
+        final List<String> selectionHeroInfo = this.m.getGameSelectionInfo();
+        if (!Objects.isNull(selectionHeroInfo)) {
+            if (!selectionHeroInfo.isEmpty()) {
+                this.v.showGameSelectionInfo(selectionHeroInfo.get(Entities.INFO_NAME_POS),
+                        selectionHeroInfo.get(Entities.INFO_MAXHP_POS),
+                        selectionHeroInfo.get(Entities.INFO_CURRENTHP_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACK_POS),
+                        selectionHeroInfo.get(Entities.INFO_DEFENSE_POS),
+                        selectionHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACKTYPE_POS),
+                        selectionHeroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
+                        selectionHeroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
             }
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            break;
-        case MOVE_ENTITY:
+        } else {
+            this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
+        }
+        if (result.equals(ActionPerformed.MOVE_ENTITY)) {
             this.v.updateEntityPosition(bc, this.m.getGameCursorSelectionPosition(), this.m.getOldGameSelection());
-            final List<String> movedHeroInfo = this.m.getGameSelectionInfo();
-            if (!Objects.isNull(movedHeroInfo)) {
-                if (!movedHeroInfo.isEmpty()) {
-                    this.v.showGameSelectionInfo(movedHeroInfo.get(Entities.INFO_NAME_POS),
-                            movedHeroInfo.get(Entities.INFO_MAXHP_POS), movedHeroInfo.get(Entities.INFO_CURRENTHP_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACK_POS), movedHeroInfo.get(Entities.INFO_DEFENSE_POS),
-                            movedHeroInfo.get(Entities.INFO_MOVEMENTTYPE_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACKTYPE_POS),
-                            movedHeroInfo.get(Entities.INFO_ATTACKSTATUS_POS),
-                            movedHeroInfo.get(Entities.INFO_MOVEMENTSTATUS_POS), bc);
-                }
-            } else {
-                this.v.showGameSelectionInfo("", "", "", "", "", "", "", "", "", bc);
-            }
-            this.v.showSelectionMovementCandidates(this.m.getGameSelectionMovementCandidates(), bc);
-            this.v.showSelectionAttackCandidates(this.m.getGameSelectionAttackCandidates(), bc);
-            this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
-            break;
-        case ATACK_ENTITY:
-            final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();
-            for (final Entity e : this.m.getAliveEntities()) {
-                aliveEntities.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
-            }
-            this.v.updateGameTurn(bc, this.m.getGamePlayerTurn().toString());
-            this.v.drawAliveEntities(aliveEntities, bc);
-            break;
-        case PLAYER1_WON:
-            final Map<Pair<Integer, Integer>, String> aliveEntities1 = new HashMap<>();
-            for (final Entity e : this.m.getAliveEntities()) {
-                aliveEntities1.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
-            }
-            System.out.println("Player 1 won.");
-            this.v.drawAliveEntities(aliveEntities1, bc);
-            break;
-        case PLAYER2_WON:
-            final Map<Pair<Integer, Integer>, String> aliveEntities2 = new HashMap<>();
-            for (final Entity e : this.m.getAliveEntities()) {
-                aliveEntities2.put(e.getPosition(), this.resourceFromName(e.getInfo().get(Entities.INFO_NAME_POS)));
-            }
-            System.out.println("Player 2 won.");
-            this.v.drawAliveEntities(aliveEntities2, bc);
-            break;
-        default:
-            break;
         }
     }
 

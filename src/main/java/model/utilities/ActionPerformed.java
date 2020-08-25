@@ -32,7 +32,7 @@ public enum ActionPerformed {
     /**
      * An entity has been attacked.
      */
-    ATACK_ENTITY,
+    ATTACK_ENTITY,
     /**
      * Player 1 won the game.
      */

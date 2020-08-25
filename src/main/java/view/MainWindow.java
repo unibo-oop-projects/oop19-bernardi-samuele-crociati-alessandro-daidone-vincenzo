@@ -8,6 +8,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
@@ -33,6 +34,7 @@ public final class MainWindow extends Application {
             final Scene scene = new Scene(root, sw / PROPORTION, sh / PROPORTION);
             // Stage configuration
             setPrimaryStage(stage);
+            stage.getIcons().add(new Image("images/icon.png"));
             stage.setTitle("Battle Tactics");
             stage.setScene(scene);
             scene.getStylesheets().add("/style/style.css");

@@ -81,57 +81,6 @@ public final class ControllerImpl implements Controller {
                 e.printStackTrace();
             }
         }
-        /*
-         * for (int i = 0; i < listOfHeroes.length; i++) { try (BufferedReader reader =
-         * new BufferedReader(new FileReader(listOfHeroes[i]))) {
-         * 
-         * final StringBuffer sb = new StringBuffer();
-         * 
-         * reader.lines().forEach(line -> { sb.append(line); });
-         * 
-         * final String oneline = sb.toString(); final String[] arrayString =
-         * oneline.split("\\s+"); String[] stat = new String[3]; int j = 0; for (final
-         * String s : arrayString) { if (s.matches(".*\\d.*")) { stat[j] = s; j++; } }
-         * 
-         * //A SCOPO DI DEBUG PER CONTROLLARE CONTENUTO DEGLI ARRAY
-         * System.out.println(Arrays.toString(stat));
-         * System.out.println(Arrays.toString(arrayString)); //MOV
-         * arrayString[arrayString.length - 3]; //ATK arrayString[arrayString.length -
-         * 1]; MovementType.NONE.NONE.NONE.name();
-         * 
-         * heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]),
-         * Integer.parseInt(stat[0]), Integer.parseInt(stat[2]), MovementType.FEET,
-         * AttackType.BOW, new Pair<>(0, 0))); } catch (IOException e) {
-         * e.printStackTrace(); } }
-         * 
-         * heroPool.add(createDummyWarrior()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage()); heroPool.add(createDummyMage());
-         * heroPool.add(createDummyMage());
-         */
-          for (int i = 0; i < listOfHeroes.length; i++) {
-              try (BufferedReader reader = new BufferedReader(new FileReader(listOfHeroes[i]))) {
-                  final StringBuffer sb = new StringBuffer();
-                  reader.lines().forEach(line -> { sb.append(line); });
-                  final String oneline = sb.toString(); 
-                  final String[] arrayString = oneline.split("\\s+"); 
-                  String[] stat = new String[3];
-                  int j = 0;
-                  for (final String s : arrayString) {
-                      if (s.matches(".*\\d.*")) { 
-                          stat[j] = s;
-                          j++;
-                          }
-                      }
-                  heroPool.add(new Hero(arrayString[1], Integer.parseInt(stat[1]), Integer.parseInt(stat[0]), Integer.parseInt(stat[2]), MovementType.fromInteger(Integer.parseInt(stat[stat.length - 2])), AttackType.fromInteger(Integer.parseInt(stat[stat.length - 1])), new Pair<>(0, 0))); 
-              }
-              catch (IOException e) {
-                  e.printStackTrace();
-              }
-          }
         this.m.setHeroPool(List.copyOf(heroPool));
         final List<String> heroImages = new ArrayList<>();
         for (final var h : this.m.getHeroPool().stream().map(p -> p.getKey()).collect(Collectors.toList())) {

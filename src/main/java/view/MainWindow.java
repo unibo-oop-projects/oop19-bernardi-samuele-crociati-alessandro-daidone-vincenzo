@@ -40,6 +40,7 @@ public final class MainWindow extends Application {
             stage.setResizable(false);
             pStage = stage;
             pScene = scene;
+
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -10,7 +10,6 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 
-import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,6 +31,7 @@ import javafx.stage.FileChooser.ExtensionFilter;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
+import view.MainWindow;
 
 public class CharacterEditorController {
 
@@ -206,9 +206,12 @@ public class CharacterEditorController {
         }
 
         if (event.getTarget() == btnQuit) {
+            /*
+             * System.out.println("Quitting..."); Platform.exit();
+             */
 
-            System.out.println("Quitting...");
-            Platform.exit();
+            MainWindow.getStage().setScene(MainWindow.getScene());
+            MainWindow.getStage().show();
         }
 
         // CASO IN CUI VENGA PREMUTO IL TASTO IMPORT
@@ -446,5 +449,4 @@ public class CharacterEditorController {
         }
         return ERRORNUM;
     }
-
 }

@@ -2,7 +2,7 @@ package uicontrollers;
 
 import java.io.IOException;
 
-import controller.ControllerDummy;
+import controller.ControllerImpl;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -24,14 +24,14 @@ public class PrePickerController {
 
     @FXML
     private void confirmButtonAction() { // NOPMD
-        ControllerDummy.getInstance().setTeamSize(Integer.parseInt(this.teamSizeBox.getText()));
+        ControllerImpl.getInstance().setTeamSize(Integer.parseInt(this.teamSizeBox.getText()));
         try {
-            ControllerDummy.getInstance()
+            ControllerImpl.getInstance()
                     .chooseArenaMap(this.arenaList.getSelectionModel().getSelectedItem().toString());
         } catch (IOException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        ControllerDummy.getInstance().loadHeroImages();
+        ControllerImpl.getInstance().loadHeroImages();
     }
 }

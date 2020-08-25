@@ -33,6 +33,17 @@ import view.View;
 public final class ControllerImpl implements Controller {
     private View v;
     private Model m;
+    private static Controller controllerInstance;
+
+    private ControllerImpl() {
+    }
+
+    public static synchronized Controller getInstance() {
+        if (ControllerImpl.controllerInstance == null) {
+            ControllerImpl.controllerInstance = new ControllerImpl();
+        }
+        return ControllerImpl.controllerInstance;
+    }
 
     @Override
     public void loadModel() {

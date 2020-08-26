@@ -1,0 +1,6 @@
+Nome: Eadgar
+Forza: 90
+Salute: 75
+Difesa: 65
+MovementType: 4
+AttackType: 1

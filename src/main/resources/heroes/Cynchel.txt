@@ -1,0 +1,6 @@
+Nome: Cynchel
+Forza: 87
+Salute: 70
+Difesa: 70
+MovementType: 4
+AttackType: 1

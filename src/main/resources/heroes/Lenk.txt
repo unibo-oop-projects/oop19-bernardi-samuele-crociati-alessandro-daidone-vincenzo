@@ -1,0 +1,6 @@
+Nome: Lenk
+Forza: 80
+Salute: 47
+Difesa: 55
+MovementType: 4
+AttackType: 3

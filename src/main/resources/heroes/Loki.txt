@@ -1,0 +1,6 @@
+Nome: Loki
+Forza: 80
+Salute: 65
+Difesa: 60
+MovementType: 4
+AttackType: 1

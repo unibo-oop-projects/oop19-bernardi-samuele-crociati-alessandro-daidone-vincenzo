@@ -1,0 +1,6 @@
+Nome: Edhelthran
+Forza: 97
+Salute: 65
+Difesa: 25
+MovementType: 2
+AttackType: 2

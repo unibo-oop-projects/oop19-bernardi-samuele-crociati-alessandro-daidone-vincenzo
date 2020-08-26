@@ -1,0 +1,6 @@
+Nome: Hal
+Forza: 71
+Salute: 67
+Difesa: 60
+MovementType: 4
+AttackType: 3

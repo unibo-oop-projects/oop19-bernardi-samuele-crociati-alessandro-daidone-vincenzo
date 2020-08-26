@@ -1,0 +1,6 @@
+Nome: Riaa
+Forza: 92
+Salute: 50
+Difesa: 20
+MovementType: 2
+AttackType: 2

@@ -1,6 +1,0 @@
-Nome: Ken
-Forza: 93
-Salute: 50
-Difesa: 70
-MovementType: 4
-AttackType: 1

@@ -1,0 +1,6 @@
+Nome: Lycia
+Forza: 83
+Salute: 100
+Difesa: 80
+MovementType: 4
+AttackType: 1

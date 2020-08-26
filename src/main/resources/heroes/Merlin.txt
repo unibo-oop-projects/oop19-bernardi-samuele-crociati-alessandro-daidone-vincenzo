@@ -1,0 +1,6 @@
+Nome: Merlin
+Forza: 80
+Salute: 40
+Difesa: 40
+MovementType: 2
+AttackType: 2

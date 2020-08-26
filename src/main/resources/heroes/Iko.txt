@@ -1,0 +1,6 @@
+Nome: Iko
+Forza: 82
+Salute: 45
+Difesa: 45
+MovementType: 2
+AttackType: 2

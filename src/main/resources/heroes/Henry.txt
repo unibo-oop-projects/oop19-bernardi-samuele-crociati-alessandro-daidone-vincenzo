@@ -1,0 +1,6 @@
+Nome: Henry
+Forza: 70
+Salute: 57
+Difesa: 30
+MovementType: 2
+AttackType: 2

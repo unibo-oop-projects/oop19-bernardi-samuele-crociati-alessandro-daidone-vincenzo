@@ -1,0 +1,6 @@
+Nome: Kachi
+Forza: 60
+Salute: 70
+Difesa: 41
+MovementType: 4
+AttackType: 3

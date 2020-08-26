@@ -1,0 +1,6 @@
+Nome: Winry
+Forza: 77
+Salute: 60
+Difesa: 25
+MovementType: 2
+AttackType: 2

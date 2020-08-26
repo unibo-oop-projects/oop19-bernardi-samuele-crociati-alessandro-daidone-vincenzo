@@ -1,6 +1,6 @@
-Nome: Riaa
-Forza: 92
+Nome: Frenrir
+Forza: 79
 Salute: 50
-Difesa: 20
+Difesa: 42
 MovementType: 2
 AttackType: 2

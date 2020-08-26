@@ -1,6 +1,6 @@
-Nome: Loki
-Forza: 80
-Salute: 65
+Nome: Thrythwil
+Forza: 82
+Salute: 100
 Difesa: 60
 MovementType: 4
 AttackType: 1

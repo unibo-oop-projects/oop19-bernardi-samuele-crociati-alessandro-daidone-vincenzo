@@ -94,7 +94,7 @@ public class CharacterEditorController {
     private static final int ERRORNUM = 99;
 
     /**
-     * Tutto ciò che definisce la classe Warrior/Guerriero.
+     * All variables defined for the WarriorDefaultValues.
      */
     private static final int WARR_STRENGHT = 78;
     private static final int WARR_DEFENSE = 67;
@@ -103,7 +103,7 @@ public class CharacterEditorController {
     private static final AttackType WARR_ATKTYPE = AttackType.SWORD;
 
     /**
-     * Tutto ciò che definisce la classe Mage/Mago.
+     * All variables defined for the MageDefaultValues.
      */
     private static final int MAGE_STRENGHT = 70;
     private static final int MAGE_DEFENSE = 30;
@@ -112,7 +112,7 @@ public class CharacterEditorController {
     private static final AttackType MAGE_ATKTYPE = AttackType.POLEARM;
 
     /**
-     * Tutto ciò che definisce la classe Archer/arciere.
+     * All variables defined for the ArcherDefaultValues.
      */
     private static final int ARCH_STRENGHT = 60;
     private static final int ARCH_DEFENSE = 52;
@@ -120,19 +120,40 @@ public class CharacterEditorController {
     private static final MovementType ARCH_MOVTYPE = MovementType.FEET;
     private static final AttackType ARCH_ATKTYPE = AttackType.BOW;
 
+    /**
+     * List that contains all the movement types and attack types.
+     */
     private final List<MovementType> movTypes = Entities.getAllMovementTypes();
     private final List<AttackType> atkTypes = Entities.getAllAttackTypes();
 
+    /**
+     * System file separator.
+     */
     private static final String SEPARATOR = System.getProperty("file.separator");
 
+    /**
+     * Default directory where the text file of the created heroes is stored.
+     */
     private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "heroes";
 
+    /**
+     * Default drectory where the images of the heroes created is stored.
+     */
     private static final String SAVING_PATH_IMG = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "images";
 
+    /**
+     * Error title for the Dialogs.
+     */
     private static final String ERRORTITLE = "ATTENZIONE";
 
+    /**
+     * 
+     * @param cec
+     * 
+     * Initialization method for the CharacterEditor
+     */
     public final void initData(final CharacterEditorController cec) {
         if (this.cec == null) {
             this.cec = cec;
@@ -143,6 +164,13 @@ public class CharacterEditorController {
         cbAtkType.setValue(WARR_ATKTYPE);
     }
 
+    /**
+     * 
+     * @param event
+     *               the button event
+     *
+     *  Methods for all the buttons in the GUI
+     */
     @FXML
     private void handleButtonAction(final ActionEvent event) { // NOPMD
         System.out.println("ButtonPushed received");
@@ -166,7 +194,9 @@ public class CharacterEditorController {
             increaseStat(txtDefense);
         }
 
-        // CASO IN CUI VENGA PREMUTO IL TASTO SAVE/SALVA
+        /**
+         * If the button Save is pressed
+         */
         if (event.getTarget() == btnSave) {
 
             if (!txtFPgName.getText().isEmpty() && pgImage.getImage() != null) {
@@ -208,55 +238,45 @@ public class CharacterEditorController {
 
         }
 
+        /**
+         * If the button Quit is pressed, return on the mainWindowScene.
+         */
         if (event.getTarget() == btnQuit) {
-            /*
-             * System.out.println("Quitting..."); Platform.exit();
-             */
-
             MainWindow.getStage().setScene(MainWindow.getScene());
             MainWindow.getStage().show();
         }
 
-        // CASO IN CUI VENGA PREMUTO IL TASTO IMPORT
+        /**
+         * If the button Import is pressed.
+         * 
+         * Divide and acquire all the statistics(stored in stat[]: Strenght,Health,Defense,MovType,Attack)
+         * by the standard formatting txt file decided.
+         * 
+         * Standard format txt file:
+         * Nome: name
+         * Forza: Strenght_value
+         * Salute: Health_value
+         * Defense: Defense_value
+         * MovementType: [number between 0 to 3, based on the MovType list]
+         * AttackType: [number between 0 to 4, based on the MovType list]
+         */
         if (event.getTarget() == btnImport) {
-
-            // Inizializzo il FileChooser
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setInitialDirectory(new File(SAVING_PATH + SEPARATOR));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
-
-            // int returnVal = fileChooser.showOpenDialog(null);
             final File f = fileChooser.showOpenDialog(null);
 
             try (BufferedReader br = new BufferedReader(new FileReader(f))) {
                 if (f != null) {
-
-                    // Inizializzo quello che sar� il mio array di stringhe, ma non potendo sapere
-                    // la lunghezza
-                    // utilizzer� uno stringBuffer per poter aggiungere e rimuovere elementi String
-                    // quando pi� mi pare e piace
-                    final StringBuffer sb = new StringBuffer(); // constructs a string buffer with no characters
-
-                    // Per ogni linea letta dal BufferedReader aggiungila nello string buffer
-                    // Delimitando ogni linea dal new line.separator ovvero "%n" che aggiungo io
-
+                    final StringBuffer sb = new StringBuffer();
                     br.lines().forEach(line -> {
                         sb.append(line);
                         sb.append("\n");
                     });
-
-                    // A questo punto trasformiamo lo stringBuffer in un unica String : Oneline
                     final String oneline = sb.toString();
-
-                    // Facciamo lo split su "\\s+" ovvero ogni carattere di white space come
-                    // delimitatore
-                    // E creiamo l'array stat dove inseriremo le statistiche del nostro personaggio
                     final String[] arrayString = oneline.split("\\s+");
                     String[] stat = new String[NUMSTAT];
                     int i = 0;
-                    // Per ogni stringa all'interno dell'arrayString controlliamo se sia composta da
-                    // numeri
-                    // In caso affermativo lo inseriamo nell'array stat
                     for (final String s : arrayString) {
                         if (s.matches(".*\\d.*")) {
                             stat[i] = s;
@@ -267,8 +287,7 @@ public class CharacterEditorController {
                     System.out.println(Arrays.toString(stat));
                     System.out.println(Arrays.toString(arrayString));
 
-                    // Se il numero di statistiche combaciano con la lunghezza dell'array stat
-                    // procediamo ad assegnare gli attributi
+
                     if (stat.length == NUMSTAT) {
                         txtFPgName.setText(arrayString[1]);
                         if (Integer.parseInt(stat[0]) < MAX || Integer.parseInt(stat[0]) > MIN) {
@@ -335,7 +354,10 @@ public class CharacterEditorController {
             }
         }
 
-        // CLASSO IN CUI VENGA PREMUTO IL TASTO LOAD
+        /**
+         * If the Load button is pressed
+         * Let the user choose a png file for the Character image
+         */
         if (event.getTarget() == btnLoad) {
 
             final FileChooser fileChooser = new FileChooser();
@@ -358,6 +380,11 @@ public class CharacterEditorController {
         }
     }
 
+    /**
+     * 
+     * @param e
+     *          Radiobutton on the GUI
+     */
     @FXML
     private void radioButtonListener(final ActionEvent e) { // NOPMD
         if (rbuttonWarrior.isSelected()) {
@@ -371,6 +398,9 @@ public class CharacterEditorController {
         }
     }
 
+    /**
+     * Method that set automatically all the default value for the Mage.
+     */
     private void setMageStat() {
         txtForza.setText(Integer.toString(MAGE_STRENGHT));
         txtHP.setText(Integer.toString(MAGE_HP));
@@ -379,6 +409,9 @@ public class CharacterEditorController {
         cbAtkType.setValue(MAGE_ATKTYPE);
     }
 
+    /**
+     * Method that set automatically all the default value for the Mage.
+     */
     private void setArcherStat() {
         txtForza.setText(Integer.toString(ARCH_STRENGHT));
         txtHP.setText(Integer.toString(ARCH_HP));
@@ -387,6 +420,9 @@ public class CharacterEditorController {
         cbAtkType.setValue(ARCH_ATKTYPE);
     }
 
+    /**
+     * Method that set automatically all the default value for the Mage.
+     */
     private void setWarriorStat() {
         txtForza.setText(Integer.toString(WARR_STRENGHT));
         txtHP.setText(Integer.toString(WARR_HP));
@@ -395,6 +431,11 @@ public class CharacterEditorController {
         cbAtkType.setValue(WARR_ATKTYPE);
     }
 
+    /**
+     * 
+     * @param errorType
+     *                  string that rapresent which attribute is too big if the txt taken has value too big 
+     */
     private void alarmLaunch(final String errorType) {
         final Alert alert = new Alert(AlertType.WARNING);
         alert.setTitle(ERRORTITLE);
@@ -404,18 +445,32 @@ public class CharacterEditorController {
         alert.showAndWait();
     }
 
+    /**
+     * 
+     * @param textstat
+     *                  the txt number that rapresents one of the attributes: Strenght,Health,Defense
+     */
     private void decreaseStat(final Text textstat) {
         if (MIN < Integer.parseInt(textstat.getText())) {
             textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) - 1));
         }
     }
 
+    /**
+     * 
+     * @param textstat
+     *                  the txt number that rapresents one of the attributes: Strenght,Health,Defense
+     */
     private void increaseStat(final Text textstat) {
         if (Integer.parseInt(textstat.getText()) < MAX) {
             textstat.setText(Integer.toString(Integer.parseInt(textstat.getText()) + 1));
         }
     }
 
+    /**
+     * 
+     * @return txt String for the storing of the heroes in the txt file
+     */
     private String getCharacterToString() {
         return "Nome: " + txtFPgName.getText() + "\n" + "Forza: " + txtForza.getText() + "\n" + "Salute: "
                 + txtHP.getText() + "\n" + "Difesa: " + txtDefense.getText() + "\n" + "MovementType: "
@@ -423,6 +478,11 @@ public class CharacterEditorController {
                 + convertAttackType(cbAtkType.getValue());
     }
 
+    /**
+     * 
+     * @param atk
+     * @return  the specified attacktype constant value of the enum index
+     */
     private int convertAttackType(final AttackType atk) {
 
         if (atk.equals(AttackType.NONE)) {
@@ -440,6 +500,11 @@ public class CharacterEditorController {
         return ERRORNUM;
     }
 
+    /**
+     * 
+     * @param mov
+     * @return  the specified MovementType constant value of the enum index
+     */
     private int convertMovementType(final MovementType mov) {
         if (mov.equals(MovementType.NONE)) {
             return MovementType.Constants.DEFAULT_NONE_VALUE;

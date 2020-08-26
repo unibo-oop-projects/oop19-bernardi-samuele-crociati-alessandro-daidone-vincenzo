@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import controller.ControllerImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -99,6 +100,7 @@ public class HeroPickerController {
             iv.setSmooth(true);
             iv.setCache(true);
             final HeroButton btn = new HeroButton();
+            
             btn.setIdentifier(index);
             btn.setGraphic(iv);
             btn.setOnAction(e -> {
@@ -223,6 +225,7 @@ public class HeroPickerController {
         final HeroButton hBtn = new HeroButton();
         hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
+        VBox.setMargin(hBtn, new Insets(10, 10, 10, 10));
         this.lteam1.add(hBtn);
         this.team1.getChildren().add(hBtn);
     }
@@ -244,6 +247,7 @@ public class HeroPickerController {
         final HeroButton hBtn = new HeroButton();
         hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
+        VBox.setMargin(hBtn, new Insets(10, 10, 10, 10));
         this.lteam2.add(hBtn);
         this.team2.getChildren().add(hBtn);
     }

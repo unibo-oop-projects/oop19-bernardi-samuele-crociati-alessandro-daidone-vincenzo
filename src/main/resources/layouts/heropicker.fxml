@@ -13,10 +13,13 @@
    <left>
       <VBox id="player1pool" fx:id="team1" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P1" wrappingWidth="52.349609375">
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="PLAYER 1" wrappingWidth="95.349609375">
                <VBox.margin>
-                  <Insets left="30.0" top="10.0" />
+                  <Insets left="10.0" right="10.0" top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="20.0" />
+               </font>
             </Text>
          </children>
          <BorderPane.margin>
@@ -27,10 +30,13 @@
    <right>
       <VBox id="player2pool" fx:id="team2" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="TEAM P2">
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="PLAYER 2">
                <VBox.margin>
-                  <Insets right="30.0" top="10.0" />
+                  <Insets left="10.0" right="10.0" top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="20.0" />
+               </font>
             </Text>
          </children>
       </VBox>
@@ -108,8 +114,10 @@
                   <Font size="19.0" />
                </font>
             </Label>
-            <Button fx:id="endPick" mnemonicParsing="false" onMouseClicked="#openGame" prefHeight="57.0" prefWidth="230.0" text="end pick" GridPane.columnIndex="4" GridPane.rowIndex="4">
-				</Button>
+            <Button fx:id="endPick" mnemonicParsing="false" onMouseClicked="#openGame" prefHeight="42.0" prefWidth="156.0" text="end pick" GridPane.columnIndex="4" GridPane.rowIndex="4">
+               <GridPane.margin>
+                  <Insets left="10.0" />
+               </GridPane.margin></Button>
          </children>
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

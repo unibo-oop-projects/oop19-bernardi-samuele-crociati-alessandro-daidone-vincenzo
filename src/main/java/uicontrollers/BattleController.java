@@ -237,6 +237,7 @@ public final class BattleController {
     }
 
     /**
+     * Show the info of the selected entity.
      * 
      * @param name
      *            name of the hero
@@ -272,6 +273,7 @@ public final class BattleController {
     }
 
     /**
+     * Show the info of the hovered entity.
      * 
      * @param name
      *            name of the hero
@@ -323,6 +325,7 @@ public final class BattleController {
     }
 
     /**
+     * Shows the cells where the hovered entity can be moved.
      * 
      * @param positions
      *            List containing all the cells coordinates avable for the hero to
@@ -339,6 +342,7 @@ public final class BattleController {
     }
 
     /**
+     * Shows the cells where the hovered entity can attack.
      * 
      * @param positions
      *            List containing all the cells coordinates rappresenting the hero
@@ -356,6 +360,7 @@ public final class BattleController {
     }
 
     /**
+     * Shows the cells where the selected entity can attack.
      * 
      * @param positions
      *            List containing all the cells coordinates rappresenting the hero
@@ -379,6 +384,7 @@ public final class BattleController {
     }
 
     /**
+     * Shows the cells where the selected entity can move.
      * 
      * @param positions
      *            List containing all the cell coordinates avable for the hero to

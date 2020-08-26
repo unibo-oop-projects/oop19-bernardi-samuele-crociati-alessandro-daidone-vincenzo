@@ -1,0 +1,6 @@
+Nome: Monron
+Forza: 85
+Salute: 80
+Difesa: 75
+MovementType: 4
+AttackType: 1

@@ -102,14 +102,14 @@ public class MapEditorController {
     /**
      * Standard size(col,row) for the MEDIUM map.
      */
-    private static final int ROWS_MED_MAP = 8;
-    private static final int COL_MED_MAP = 6;
+    private static final int ROWS_MED_MAP = 9;
+    private static final int COL_MED_MAP = 9;
 
     /**
      * Standard size(col,row) for the standard MAXIMUM map.
      */
     private static final int ROWS_MAX_MAP = 12;
-    private static final int COL_MAX_MAP = 10;
+    private static final int COL_MAX_MAP = 12;
 
     /**
      * Percent size for the columns and the rows in the grid.
@@ -337,7 +337,7 @@ public class MapEditorController {
             grid.getRowConstraints().add(new RowConstraints());
             grid.getRowConstraints().get(i).setPercentHeight(PERC_ROW_GRID);
             for (int j = 0; j < columns; j++) {
-                final Button bottone = new Button("( " + Integer.toString(i) + "," + Integer.toString(j) + " )");
+                final Button bottone = new Button(/*"( " + Integer.toString(i) + "," + Integer.toString(j) + " )"*/);
                 bottone.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 // Aggiungo un listener con il corrispettivo eventhandler per ogni bottone
                 // creato nella griglia. In modo che possa essere modificato

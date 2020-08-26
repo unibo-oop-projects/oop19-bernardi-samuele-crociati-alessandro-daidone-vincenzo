@@ -100,7 +100,6 @@ public final class HeroPickerController {
             iv.setSmooth(true);
             iv.setCache(true);
             final HeroButton btn = new HeroButton();
-            
             btn.setIdentifier(index);
             btn.setGraphic(iv);
             btn.setOnAction(e -> {

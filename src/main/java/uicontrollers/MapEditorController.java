@@ -30,6 +30,11 @@ import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import view.MainWindow;
 
+/**
+ * 
+ * Controller for the map editor view.
+ *
+ */
 public class MapEditorController {
 
     @FXML
@@ -63,10 +68,14 @@ public class MapEditorController {
     @FXML
     private TextField txtMapName;
 
+    /**
+     * System separator for the system.
+     */
     private static final String SEPARATOR = System.getProperty("file.separator");
 
-    // Prelevo le immagini solo una volta senza che il codice diventi ridondante
-
+    /**
+     * path images for the images used in the map.
+     */
     private static final String WATER_PATH = "/images/water.png";
     private static final String GRASS_PATH = "/images/earth.png";
     private static final String PORTAL_PATH = "/images/portalstone.jpg";
@@ -74,36 +83,62 @@ public class MapEditorController {
     private static final String OBST2_PATH = "/images/Vwall.png";
     private static final String MOUNTAIN_PATH = "/images/mountain.png";
 
+    /**
+     * Chars used for the TerrainType in the map.
+     */
     private static final String GRASS_CHAR = "E";
     private static final String MOUNTAIN_CHAR = "M";
     private static final String WATER_CHAR = "W";
     private static final String SPAWN_CHAR = "S";
     private static final String HWALL_CHAR = "O";
     private static final String VWALL_CHAR = "T";
-    // private static final String
 
+    /**
+     * Standard size(col,row) for the MINIMUM map.
+     */
     private static final int ROWS_MIN_MAP = 6;
     private static final int COL_MIN_MAP = 6;
 
+    /**
+     * Standard size(col,row) for the MEDIUM map.
+     */
     private static final int ROWS_MED_MAP = 8;
     private static final int COL_MED_MAP = 6;
 
+    /**
+     * Standard size(col,row) for the standard MAXIMUM map.
+     */
     private static final int ROWS_MAX_MAP = 12;
     private static final int COL_MAX_MAP = 10;
 
+    /**
+     * Percent size for the columns and the rows in the grid.
+     */
     private static final int PERC_COL_GRID = 15;
     private static final int PERC_ROW_GRID = 15;
 
+    /**
+     * Minimum size for the button in the grid.
+     */
     private static final int MIN_HEIGHT_BUTTON = 20;
     private static final int MIN_WIDTH_BUTTON = 30;
 
+    /**
+     * Path where the maps text files will be saved.
+     */
     private static final String SAVINGPATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
             + SEPARATOR + "maps" + SEPARATOR;
 
+    /**
+     * Standard error message and error type for the Dialogs used.
+     */
     private static final String ERRORMESSAGE = "ATTENZIONE!!!";
     private static final String ERRORTITLE = "ERRORE";
 
-    // Variabili locali ai fini del programma
+    /**
+     * Variables used during the program for the removed feature of the two
+     * spawners.
+     */
     private int portals;
     private int indexR;
     private int indexC;
@@ -116,17 +151,25 @@ public class MapEditorController {
      * 
      * @param mec
      */
-    public void initData(final MapEditorController mec) {
+    public final void initData(final MapEditorController mec) {
         if (this.mec == null) {
             this.mec = mec;
         }
     }
 
+    /**
+     * 
+     * @param e
+     *            the button target that has thrown the event
+     */
     @FXML
     private void handleButtonEventMapEditor(final ActionEvent e) { // NOPMD
         int fileNo = 0;
         boolean delete = false;
-        // CASO IN CUI VENGA PREMUTO IL TASTO "SAVE"
+
+        /**
+         * If the pressed button is the one for SAVE
+         */
         if (e.getTarget() == btnSave) {
             final String s = txtMapName.getText();
             if (!s.isEmpty()) {
@@ -212,6 +255,10 @@ public class MapEditorController {
                 alert.showAndWait();
             }
         }
+
+        /**
+         * If the pressed button is the one for the save
+         */
         if (e.getTarget() == btnImport) {
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Seleziona mappa");
@@ -244,21 +291,21 @@ public class MapEditorController {
                 System.out.println("Nessun file di import selezionato");
             }
         }
+        /**
+         * If the pressed button is the one for QUIT
+         */
         if (e.getTarget() == btnQuit) {
-            // VECCHIA FUNZIONE PER QUITTING NON NECESSARIO DATO CHE DOVREBBE ANDARE
-            // INDIETRO
-            /*
-             * System.out.println("Quitting..."); Platform.exit();
-             */
-
             MainWindow.getStage().setScene(MainWindow.getScene());
             MainWindow.getStage().show();
         }
     }
 
-    // EventHandler per i bottoni che decidono la grandezza della mappa da creare
-    // Ogni volta che il bottone viene schiacciato viene chiamata il metodo OnLoad
-    // che dati un'altezza e una larghezza prefissati, crea la griglia di bottoni
+    /**
+     * 
+     * @param event
+     *            the button that trigger the Size of the GridMap. Small_Size : 6 x
+     *            6 Medium_Size: 8 x 6 Max_Size: 12 x 10
+     */
     @FXML
     private void eventButtonMapSize(final ActionEvent event) { // NOPMD
         if (event.getTarget() == btnSmallSize) {
@@ -272,8 +319,14 @@ public class MapEditorController {
         }
     }
 
-    // Metodo OnLoad richiamato nell'event handler "eventButtonMapSize": Crea la
-    // griglia di bottoni
+    /**
+     * 
+     * @param columns
+     * @param rows
+     * 
+     *            Method used for generating the map grid through the number of
+     *            columns and the number of rows.
+     */
     private void onLoad(final int columns, final int rows) {
         // Ripulisco tutta la griglia precedente
         grid.getChildren().clear();
@@ -305,7 +358,11 @@ public class MapEditorController {
         }
     }
 
-    // Funzione richiamata nel caso in cui si vada a modificare la griglia
+    /**
+     * 
+     * @param e
+     *            the button in the gridmap that has requested to be modified.
+     */
     private void tileModify(final ActionEvent e) {
         final Button tmp = (Button) e.getTarget();
         tmp.setText("");
@@ -348,8 +405,13 @@ public class MapEditorController {
         }
     }
 
-    // Metodo utilizzato per caricare l'immagine come Background all'interno dei
-    // bottoni nella griglia
+    /**
+     * 
+     * @param imagepath
+     * @param modifiedbutton
+     * 
+     *            Method used for the applying of the image in the button.
+     */
     private void imageTile(final String imagepath, final Button modifiedbutton) {
         final Image image = new Image(imagepath, true);
         final ImageView imageView = new ImageView(image);
@@ -358,7 +420,13 @@ public class MapEditorController {
         imageView.fitHeightProperty().bind(modifiedbutton.heightProperty());
     }
 
-    // Metodo per rimuovere il portale localizzato in [indexColum,indexRow]
+    /**
+     * 
+     * @param indexColumn
+     * @param indexRow
+     * 
+     *            Method part of the spawner part: Unused.
+     */
     private void removePortal(final int indexColumn, final int indexRow) {
 
         for (final Node node : grid.getChildren()) {
@@ -370,7 +438,13 @@ public class MapEditorController {
         }
     }
 
-    // Caricamento delle immagini nella griglia importata dall'utente tramite file
+    /**
+     * 
+     * @param file
+     *            file txt of the import.
+     *
+     *            Method for matching the char in the txt file with the image.
+     */
     private void creatingImportGrid(final List<String> file) {
         int index = 0;
         String idnode;

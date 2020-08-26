@@ -11,7 +11,7 @@ import javafx.scene.control.TextField;
 /**
  * Implementation of the view controller class dedicated to the game settings.
  */
-public class PrePickerController {
+public final class PrePickerController {
 
     @FXML
     private ChoiceBox<String> arenaList;

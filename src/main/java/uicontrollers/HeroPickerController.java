@@ -21,7 +21,7 @@ import javafx.scene.layout.VBox;
 /**
  * Controller of the scene where you pick your heroes and add them to your team.
  */
-public class HeroPickerController {
+public final class HeroPickerController {
 
     private static final double IMG_CONTRAST = 0.4;
     private static final double IMG_HUE = 0.05;

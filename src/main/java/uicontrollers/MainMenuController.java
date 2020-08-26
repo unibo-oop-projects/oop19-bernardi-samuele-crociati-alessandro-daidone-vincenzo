@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
  * the main menu of the application.
  * 
  */
-public class MainMenuController {
+public final class MainMenuController {
 
     @FXML
     private void startGame() { // NOPMD

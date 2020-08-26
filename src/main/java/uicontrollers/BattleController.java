@@ -27,7 +27,7 @@ import javafx.util.Pair;
  * Controller dedicated to the Battle Scene.
  *
  */
-public class BattleController {
+public final class BattleController {
     private static final int DEFAULT_DIMENSION = 40;
     private static final int PERC_COL_GRID = 15;
     private static final int PERC_ROW_GRID = 15;
@@ -38,6 +38,15 @@ public class BattleController {
     private GridPane battlegrid;
 
     private BattleController bc;
+
+    @FXML
+    private Button btnBackMain;
+
+    @FXML
+    private Button btnQuit;
+
+    @FXML
+    private Button btnRematch;
 
     @FXML
     private Button endTurn;
@@ -228,6 +237,7 @@ public class BattleController {
     }
 
     /**
+     * Show the info of the selected entity.
      * 
      * @param name
      *            name of the hero
@@ -263,6 +273,7 @@ public class BattleController {
     }
 
     /**
+     * Show the info of the hovered entity.
      * 
      * @param name
      *            name of the hero
@@ -314,6 +325,7 @@ public class BattleController {
     }
 
     /**
+     * Shows the cells where the hovered entity can be moved.
      * 
      * @param positions
      *            List containing all the cells coordinates avable for the hero to
@@ -330,6 +342,7 @@ public class BattleController {
     }
 
     /**
+     * Shows the cells where the hovered entity can attack.
      * 
      * @param positions
      *            List containing all the cells coordinates rappresenting the hero
@@ -347,6 +360,7 @@ public class BattleController {
     }
 
     /**
+     * Shows the cells where the selected entity can attack.
      * 
      * @param positions
      *            List containing all the cells coordinates rappresenting the hero
@@ -370,6 +384,7 @@ public class BattleController {
     }
 
     /**
+     * Shows the cells where the selected entity can move.
      * 
      * @param positions
      *            List containing all the cell coordinates avable for the hero to
@@ -406,5 +421,14 @@ public class BattleController {
      */
     public void victoryMessage(final String victoryMessage) {
         this.winner.setText(victoryMessage);
+        this.endTurn.setDisable(true);
     }
+
+    /**
+     * exit game function for quit button.
+     */
+    public void quit() {
+        Runtime.getRuntime().exit(0);
+    }
+
 }

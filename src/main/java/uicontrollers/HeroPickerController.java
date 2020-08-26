@@ -96,7 +96,6 @@ public final class HeroPickerController {
             final ImageView iv = new ImageView();
             iv.setImage(heroImg);
             iv.setFitWidth(DEFAULT_DIMENSION);
-            
             iv.setPreserveRatio(true);
             iv.setSmooth(true);
             iv.setCache(true);
@@ -226,7 +225,7 @@ public final class HeroPickerController {
         final HeroButton hBtn = new HeroButton();
         hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
-        VBox.setMargin(hBtn, new Insets(5));
+        VBox.setMargin(hBtn, new Insets(COLS_IN_ROW));
         this.lteam1.add(hBtn);
         this.team1.getChildren().add(hBtn);
     }
@@ -249,7 +248,7 @@ public final class HeroPickerController {
         final HeroButton hBtn = new HeroButton();
         hBtn.setIdentifier(identifier);
         hBtn.setGraphic(iv);
-        VBox.setMargin(hBtn, new Insets(5));
+        VBox.setMargin(hBtn, new Insets(COLS_IN_ROW));
         this.lteam2.add(hBtn);
         this.team2.getChildren().add(hBtn);
     }

@@ -42,7 +42,7 @@
       </VBox>
    </right>
    <bottom>
-      <GridPane alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="643.0" BorderPane.alignment="CENTER">
+      <GridPane alignment="BOTTOM_CENTER" prefHeight="100.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Hero name:" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
                <font>
@@ -136,6 +136,9 @@
          <BorderPane.margin>
             <Insets bottom="20.0" />
          </BorderPane.margin>
+         <padding>
+            <Insets left="30.0" />
+         </padding>
       </GridPane>
    </bottom>
    <top>
@@ -158,6 +161,7 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
       </GridPane>
    </center>

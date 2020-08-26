@@ -248,6 +248,7 @@ public interface View {
 
     /**
      * Shows the info of the current hovered hero in the battle screen.
+     * 
      * @param name
      *            name of the hero
      * @param maxHP
@@ -296,6 +297,7 @@ public interface View {
 
     /**
      * Shows the victory message.
+     * 
      * @param bc
      *            the controller
      * @param victoryMessage

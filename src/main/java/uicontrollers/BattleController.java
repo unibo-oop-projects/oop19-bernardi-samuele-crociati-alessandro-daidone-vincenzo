@@ -27,7 +27,7 @@ import javafx.util.Pair;
  * Controller dedicated to the Battle Scene.
  *
  */
-public class BattleController {
+public final class BattleController {
     private static final int DEFAULT_DIMENSION = 40;
     private static final int PERC_COL_GRID = 15;
     private static final int PERC_ROW_GRID = 15;

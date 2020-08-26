@@ -30,6 +30,11 @@ import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import view.MainWindow;
 
+/**
+ * 
+ * Controller for the map editor view.
+ *
+ */
 public class MapEditorController {
 
     @FXML
@@ -131,7 +136,8 @@ public class MapEditorController {
     private static final String ERRORTITLE = "ERRORE";
 
     /**
-     * Variables used during the program for the removed feature of the two spawners.
+     * Variables used during the program for the removed feature of the two
+     * spawners.
      */
     private int portals;
     private int indexR;
@@ -188,7 +194,6 @@ public class MapEditorController {
                 // Creo il writer assegnando il nome file di myObj
                 try (FileWriter myWriter = new FileWriter(myObj)) {
                     System.out.println("Proseguo con la scrittura");
-                    int portalNo = 0;
                     // Debug Message
                     System.out.println("Saving...");
                     final int columnsNo = grid.getColumnCount();
@@ -209,9 +214,6 @@ public class MapEditorController {
                             alert.showAndWait();
                             delete = true;
                             break;
-                        }
-                        if (SPAWN_CHAR.equals(bottone.getId())) {
-                            portalNo++;
                         }
                         // Prendi l'id del Nodo bottone e scrivilo su file
                         myWriter.write(bottone.getId() + " ");

@@ -33,7 +33,12 @@ import model.entities.Entities;
 import model.entities.MovementType;
 import view.MainWindow;
 
-public class CharacterEditorController {
+/**
+ * 
+ * Controller for the character editor view.
+ *
+ */
+public final class CharacterEditorController {
 
     @FXML
     private Button btnMinusStrenght;
@@ -152,9 +157,9 @@ public class CharacterEditorController {
      * 
      * @param cec
      * 
-     * Initialization method for the CharacterEditor
+     *            Initialization method for the CharacterEditor
      */
-    public final void initData(final CharacterEditorController cec) {
+    public void initData(final CharacterEditorController cec) {
         if (this.cec == null) {
             this.cec = cec;
         }
@@ -167,9 +172,9 @@ public class CharacterEditorController {
     /**
      * 
      * @param event
-     *               the button event
+     *            the button event
      *
-     *  Methods for all the buttons in the GUI
+     *            Methods for all the buttons in the GUI
      */
     @FXML
     private void handleButtonAction(final ActionEvent event) { // NOPMD
@@ -249,16 +254,14 @@ public class CharacterEditorController {
         /**
          * If the button Import is pressed.
          * 
-         * Divide and acquire all the statistics(stored in stat[]: Strenght,Health,Defense,MovType,Attack)
-         * by the standard formatting txt file decided.
+         * Divide and acquire all the statistics(stored in stat[]:
+         * Strenght,Health,Defense,MovType,Attack) by the standard formatting txt file
+         * decided.
          * 
-         * Standard format txt file:
-         * Nome: name
-         * Forza: Strenght_value
-         * Salute: Health_value
-         * Defense: Defense_value
-         * MovementType: [number between 0 to 3, based on the MovType list]
-         * AttackType: [number between 0 to 4, based on the MovType list]
+         * Standard format txt file: Nome: name Forza: Strenght_value Salute:
+         * Health_value Defense: Defense_value MovementType: [number between 0 to 3,
+         * based on the MovType list] AttackType: [number between 0 to 4, based on the
+         * MovType list]
          */
         if (event.getTarget() == btnImport) {
             final FileChooser fileChooser = new FileChooser();
@@ -286,7 +289,6 @@ public class CharacterEditorController {
 
                     System.out.println(Arrays.toString(stat));
                     System.out.println(Arrays.toString(arrayString));
-
 
                     if (stat.length == NUMSTAT) {
                         txtFPgName.setText(arrayString[1]);
@@ -355,8 +357,8 @@ public class CharacterEditorController {
         }
 
         /**
-         * If the Load button is pressed
-         * Let the user choose a png file for the Character image
+         * If the Load button is pressed Let the user choose a png file for the
+         * Character image
          */
         if (event.getTarget() == btnLoad) {
 
@@ -383,7 +385,7 @@ public class CharacterEditorController {
     /**
      * 
      * @param e
-     *          Radiobutton on the GUI
+     *            Radiobutton on the GUI
      */
     @FXML
     private void radioButtonListener(final ActionEvent e) { // NOPMD
@@ -434,7 +436,8 @@ public class CharacterEditorController {
     /**
      * 
      * @param errorType
-     *                  string that rapresent which attribute is too big if the txt taken has value too big 
+     *            string that rapresent which attribute is too big if the txt taken
+     *            has value too big
      */
     private void alarmLaunch(final String errorType) {
         final Alert alert = new Alert(AlertType.WARNING);
@@ -448,7 +451,8 @@ public class CharacterEditorController {
     /**
      * 
      * @param textstat
-     *                  the txt number that rapresents one of the attributes: Strenght,Health,Defense
+     *            the txt number that rapresents one of the attributes:
+     *            Strenght,Health,Defense
      */
     private void decreaseStat(final Text textstat) {
         if (MIN < Integer.parseInt(textstat.getText())) {
@@ -459,7 +463,8 @@ public class CharacterEditorController {
     /**
      * 
      * @param textstat
-     *                  the txt number that rapresents one of the attributes: Strenght,Health,Defense
+     *            the txt number that rapresents one of the attributes:
+     *            Strenght,Health,Defense
      */
     private void increaseStat(final Text textstat) {
         if (Integer.parseInt(textstat.getText()) < MAX) {
@@ -481,7 +486,7 @@ public class CharacterEditorController {
     /**
      * 
      * @param atk
-     * @return  the specified attacktype constant value of the enum index
+     * @return the specified attacktype constant value of the enum index
      */
     private int convertAttackType(final AttackType atk) {
 
@@ -503,7 +508,7 @@ public class CharacterEditorController {
     /**
      * 
      * @param mov
-     * @return  the specified MovementType constant value of the enum index
+     * @return the specified MovementType constant value of the enum index
      */
     private int convertMovementType(final MovementType mov) {
         if (mov.equals(MovementType.NONE)) {

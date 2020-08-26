@@ -18,11 +18,6 @@ public interface View {
     void startView();
 
     /**
-     * Show the Main Menu of the application.
-     */
-    void showMainMenu();
-
-    /**
      * Show the prepicker screen.
      * 
      * @param arenaNames
@@ -52,16 +47,6 @@ public interface View {
      * Show the Map editor screen.
      */
     void showEditorScreen();
-
-    /**
-     * Show the Character editor screen.
-     */
-    void showCharacterEditorScreen();
-
-    /**
-     * Show the screen of the endgame.
-     */
-    void showEndgameScreen();
 
     /**
      * Add the hero to team one.
@@ -304,4 +289,9 @@ public interface View {
      *            String containing the winning player
      */
     void showVictoryMessage(BattleController bc, String victoryMessage);
+
+    /**
+     * Shows the character editor screen.
+     */
+    void showCharacterEditorScreen();
 }

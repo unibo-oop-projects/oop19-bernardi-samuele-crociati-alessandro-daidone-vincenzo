@@ -22,11 +22,6 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void showMainMenu() {
-
-    }
-
-    @Override
     public void showPrePickerScreen(final List<String> arenaNames) {
         try {
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("/layouts/prepicker.fxml"));
@@ -85,11 +80,6 @@ public final class ViewImpl implements View {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public void showEndgameScreen() {
-
     }
 
     @Override
@@ -194,4 +184,5 @@ public final class ViewImpl implements View {
     public void showVictoryMessage(final BattleController bc, final String victoryMessage) {
         bc.victoryMessage(victoryMessage);
     }
+
 }

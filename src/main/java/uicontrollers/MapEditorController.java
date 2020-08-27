@@ -139,11 +139,13 @@ public class MapEditorController {
      * Variables used during the program for the removed feature of the two
      * spawners.
      */
+    /*
     private int portals;
     private int indexR;
     private int indexC;
     private int prevR;
     private int prevC;
+    */
 
     private MapEditorController mec;
 
@@ -396,7 +398,7 @@ public class MapEditorController {
             imageTile(OBST_PATH, tmp);
             tmp.setId(HWALL_CHAR);
         }
-        if (rbSpawnT1.isSelected()) {
+        /*if (rbSpawnT1.isSelected()) {
             if (portals > 1) {
                 removePortal(prevC, prevR);
                 prevR = indexR;
@@ -412,6 +414,7 @@ public class MapEditorController {
             imageTile(PORTAL_PATH, tmp);
             tmp.setId(SPAWN_CHAR);
         }
+        */
         if (rbObsacle2.isSelected()) {
             imageTile(OBST2_PATH, tmp);
             tmp.setId(VWALL_CHAR);
@@ -440,7 +443,7 @@ public class MapEditorController {
      * 
      *            Method part of the spawner part: Unused.
      */
-    private void removePortal(final int indexColumn, final int indexRow) {
+    /*private void removePortal(final int indexColumn, final int indexRow) {
 
         for (final Node node : grid.getChildren()) {
             if (GridPane.getRowIndex(node).equals(indexRow) && GridPane.getColumnIndex(node).equals(indexColumn)) {
@@ -449,7 +452,7 @@ public class MapEditorController {
                 break;
             }
         }
-    }
+    }*/
 
     /**
      * 

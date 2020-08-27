@@ -36,6 +36,11 @@ public final class ControllerImpl implements Controller {
     private static Controller controllerInstance;
     private static final int ARRAY_LENGTH = 5;
 
+    private static final String SEPARATOR = System.getProperty("file.separator");
+
+    private static final String HEROES_DIR = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "heroes";
+    private static final String MAPS_DIR = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "maps" + SEPARATOR;
+
     private ControllerImpl() {
     }
 
@@ -54,7 +59,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadHeroImages() {
         final List<Hero> heroPool = new ArrayList<>();
-        final File folder = new File("src/main/resources/heroes");
+        final File folder = new File(HEROES_DIR);
         final File[] listOfHeroes = folder.listFiles();
         if (listOfHeroes != null) {
             for (final File f : listOfHeroes) {
@@ -99,7 +104,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadMapNames() {
         final List<String> mapNames = new ArrayList<>();
-        final File folder = new File("src/main/resources/maps/");
+        final File folder = new File(MAPS_DIR);
         final File[] listOfMaps = folder.listFiles();
         if (listOfMaps != null) {
             for (final File f : listOfMaps) {
@@ -118,7 +123,7 @@ public final class ControllerImpl implements Controller {
         int cells = 0;
         String[] charArray = null;
         final List<TerrainType> arenaMap = new ArrayList<>();
-        final File file = new File("src/main/resources/maps/" + name);
+        final File file = new File(MAPS_DIR + name);
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             final String l = reader.readLine();
             if (l != null) {

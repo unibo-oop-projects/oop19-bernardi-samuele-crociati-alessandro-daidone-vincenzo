@@ -10,6 +10,7 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 
+import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -31,7 +32,6 @@ import javafx.stage.FileChooser.ExtensionFilter;
 import model.entities.AttackType;
 import model.entities.Entities;
 import model.entities.MovementType;
-import view.MainWindow;
 
 /**
  * 
@@ -247,8 +247,15 @@ public final class CharacterEditorController {
          * If the button Quit is pressed, return on the mainWindowScene.
          */
         if (event.getTarget() == btnQuit) {
-            MainWindow.getStage().setScene(MainWindow.getScene());
-            MainWindow.getStage().show();
+            /*
+             * Purtroppo l'entità del controller e quella della view non vengono
+             * rinizializzate quindi non è possibile implementare il tasto indietro perchè
+             * se no i personaggi caricati con il level editor e il map editor darebbero
+             * 
+             * MainWindow.getStage().setScene(MainWindow.getScene());
+             * MainWindow.getStage().show();
+             */
+            Platform.exit();
         }
 
         /**

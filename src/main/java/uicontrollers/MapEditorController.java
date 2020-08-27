@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -28,7 +29,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
-import view.MainWindow;
 
 /**
  * 
@@ -76,12 +76,12 @@ public class MapEditorController {
     /**
      * path images for the images used in the map.
      */
-    private static final String WATER_PATH = "/images/water.png";
-    private static final String GRASS_PATH = "/images/earth.png";
-    private static final String PORTAL_PATH = "/images/portalstone.jpg";
-    private static final String OBST_PATH = "/images/Hwall.png";
-    private static final String OBST2_PATH = "/images/Vwall.png";
-    private static final String MOUNTAIN_PATH = "/images/mountain.png";
+    private static final String WATER_PATH = SEPARATOR + "images" + SEPARATOR + "water.png";
+    private static final String GRASS_PATH = SEPARATOR + "images" + SEPARATOR + "earth.png";
+    private static final String PORTAL_PATH = SEPARATOR + "images" + SEPARATOR + "portalstone.jpg";
+    private static final String OBST_PATH = SEPARATOR + "images" + SEPARATOR + "Hwall.png";
+    private static final String OBST2_PATH = SEPARATOR + "images" + SEPARATOR + "Vwall.png";
+    private static final String MOUNTAIN_PATH = SEPARATOR + "images" + SEPARATOR + "mountain.png";
 
     /**
      * Chars used for the TerrainType in the map.
@@ -281,7 +281,7 @@ public class MapEditorController {
                         fileColumns = s.split(" ").length;
                         fileRows++;
                     }
-                    onLoad(fileColumns, fileRows);
+                    createGrid(fileColumns, fileRows);
                     creatingImportGrid(line);
                 } catch (IOException e1) {
                     e1.printStackTrace();
@@ -295,8 +295,21 @@ public class MapEditorController {
          * If the pressed button is the one for QUIT
          */
         if (e.getTarget() == btnQuit) {
-            MainWindow.getStage().setScene(MainWindow.getScene());
-            MainWindow.getStage().show();
+
+            /*
+             * Purtroppo l'entità del controller e quella della view non vengono
+             * rinizializzate quindi non è possibile implementare il tasto indietro perchè
+             * se no i personaggi caricati con il level editor e il map editor darebbero
+             * problemi con le risorse già allocate e prelevate 
+             * 
+             * Stage stage = (Stage)
+             * btnQuit.getScene().getWindow(); stage.close();
+             * 
+             * MainWindow.getStage().setScene(MainWindow.getScene());
+             * MainWindow.getStage().show();
+             */
+
+            Platform.exit();
         }
     }
 
@@ -309,13 +322,13 @@ public class MapEditorController {
     @FXML
     private void eventButtonMapSize(final ActionEvent event) { // NOPMD
         if (event.getTarget() == btnSmallSize) {
-            onLoad(COL_MIN_MAP, ROWS_MIN_MAP);
+            createGrid(COL_MIN_MAP, ROWS_MIN_MAP);
         }
         if (event.getTarget() == btnMediumSize) {
-            onLoad(COL_MED_MAP, ROWS_MED_MAP);
+            createGrid(COL_MED_MAP, ROWS_MED_MAP);
         }
         if (event.getTarget() == btnHighSize) {
-            onLoad(COL_MAX_MAP, ROWS_MAX_MAP);
+            createGrid(COL_MAX_MAP, ROWS_MAX_MAP);
         }
     }
 
@@ -327,7 +340,7 @@ public class MapEditorController {
      *            Method used for generating the map grid through the number of
      *            columns and the number of rows.
      */
-    private void onLoad(final int columns, final int rows) {
+    private void createGrid(final int columns, final int rows) {
         // Ripulisco tutta la griglia precedente
         grid.getChildren().clear();
         grid.getColumnConstraints().clear();
@@ -337,7 +350,7 @@ public class MapEditorController {
             grid.getRowConstraints().add(new RowConstraints());
             grid.getRowConstraints().get(i).setPercentHeight(PERC_ROW_GRID);
             for (int j = 0; j < columns; j++) {
-                final Button bottone = new Button(/*"( " + Integer.toString(i) + "," + Integer.toString(j) + " )"*/);
+                final Button bottone = new Button(/* "( " + Integer.toString(i) + "," + Integer.toString(j) + " )" */);
                 bottone.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 // Aggiungo un listener con il corrispettivo eventhandler per ogni bottone
                 // creato nella griglia. In modo che possa essere modificato

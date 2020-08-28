@@ -139,12 +139,9 @@ public class MapEditorController {
      * spawners.
      */
     /*
-    private int portals;
-    private int indexR;
-    private int indexC;
-    private int prevR;
-    private int prevC;
-    */
+     * private int portals; private int indexR; private int indexC; private int
+     * prevR; private int prevC;
+     */
 
     private MapEditorController mec;
 
@@ -263,8 +260,8 @@ public class MapEditorController {
         if (e.getTarget() == btnImport) {
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Seleziona mappa");
-            fileChooser.setInitialDirectory(new File(
-                    "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources/maps"));
+            fileChooser.setInitialDirectory(
+                    new File("." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources/maps"));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
             final File file = fileChooser.showOpenDialog(null);
@@ -301,10 +298,9 @@ public class MapEditorController {
              * Purtroppo l'entità del controller e quella della view non vengono
              * rinizializzate quindi non è possibile implementare il tasto indietro perchè
              * se no i personaggi caricati con il level editor e il map editor darebbero
-             * problemi con le risorse già allocate e prelevate 
+             * problemi con le risorse già allocate e prelevate
              * 
-             * Stage stage = (Stage)
-             * btnQuit.getScene().getWindow(); stage.close();
+             * Stage stage = (Stage) btnQuit.getScene().getWindow(); stage.close();
              * 
              * MainWindow.getStage().setScene(MainWindow.getScene());
              * MainWindow.getStage().show();
@@ -397,23 +393,13 @@ public class MapEditorController {
             imageTile(OBST_PATH, tmp);
             tmp.setId(HWALL_CHAR);
         }
-        /*if (rbSpawnT1.isSelected()) {
-            if (portals > 1) {
-                removePortal(prevC, prevR);
-                prevR = indexR;
-                prevC = indexC;
-            }
-            if (portals == 0) {
-                prevR = GridPane.getRowIndex(tmp);
-                prevC = GridPane.getColumnIndex(tmp);
-            }
-            indexC = GridPane.getColumnIndex(tmp);
-            indexR = GridPane.getRowIndex(tmp);
-            portals++;
-            imageTile(PORTAL_PATH, tmp);
-            tmp.setId(SPAWN_CHAR);
-        }
-        */
+        /*
+         * if (rbSpawnT1.isSelected()) { if (portals > 1) { removePortal(prevC, prevR);
+         * prevR = indexR; prevC = indexC; } if (portals == 0) { prevR =
+         * GridPane.getRowIndex(tmp); prevC = GridPane.getColumnIndex(tmp); } indexC =
+         * GridPane.getColumnIndex(tmp); indexR = GridPane.getRowIndex(tmp); portals++;
+         * imageTile(PORTAL_PATH, tmp); tmp.setId(SPAWN_CHAR); }
+         */
         if (rbObsacle2.isSelected()) {
             imageTile(OBST2_PATH, tmp);
             tmp.setId(VWALL_CHAR);
@@ -442,16 +428,14 @@ public class MapEditorController {
      * 
      *            Method part of the spawner part: Unused.
      */
-    /*private void removePortal(final int indexColumn, final int indexRow) {
-
-        for (final Node node : grid.getChildren()) {
-            if (GridPane.getRowIndex(node).equals(indexRow) && GridPane.getColumnIndex(node).equals(indexColumn)) {
-                final Button prevPortal = (Button) node;
-                prevPortal.setGraphic(null);
-                break;
-            }
-        }
-    }*/
+    /*
+     * private void removePortal(final int indexColumn, final int indexRow) {
+     * 
+     * for (final Node node : grid.getChildren()) { if
+     * (GridPane.getRowIndex(node).equals(indexRow) &&
+     * GridPane.getColumnIndex(node).equals(indexColumn)) { final Button prevPortal
+     * = (Button) node; prevPortal.setGraphic(null); break; } } }
+     */
 
     /**
      * 

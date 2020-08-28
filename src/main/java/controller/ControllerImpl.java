@@ -36,10 +36,8 @@ public final class ControllerImpl implements Controller {
     private static Controller controllerInstance;
     private static final int ARRAY_LENGTH = 5;
 
-    private static final String SEPARATOR = System.getProperty("file.separator");
-
-    private static final String HEROES_DIR = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "heroes";
-    private static final String MAPS_DIR = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "maps" + SEPARATOR;
+    private static final String HEROES_DIR = "src/main/resources/heroes";
+    private static final String MAPS_DIR = "src/main/resources/maps/";
 
     private ControllerImpl() {
     }

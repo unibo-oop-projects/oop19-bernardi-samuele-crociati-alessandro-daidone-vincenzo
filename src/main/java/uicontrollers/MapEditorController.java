@@ -76,12 +76,12 @@ public class MapEditorController {
     /**
      * path images for the images used in the map.
      */
-    private static final String WATER_PATH = SEPARATOR + "images" + SEPARATOR + "water.png";
-    private static final String GRASS_PATH = SEPARATOR + "images" + SEPARATOR + "earth.png";
-    private static final String PORTAL_PATH = SEPARATOR + "images" + SEPARATOR + "portalstone.jpg";
-    private static final String OBST_PATH = SEPARATOR + "images" + SEPARATOR + "Hwall.png";
-    private static final String OBST2_PATH = SEPARATOR + "images" + SEPARATOR + "Vwall.png";
-    private static final String MOUNTAIN_PATH = SEPARATOR + "images" + SEPARATOR + "mountain.png";
+    private static final String WATER_PATH = "/images/water.png";
+    private static final String GRASS_PATH = "/images/earth.png";
+    private static final String PORTAL_PATH = "/images/portalstone.jpg";
+    private static final String OBST_PATH = "/images/Hwall.png";
+    private static final String OBST2_PATH = "/images/Vwall.png";
+    private static final String MOUNTAIN_PATH = "/images/mountain.png";
 
     /**
      * Chars used for the TerrainType in the map.
@@ -126,8 +126,7 @@ public class MapEditorController {
     /**
      * Path where the maps text files will be saved.
      */
-    private static final String SAVINGPATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
-            + SEPARATOR + "maps" + SEPARATOR;
+    private static final String SAVINGPATH = "./src/main/resources/maps/";
 
     /**
      * Standard error message and error type for the Dialogs used.
@@ -265,7 +264,7 @@ public class MapEditorController {
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Seleziona mappa");
             fileChooser.setInitialDirectory(new File(
-                    "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "maps"));
+                    "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources/maps"));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
             final File file = fileChooser.showOpenDialog(null);

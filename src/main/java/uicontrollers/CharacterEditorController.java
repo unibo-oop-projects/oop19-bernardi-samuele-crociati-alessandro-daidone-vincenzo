@@ -139,14 +139,12 @@ public final class CharacterEditorController {
     /**
      * Default directory where the text file of the created heroes is stored.
      */
-    private static final String SAVING_PATH = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
-            + SEPARATOR + "heroes";
+    private static final String SAVING_PATH = "./src/main/resources/heroes";
 
     /**
-     * Default drectory where the images of the heroes created is stored.
+     * Default directory where the images of the heroes created is stored.
      */
-    private static final String SAVING_PATH_IMG = "." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources"
-            + SEPARATOR + "images";
+    private static final String SAVING_PATH_IMG = "./src/main/resources/images";
 
     /**
      * Error title for the Dialogs.

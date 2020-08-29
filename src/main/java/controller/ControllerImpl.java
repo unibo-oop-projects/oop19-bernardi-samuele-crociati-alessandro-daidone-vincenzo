@@ -36,7 +36,7 @@ public final class ControllerImpl implements Controller {
     private static Controller controllerInstance;
     private static final int ARRAY_LENGTH = 5;
 
-    private static final String HEROES_DIR = "src/main/resources/heroes";
+    private static final String HEROES_DIR = "src/main/resources/heroes/";
     private static final String MAPS_DIR = "src/main/resources/maps/";
 
     private ControllerImpl() {
@@ -205,7 +205,7 @@ public final class ControllerImpl implements Controller {
      * Private Method for getting path for Images.
      */
     private String resourceFromName(final String name) {
-        return "/images/" + name.toLowerCase(Locale.ENGLISH) + ".png";
+        return "/images/" + name + ".png";
     }
 
     @Override
@@ -272,8 +272,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void loadBattleMap(final BattleController bc) {
-        final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString())));
+        final Map<Pair<Integer, Integer>, String> arenaMap = this.m.getArenaMap().entrySet().stream().collect(Collectors
+                .toMap(Map.Entry::getKey, e -> resourceFromName(e.getValue().toString().toLowerCase(Locale.ENGLISH))));
         this.m.startGame();
         this.v.drawArenaTerrain(arenaMap, bc);
         final Map<Pair<Integer, Integer>, String> aliveEntities = new HashMap<>();

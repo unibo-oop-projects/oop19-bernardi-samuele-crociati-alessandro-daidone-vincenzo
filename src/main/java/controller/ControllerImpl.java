@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javafx.util.Pair;
 import model.Model;
@@ -36,8 +39,14 @@ public final class ControllerImpl implements Controller {
     private static Controller controllerInstance;
     private static final int ARRAY_LENGTH = 5;
 
-    private static final String HEROES_DIR = "src/main/resources/heroes/";
-    private static final String MAPS_DIR = "src/main/resources/maps/";
+    /**
+     * System separator for the system.
+     */
+    private static final String SEPARATOR = System.getProperty("file.separator");
+    private static final String HOME_DIR = System.getProperty("user.home") + SEPARATOR + ".battle-tactics" + SEPARATOR;
+    private static final String HEROES_DIR = HOME_DIR + "heroes" + SEPARATOR;
+    private static final String MAPS_DIR = HOME_DIR + "maps" + SEPARATOR;
+    private static final String IMAGES_DIR = HOME_DIR + "images" + SEPARATOR;
 
     private ControllerImpl() {
     }
@@ -177,8 +186,64 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void startGameLoop() {
-        this.v.startView();
+        final List<String> heroesPaths = Stream
+                .of("Eadgar.txt", "Edhelthran.txt", "Frenrir.txt", "Henry.txt", "Iko.txt", "Kachi.txt", "Lenk.txt",
+                        "Lycia.txt", "Merlin.txt", "Monron.txt", "Thrythwil.txt", "Winry.txt")
+                .collect(Collectors.toList());
+        final List<String> mapsPaths = Stream
+                .of("CastleSiege.txt", "MappaConFiume.txt", "MappaTrincea.txt", "Prova.txt")
+                .collect(Collectors.toList());
+        final List<String> imgsPaths = Stream.of("Eadgar.png", "Edhelthran.png", "Frenrir.png", "Henry.png", "Iko.png",
+                "Kachi.png", "Lenk.png", "Lycia.png", "Merlin.png", "Monron.png", "Thrythwil.png", "Winry.png",
+                "earth.png", "water.png", "mountain.png", "Vwall.png", "Hwall.png").collect(Collectors.toList());
+        if (!Files.exists(Paths.get(HOME_DIR))) {
+            try {
+                Files.createDirectories(Paths.get(HOME_DIR));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                Files.createDirectories(Paths.get(HEROES_DIR));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                Files.createDirectories(Paths.get(MAPS_DIR));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                Files.createDirectories(Paths.get(IMAGES_DIR));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            for (final String s : heroesPaths) {
+                try {
+                    ClassLoader.getSystemResourceAsStream("heroes/" + s)
+                            .transferTo(Files.newOutputStream(Paths.get(HEROES_DIR, s)));
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                }
+            }
 
+            for (final String s : mapsPaths) {
+                try {
+                    ClassLoader.getSystemResourceAsStream("maps/" + s)
+                            .transferTo(Files.newOutputStream(Paths.get(MAPS_DIR, s)));
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                }
+            }
+            for (final String s : imgsPaths) {
+                try {
+                    ClassLoader.getSystemResourceAsStream("images/" + s)
+                            .transferTo(Files.newOutputStream(Paths.get(IMAGES_DIR, s)));
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                }
+            }
+        }
+        this.v.startView();
     }
 
     @Override

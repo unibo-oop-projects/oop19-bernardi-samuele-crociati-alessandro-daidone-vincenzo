@@ -76,12 +76,12 @@ public class MapEditorController {
     /**
      * path images for the images used in the map.
      */
-    private static final String WATER_PATH = "/images/water.png";
-    private static final String GRASS_PATH = "/images/earth.png";
-    private static final String PORTAL_PATH = "/images/portalstone.jpg";
-    private static final String OBST_PATH = "/images/Hwall.png";
-    private static final String OBST2_PATH = "/images/Vwall.png";
-    private static final String MOUNTAIN_PATH = "/images/mountain.png";
+    private static final String WATER_PATH = "images/water.png";
+    private static final String GRASS_PATH = "images/earth.png";
+    private static final String PORTAL_PATH = "images/portalstone.jpg";
+    private static final String OBST_PATH = "images/Hwall.png";
+    private static final String OBST2_PATH = "images/Vwall.png";
+    private static final String MOUNTAIN_PATH = "images/mountain.png";
 
     /**
      * Chars used for the TerrainType in the map.
@@ -124,9 +124,14 @@ public class MapEditorController {
     private static final int MIN_WIDTH_BUTTON = 30;
 
     /**
-     * Path where the maps text files will be saved.
+     * Home dir of the users where all the files will be saved.
      */
-    private static final String SAVINGPATH = "./src/main/resources/maps/";
+    private static final String HOME_DIR = System.getProperty("user.home") + SEPARATOR + ".battle-tactics" + SEPARATOR;
+
+    /**
+     * Maps dir where the file about the maps created will be stored.
+     */
+    private static final String MAPS_DIR = HOME_DIR + "maps" + SEPARATOR;
 
     /**
      * Standard error message and error type for the Dialogs used.
@@ -172,7 +177,7 @@ public class MapEditorController {
             final String s = txtMapName.getText();
             if (!s.isEmpty()) {
                 // Creo il file dove scrivere la mappa da salvare
-                File myObj = new File(SAVINGPATH + txtMapName.getText() + ".txt");
+                File myObj = new File(MAPS_DIR + txtMapName.getText() + ".txt");
                 try {
                     // Controllo che il file non esista già
                     if (myObj.exists() && !myObj.isDirectory()) {
@@ -180,7 +185,7 @@ public class MapEditorController {
                         // nome file
                         while (myObj.exists()) {
                             fileNo++;
-                            myObj = new File(SAVINGPATH + txtMapName.getText() + "(" + fileNo + ").txt");
+                            myObj = new File(MAPS_DIR + txtMapName.getText() + "(" + fileNo + ").txt");
                         }
                         // Se il file non esiste allora semplicemente creo il nuovo file
                     } else if (!myObj.createNewFile()) {
@@ -261,7 +266,7 @@ public class MapEditorController {
             final FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Seleziona mappa");
             fileChooser.setInitialDirectory(
-                    new File("." + SEPARATOR + "src" + SEPARATOR + "main" + SEPARATOR + "resources/maps"));
+                    new File(MAPS_DIR));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
 
             final File file = fileChooser.showOpenDialog(null);

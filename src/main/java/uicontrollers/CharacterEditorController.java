@@ -137,14 +137,19 @@ public final class CharacterEditorController {
     private static final String SEPARATOR = System.getProperty("file.separator");
 
     /**
-     * Default directory where the text file of the created heroes is stored.
+     * Home dir of the users where all the files will be saved.
      */
-    private static final String SAVING_PATH = "./src/main/resources/heroes";
+    private static final String HOME_DIR = System.getProperty("user.home") + SEPARATOR + ".battle-tactics" + SEPARATOR;
 
     /**
-     * Default directory where the images of the heroes created is stored.
+     * Heroes dir where the file about the Characters created will be stored.
      */
-    private static final String SAVING_PATH_IMG = "./src/main/resources/images";
+    private static final String HEROES_DIR = HOME_DIR + "heroes" + SEPARATOR;
+
+    /**
+     * Images dir where the images of the Character created will be stored.
+     */
+    private static final String IMAGES_DIR = HOME_DIR + "images" + SEPARATOR;
 
     /**
      * Error title for the Dialogs.
@@ -203,7 +208,7 @@ public final class CharacterEditorController {
         if (event.getTarget() == btnSave) {
 
             if (!txtFPgName.getText().isEmpty() && pgImage.getImage() != null) {
-                final File myObj = new File(SAVING_PATH + SEPARATOR + txtFPgName.getText() + ".txt");
+                final File myObj = new File(HEROES_DIR + txtFPgName.getText() + ".txt");
                 System.out.println("File Created");
                 System.out.println("Immagine e': " + pgImage.getImage().toString());
 
@@ -211,7 +216,7 @@ public final class CharacterEditorController {
                     System.out.println("Creato il filewriter");
 
                     ImageIO.write(SwingFXUtils.fromFXImage(pgImage.getImage(), null), "png",
-                            new File(SAVING_PATH_IMG + SEPARATOR + txtFPgName.getText() + ".png"));
+                            new File(IMAGES_DIR + txtFPgName.getText() + ".png"));
 
                     System.out.println("Immagine salvata correttamente");
 
@@ -270,7 +275,7 @@ public final class CharacterEditorController {
          */
         if (event.getTarget() == btnImport) {
             final FileChooser fileChooser = new FileChooser();
-            fileChooser.setInitialDirectory(new File(SAVING_PATH + SEPARATOR));
+            fileChooser.setInitialDirectory(new File(HEROES_DIR));
             fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Text Files", "*.txt"));
             final File f = fileChooser.showOpenDialog(null);
 
@@ -326,7 +331,7 @@ public final class CharacterEditorController {
                     // formattazioni del testo.
                     // Questo metodo non è infallibile!
 
-                    final File directoryname = new File(SAVING_PATH_IMG);
+                    final File directoryname = new File(IMAGES_DIR);
                     Image imageFounded = null;
                     final File[] list = directoryname.listFiles();
                     if (list != null) {
